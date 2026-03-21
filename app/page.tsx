@@ -56,8 +56,8 @@ export default function Home() {
             <span className="stat-label">avg session</span>
           </div>
           <div className="stat-item">
-            <span className="stat-num">yours</span>
-            <span className="stat-label">always private</span>
+            <span className="stat-num">200+</span>
+            <span className="stat-label">sessions</span>
           </div>
         </div>
       </div>
@@ -66,8 +66,9 @@ export default function Home() {
         <div className="inner">
           <div className="how-grid">
             <div>
-              <h2 className="section-headline">
-                a quiet room that already knows how to talk to you
+              <h2 className="section-headline section-headline--italic">
+                a space designed{" "}
+                <span className="section-headline-nowrap">for real conversation</span>
               </h2>
               <div className="steps-list" style={{ marginTop: 52 }}>
                 <div className="step">
@@ -75,8 +76,7 @@ export default function Home() {
                   <div className="step-content">
                     <h3>step inside</h3>
                     <p>
-                      Find storeybox wherever it shows up. No booking, no setup.
-                      Just walk in.
+                      Find storeybox wherever it shows up. Just walk in.
                     </p>
                   </div>
                 </div>
@@ -86,7 +86,7 @@ export default function Home() {
                     <h3>answer four questions</h3>
                     <p>
                       AI-curated prompts, designed by humans, guide you and
-                      whoever you&apos;re with. No performance required.
+                      whoever you&apos;re with.
                     </p>
                   </div>
                 </div>
@@ -107,20 +107,6 @@ export default function Home() {
                     <p>No default sharing. Full control, always.</p>
                   </div>
                 </div>
-              </div>
-            </div>
-
-            <div className="booth-wrap">
-              <div className="booth-halo" />
-              <div className="booth-halo" />
-              <div className="booth-halo" />
-              <div className="booth-outer">
-                <div className="booth-scan-line" />
-                <div className="booth-header">
-                  <span className="booth-header-text">storeybox</span>
-                </div>
-                <div className="booth-curtain-area" />
-                <div className="booth-light" />
               </div>
             </div>
           </div>
@@ -177,19 +163,6 @@ export default function Home() {
                 It opened up a way to talk about deeper stuff with friends.
               </p>
               <span className="testimonial-attr">Jaehee K.</span>
-            </div>
-
-            <div className="testimonial-card">
-              <span className="quote-mark" style={{ fontSize: 40 }}>
-                &ldquo;
-              </span>
-              <p
-                className="testimonial-quote testimonial-quote--shout"
-                style={{ marginTop: -8 }}
-              >
-                Just absolute joy.
-              </p>
-              <span className="testimonial-attr">Lily R.</span>
             </div>
 
             <div className="testimonial-card">
@@ -254,6 +227,19 @@ export default function Home() {
               </p>
               <span className="testimonial-attr">Elizabeth C.</span>
             </div>
+
+            <div className="testimonial-card">
+              <span className="quote-mark" style={{ fontSize: 40 }}>
+                &ldquo;
+              </span>
+              <p
+                className="testimonial-quote testimonial-quote--shout"
+                style={{ marginTop: -8 }}
+              >
+                Just absolute joy.
+              </p>
+              <span className="testimonial-attr">Lily R.</span>
+            </div>
           </div>
         </div>
       </div>
@@ -270,9 +256,10 @@ export default function Home() {
               <p className="section-body">
                 Every session ends with a physical photo strip, a real object you
                 carry in your wallet, tape to a mirror, or tuck into a book.
-                Scan the QR and your story plays back, anytime, anywhere. It
-                lives where you keep it, not on a server you&apos;ll forget
-                about.
+                Scan the QR and your story plays back, anytime, anywhere.
+                <strong className="section-body-emphasis">
+                  it lives where you keep it.
+                </strong>
               </p>
             </div>
 
