@@ -1,0 +1,7 @@
+{
+  "startupCommands": [
+    "npx serve . -p 3000"
+  ],
+  "projectId": "87742c1b-4067-459a-92b4-8ad15a8a53f4",
+  "templateId": "any"
+}
