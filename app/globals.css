@@ -21,7 +21,7 @@
 
     :root {
       /* Light surfaces (explicit, no filter invert) */
-      --black:        #F5F5F1;
+      --black:        #FFFFFF;
       --near-black:   #EDEDE8;
       --dark:         #E6E6E0;
       --dark2:        #DCDCD4;
@@ -83,7 +83,7 @@
       position: fixed; top: 0; left: 0; right: 0; z-index: 500;
       display: flex; justify-content: space-between; align-items: center;
       padding: 32px 56px;
-      background: linear-gradient(to bottom, rgba(245,245,241,0.92) 0%, transparent 100%);
+      background: linear-gradient(to bottom, rgba(255,255,255,0.92) 0%, transparent 100%);
       backdrop-filter: blur(0px);
     }
 
@@ -261,7 +261,7 @@
        STAT BAR
     ═══════════════════════════════════════ */
     #stats {
-      background: var(--dark2);
+      background: var(--black);
       border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
       padding: 0;
@@ -353,50 +353,122 @@
     /* ═══════════════════════════════════════
        HOW IT WORKS
     ═══════════════════════════════════════ */
-    .how-grid {
-      display: block;
-      max-width: none;
+    .how-inner {
+      padding-top: 120px;
+      padding-bottom: 120px;
     }
 
-    .steps-list {
+    .how-layout {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 20px;
-      align-items: stretch;
+      gap: 56px;
+      align-items: start;
+      max-width: 1080px;
+      margin: 0 auto;
     }
 
-    .step {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      padding: 28px 22px;
-      border: 1px solid var(--border);
-      background: var(--near-black);
+    @media (min-width: 1024px) {
+      .how-layout {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+        gap: 72px 96px;
+      }
+    }
+
+    .how-intro {
       min-width: 0;
     }
 
-    .step-num {
-      font-family: 'Courier New', monospace;
-      font-size: calc(11px * 1.6);
-      color: var(--mid-grey);
-      letter-spacing: 0.08em;
-      font-weight: 400;
+    @media (min-width: 1024px) {
+      .how-intro {
+        position: sticky;
+        top: 120px;
+      }
     }
 
-    .step-content h3 {
-      font-family: var(--font-head);
-      font-size: calc(17px * 1.6);
-      font-weight: 700;
+    .how-eyebrow {
+      font-family: var(--font-body);
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: lowercase;
+      color: var(--mid-grey);
+      font-weight: 500;
+      margin-bottom: 20px;
+    }
+
+    .how-intro .section-headline {
       margin-bottom: 0;
+    }
+
+    .how-lead {
+      margin-top: 24px;
+      font-size: 16px;
+      line-height: 1.75;
+      color: var(--mid-grey);
+      font-weight: 400;
+      max-width: 38ch;
+    }
+
+    .steps-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      min-width: 0;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      column-gap: clamp(20px, 4vw, 40px);
+      row-gap: 0;
+      padding: clamp(28px, 5vw, 40px) 0;
+      align-items: start;
+      background: var(--black);
+    }
+
+    .step:first-child {
+      padding-top: 0;
+    }
+
+    .step:last-child {
+      padding-bottom: 0;
+    }
+
+    .step-num {
+      font-family: var(--font-head);
+      font-size: clamp(26px, 4vw, 34px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      color: var(--border2);
+      padding-top: 0.12em;
+    }
+
+    .step-body {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .step-body h3 {
+      font-family: var(--font-head);
+      font-size: clamp(17px, 2.1vw, 21px);
+      font-weight: 700;
+      margin: 0;
       color: var(--pure-white);
       letter-spacing: 0.01em;
+      line-height: 1.25;
     }
 
-    .step-content p {
-      font-size: calc(14px * 1.6);
-      line-height: 1.65;
+    .step-body p {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.7;
       color: var(--muted);
       font-weight: 400;
+      max-width: 48ch;
     }
 
     /* ═══════════════════════════════════════
@@ -415,26 +487,20 @@
     }
 
     .testimonial-card {
-      background: var(--dark);
+      background: var(--black);
       padding: 40px 36px;
       display: flex;
       flex-direction: column;
       gap: 24px;
-      transition: background 0.3s;
     }
 
-    .testimonial-card:hover { background: var(--dark3); }
-
     .testimonial-card.featured {
-      background: var(--dark2);
       grid-column: span 3;
       flex-direction: row;
       gap: 60px;
       align-items: center;
       padding: 56px 60px;
     }
-
-    .testimonial-card.featured:hover { background: var(--dark3); }
 
     .quote-mark {
       font-family: 'Georgia', serif;
@@ -588,7 +654,7 @@
        WAITLIST / CTA
     ═══════════════════════════════════════ */
     .cta-section {
-      background: var(--dark2);
+      background: var(--black);
       border-top: 1px solid var(--border);
     }
 
@@ -636,7 +702,7 @@
     .waitlist-input {
       flex: 1;
       padding: 17px 20px;
-      background: #FDFDFB;
+      background: var(--black);
       border: 1px solid var(--border2);
       border-right: none;
       color: var(--pure-white);
@@ -732,9 +798,9 @@
        SECTION BG VARIANTS
     ═══════════════════════════════════════ */
     .bg-black    { background: var(--black); }
-    .bg-dark     { background: var(--dark); }
-    .bg-dark2    { background: var(--dark2); }
-    .bg-dark3    { background: var(--dark3); }
+    .bg-dark     { background: var(--black); }
+    .bg-dark2    { background: var(--black); }
+    .bg-dark3    { background: var(--black); }
 
     /* ═══════════════════════════════════════
        HORIZONTAL RULE ACCENT
@@ -811,16 +877,9 @@
       .locations-header { flex-direction: column; align-items: flex-start; gap: 16px; }
       footer { flex-direction: column; align-items: flex-start; gap: 28px; }
       .footer-right { justify-content: flex-start; flex-wrap: wrap; }
-      .steps-list {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 16px;
-      }
     }
 
     @media (max-width: 560px) {
-      .steps-list {
-        grid-template-columns: 1fr;
-      }
       .location-item {
         flex-wrap: wrap;
         align-items: flex-start;

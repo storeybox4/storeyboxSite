@@ -62,58 +62,80 @@ export default function Home() {
         </div>
       </div>
 
-      <div id="how" className="bg-dark">
-        <div className="inner">
-          <div className="how-grid">
-            <div>
+      <div id="how" className="bg-black">
+        <div className="inner how-inner">
+          <div className="how-layout">
+            <header className="how-intro">
+              <p className="how-eyebrow">how it works</p>
               <h2 className="section-headline section-headline--italic">
                 a space designed{" "}
-                <span className="section-headline-nowrap">for real conversation</span>
+                <span className="section-headline-nowrap">
+                  for real conversation
+                </span>
               </h2>
-              <div className="steps-list" style={{ marginTop: 52 }}>
-                <div className="step">
-                  <span className="step-num">01</span>
-                  <div className="step-content">
-                    <h3>step inside</h3>
-                    <p>
-                      Find storeybox wherever it shows up. Just walk in.
-                    </p>
-                  </div>
+              <p className="how-lead">
+                A few quiet minutes. No audience, no performance—just you, the
+                booth, and four questions meant to go somewhere real.
+              </p>
+            </header>
+
+            <ol className="steps-list">
+              <li className="step">
+                <span className="step-num" aria-hidden="true">
+                  01
+                </span>
+                <div className="step-body">
+                  <h3>step inside</h3>
+                  <p>
+                    When you spot storeybox, you&apos;re already invited in.
+                    No booking, no prep—open the door alone or with someone who
+                    matters.
+                  </p>
                 </div>
-                <div className="step">
-                  <span className="step-num">02</span>
-                  <div className="step-content">
-                    <h3>answer four questions</h3>
-                    <p>
-                      AI-curated prompts, designed by humans, guide you and
-                      whoever you&apos;re with.
-                    </p>
-                  </div>
+              </li>
+              <li className="step">
+                <span className="step-num" aria-hidden="true">
+                  02
+                </span>
+                <div className="step-body">
+                  <h3>four questions, human words</h3>
+                  <p>
+                    Prompts are written by people who care about good
+                    conversation. The booth helps with pacing and flow; the
+                    warmth and intent stay human.
+                  </p>
                 </div>
-                <div className="step">
-                  <span className="step-num">03</span>
-                  <div className="step-content">
-                    <h3>take something real</h3>
-                    <p>
-                      Walk out with a physical photo strip and a private,
-                      cinema-quality video. Yours forever.
-                    </p>
-                  </div>
+              </li>
+              <li className="step">
+                <span className="step-num" aria-hidden="true">
+                  03
+                </span>
+                <div className="step-body">
+                  <h3>leave with something to hold</h3>
+                  <p>
+                    A physical photo strip in your hand, plus a private film—
+                    shot and finished so it feels like a memory, not a feed.
+                  </p>
                 </div>
-                <div className="step">
-                  <span className="step-num">04</span>
-                  <div className="step-content">
-                    <h3>it stays yours</h3>
-                    <p>No default sharing. Full control, always.</p>
-                  </div>
+              </li>
+              <li className="step">
+                <span className="step-num" aria-hidden="true">
+                  04
+                </span>
+                <div className="step-body">
+                  <h3>yours alone, unless you say otherwise</h3>
+                  <p>
+                    Nothing is shared by default. Keep it, download it, or let
+                    it go—your story stays under your control.
+                  </p>
                 </div>
-              </div>
-            </div>
+              </li>
+            </ol>
           </div>
         </div>
       </div>
 
-      <div className="bg-dark2">
+      <div className="bg-black">
         <div className="inner">
           <div className="artifact-grid">
             <div>
