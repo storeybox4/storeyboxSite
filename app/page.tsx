@@ -5,7 +5,15 @@ export default function Home() {
     <>
       <nav>
         <a href="#" className="nav-logo">
-          storeybox
+          <Image
+            src="/assets/g12.png"
+            alt="storeybox"
+            width={1024}
+            height={1024}
+            className="nav-logo-img"
+            sizes="36px"
+            priority
+          />
         </a>
         <div className="nav-links">
           <a href="#how">how it works</a>
@@ -21,12 +29,10 @@ export default function Home() {
         <div className="hero-bg" />
         <div className="hero-inner">
           <h1 className="hero-headline">
-            <span className="hero-headline-line">step inside.</span>
-            <span className="hero-headline-line line-italic">four questions.</span>
-            <span className="hero-headline-line hero-headline-nowrap">take something real.</span>
+            <span className="hero-headline-line">storeybox</span>
           </h1>
-          <p className="hero-positioning">
-            A physical storytelling booth, placed where life actually happens.
+          <p className="hero-tagline">
+            take a moment
           </p>
           <div className="hero-actions">
             <a href="#locations" className="btn-primary">
@@ -66,17 +72,22 @@ export default function Home() {
         <div className="inner how-inner">
           <div className="how-layout">
             <header className="how-intro">
-              <p className="how-eyebrow">how it works</p>
-              <h2 className="section-headline section-headline--italic">
-                a space designed{" "}
+              <h2 className="section-headline">
+                a booth designed{" "}
                 <span className="section-headline-nowrap">
                   for real conversation
                 </span>
               </h2>
-              <p className="how-lead">
-                A few quiet minutes. No audience, no performance—just you, the
-                booth, and four questions meant to go somewhere real.
-              </p>
+              <div className="how-intro-photo">
+                <Image
+                  src="/assets/how-conversation.png"
+                  alt="Person smiling while holding a microphone in a warm outdoor setting"
+                  width={1024}
+                  height={768}
+                  sizes="(max-width: 900px) 100vw, min(520px, 48vw)"
+                  className="how-intro-photo-img"
+                />
+              </div>
             </header>
 
             <ol className="steps-list">
@@ -88,8 +99,7 @@ export default function Home() {
                   <h3>step inside</h3>
                   <p>
                     When you spot storeybox, you&apos;re already invited in.
-                    No booking, no prep—open the door alone or with someone who
-                    matters.
+                    Open the door alone or with someone who matters.
                   </p>
                 </div>
               </li>
@@ -98,7 +108,7 @@ export default function Home() {
                   02
                 </span>
                 <div className="step-body">
-                  <h3>four questions, human words</h3>
+                  <h3>four questions</h3>
                   <p>
                     Prompts are written by people who care about good
                     conversation. The booth helps with pacing and flow; the
@@ -113,8 +123,8 @@ export default function Home() {
                 <div className="step-body">
                   <h3>leave with something to hold</h3>
                   <p>
-                    A physical photo strip in your hand, plus a private film—
-                    shot and finished so it feels like a memory, not a feed.
+                    A physical photo strip in your hand, plus a private film,
+                    shot and finished so it feels like a memory.
                   </p>
                 </div>
               </li>
@@ -126,7 +136,7 @@ export default function Home() {
                   <h3>yours alone, unless you say otherwise</h3>
                   <p>
                     Nothing is shared by default. Keep it, download it, or let
-                    it go—your story stays under your control.
+                    it go. Your story stays under your control.
                   </p>
                 </div>
               </li>
@@ -140,17 +150,11 @@ export default function Home() {
           <div className="artifact-grid">
             <div>
               <h2 className="section-headline">
-                something
-                <br />
-                to hold onto
+                The strip lives where you keep it.
               </h2>
               <p className="section-body">
-                Every session ends with a physical photo strip, a real object you
-                carry in your wallet, tape to a mirror, or tuck into a book.
-                Scan the QR and your story plays back, anytime, anywhere.
-                <strong className="section-body-emphasis">
-                  it lives where you keep it.
-                </strong>
+                Carry it in your wallet. Tape it to your mirror. Tuck it in a
+                book. Scan the QR and your story plays back, anytime, anywhere.
               </p>
             </div>
 
@@ -205,7 +209,7 @@ export default function Home() {
                   className="testimonial-attr"
                   style={{ display: "block", marginTop: 24 }}
                 >
-                  Drew Magro
+                  Drew M.
                 </span>
               </div>
             </div>
@@ -256,7 +260,7 @@ export default function Home() {
                 &ldquo;
               </span>
               <p className="testimonial-quote" style={{ marginTop: -8 }}>
-                It&apos;s so cute. I can&apos;t wait to use it at our wedding.
+                It&apos;s so cute. I reallyy want to use it at our wedding.
               </p>
               <span className="testimonial-attr">Abby J.</span>
             </div>
@@ -399,9 +403,6 @@ export default function Home() {
                   get access
                 </button>
               </div>
-              <p className="form-note">
-                no spam, just a message when we arrive.
-              </p>
             </div>
           </div>
         </div>
@@ -410,15 +411,34 @@ export default function Home() {
       <footer>
         <div className="footer-left">
           <div className="footer-logo">storeybox</div>
-          <div className="footer-tagline">
-            a place where human memory lives.
+          <div className="footer-manifesto">
+            <p className="footer-manifesto-lead">stories are disappearing.</p>
+            <p>
+              not because they aren&apos;t told,
+              <br />
+              but because they aren&apos;t held.
+            </p>
+            <p>
+              storeybox is a dedicated space.
+              <br />
+              four pictures. one moment.
+            </p>
+            <p>
+              captured with intention,
+              <br />
+              and carried forward as memory.
+            </p>
+            <p className="footer-manifesto-sig">guru and andreas</p>
           </div>
         </div>
-        <div className="footer-right">
-          <a href="#">instagram</a>
-          <a href="#">contact</a>
-          <a href="#">privacy</a>
-          <a href="https://storeybox.club">storeybox.club</a>
+        <div className="footer-right-col">
+          <div className="footer-right">
+            <a href="#">instagram</a>
+            <a href="#">contact</a>
+            <a href="#">privacy</a>
+            <a href="https://storeybox.club">storeybox.club</a>
+          </div>
+          <p className="footer-plot">for the plot</p>
         </div>
       </footer>
     </>
