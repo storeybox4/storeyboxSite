@@ -189,7 +189,7 @@ export default function Home() {
               className="section-headline"
               style={{ maxWidth: 640, margin: "0 auto" }}
             >
-              from people who&apos;ve been inside
+              in their words
             </h2>
           </div>
 
