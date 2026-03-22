@@ -798,6 +798,20 @@
       letter-spacing: 0.08em;
     }
 
+    .footer-sig-link {
+      color: inherit;
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.2em;
+      font-weight: inherit;
+      letter-spacing: inherit;
+      transition: color 0.2s;
+    }
+
+    .footer-sig-link:hover {
+      color: var(--footer-fg);
+    }
+
     .footer-logo {
       font-family: var(--font-head);
       font-size: 15px;

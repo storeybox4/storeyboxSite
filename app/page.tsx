@@ -422,7 +422,25 @@ export default function Home() {
               <br />
               and carried forward as memory.
             </p>
-            <p className="footer-manifesto-sig">guru and andreas</p>
+            <p className="footer-manifesto-sig">
+              <a
+                href="https://www.linkedin.com/in/gurul/"
+                className="footer-sig-link"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                guru
+              </a>{" "}
+              and{" "}
+              <a
+                href="https://www.linkedin.com/in/andreasgabrieljohnson/"
+                className="footer-sig-link"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                andreas
+              </a>
+            </p>
           </div>
         </div>
         <div className="footer-right-col">
