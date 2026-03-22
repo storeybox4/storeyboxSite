@@ -6,7 +6,7 @@ export default function Home() {
       <nav>
         <a href="#" className="nav-logo">
           <Image
-            src="/assets/g12.png"
+            src="/assets/header-logo.png"
             alt="storeybox"
             width={1024}
             height={1024}
