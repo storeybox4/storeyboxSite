@@ -113,6 +113,49 @@ export default function Home() {
         </div>
       </div>
 
+      <div className="bg-dark2">
+        <div className="inner">
+          <div className="artifact-grid">
+            <div>
+              <h2 className="section-headline">
+                something
+                <br />
+                to hold onto
+              </h2>
+              <p className="section-body">
+                Every session ends with a physical photo strip, a real object you
+                carry in your wallet, tape to a mirror, or tuck into a book.
+                Scan the QR and your story plays back, anytime, anywhere.
+                <strong className="section-body-emphasis">
+                  it lives where you keep it.
+                </strong>
+              </p>
+            </div>
+
+            <div className="strip-visual">
+              <div className="photo-strip">
+                <Image
+                  src="/assets/strip-women.png"
+                  alt="storeybox photo strip: scan for video, four session photos and prompts"
+                  width={341}
+                  height={1024}
+                  sizes="(max-width: 900px) 28vw, 17vw"
+                />
+              </div>
+              <div className="photo-strip">
+                <Image
+                  src="/assets/strip-men.png"
+                  alt="storeybox photo strip sample with QR and interview frames"
+                  width={341}
+                  height={1024}
+                  sizes="(max-width: 900px) 28vw, 17vw"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <div className="bg-black">
         <div className="inner">
           <div className="testimonials-header">
@@ -239,49 +282,6 @@ export default function Home() {
                 Just absolute joy.
               </p>
               <span className="testimonial-attr">Lily R.</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div className="bg-dark2">
-        <div className="inner">
-          <div className="artifact-grid">
-            <div>
-              <h2 className="section-headline">
-                something
-                <br />
-                to hold onto
-              </h2>
-              <p className="section-body">
-                Every session ends with a physical photo strip, a real object you
-                carry in your wallet, tape to a mirror, or tuck into a book.
-                Scan the QR and your story plays back, anytime, anywhere.
-                <strong className="section-body-emphasis">
-                  it lives where you keep it.
-                </strong>
-              </p>
-            </div>
-
-            <div className="strip-visual">
-              <div className="photo-strip">
-                <Image
-                  src="/assets/strip-women.png"
-                  alt="storeybox photo strip: scan for video, four session photos and prompts"
-                  width={341}
-                  height={1024}
-                  sizes="(max-width: 900px) 28vw, 17vw"
-                />
-              </div>
-              <div className="photo-strip">
-                <Image
-                  src="/assets/strip-men.png"
-                  alt="storeybox photo strip sample with QR and interview frames"
-                  width={341}
-                  height={1024}
-                  sizes="(max-width: 900px) 28vw, 17vw"
-                />
-              </div>
             </div>
           </div>
         </div>
