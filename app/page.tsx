@@ -324,11 +324,7 @@ export default function Home() {
                 where storeybox appears
               </h2>
             </div>
-            <a
-              href="#waitlist"
-              className="btn-ghost"
-              style={{ flexShrink: 0 }}
-            >
+            <a href="#waitlist" className="btn-ghost">
               request a location
             </a>
           </div>
@@ -436,7 +432,6 @@ export default function Home() {
             <a href="#">instagram</a>
             <a href="#">contact</a>
             <a href="#">privacy</a>
-            <a href="https://storeybox.club">storeybox.club</a>
           </div>
           <p className="footer-plot">for the plot</p>
         </div>
