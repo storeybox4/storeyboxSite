@@ -686,13 +686,17 @@
     }
 
     .cta-inner {
-      max-width: 1200px;
+      max-width: 1280px;
       margin: 0 auto;
       padding: 120px 56px;
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 80px;
-      align-items: center;
+      grid-template-columns: minmax(0, 0.62fr) minmax(0, 1.38fr);
+      gap: clamp(40px, 6vw, 80px);
+      align-items: end;
+    }
+
+    .cta-inner > * {
+      min-width: 0;
     }
 
     .cta-headline {
@@ -703,64 +707,40 @@
       font-weight: 700;
       color: var(--pure-white);
       text-wrap: balance;
+      max-width: 100%;
+      overflow-wrap: break-word;
     }
 
-    .cta-right {}
+    .cta-right {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      width: 100%;
+      min-width: 0;
+      max-width: none;
+    }
 
     .cta-body {
-      font-size: 15px;
+      font-size: clamp(15px, 1.15vw, 17px);
       line-height: 1.65;
       color: var(--mid-grey);
       margin-bottom: 16px;
       font-weight: 400;
+      width: 100%;
+      max-width: none;
     }
 
-    .waitlist-form {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
+    .waitlist-cta {
+      margin-top: 8px;
+      width: 100%;
     }
 
-    .input-row {
-      display: flex;
-      gap: 0;
+    .waitlist-cta .btn-primary {
+      width: 100%;
+      max-width: 100%;
+      text-align: center;
+      box-sizing: border-box;
     }
-
-    .waitlist-input {
-      flex: 1;
-      padding: 17px 20px;
-      background: var(--black);
-      border: 1px solid var(--border2);
-      border-right: none;
-      color: var(--pure-white);
-      font-family: var(--font-body);
-      font-size: 13px;
-      outline: none;
-      transition: border-color 0.2s;
-      font-weight: 400;
-    }
-
-    .waitlist-input::placeholder { color: var(--muted); }
-    .waitlist-input:focus { border-color: var(--mid-grey); }
-
-    .waitlist-input:focus + .btn-primary-sm { border-color: var(--mid-grey); }
-
-    .btn-primary-sm {
-      padding: 17px 28px;
-      background: var(--pure-white);
-      color: var(--black);
-      font-family: var(--font-body);
-      font-size: 10px;
-      letter-spacing: 0.16em;
-      text-transform: lowercase;
-      border: 1px solid var(--pure-white);
-      cursor: pointer;
-      font-weight: 600;
-      white-space: nowrap;
-      transition: all 0.2s;
-    }
-
-    .btn-primary-sm:hover { background: var(--near-white); }
 
     /* ═══════════════════════════════════════
        FOOTER
@@ -1020,7 +1000,4 @@
       .hero-headline { font-size: clamp(32px, 11vw, 64px); }
       .footer-plot { font-size: clamp(32px, 11vw, 64px); }
       .cta-headline { font-size: clamp(26px, 8.5vw, 44px); }
-      .input-row { flex-direction: column; gap: 0; }
-      .waitlist-input { border-right: 1px solid var(--border2); border-bottom: none; }
-      .btn-primary-sm { width: 100%; }
     }

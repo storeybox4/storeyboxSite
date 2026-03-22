@@ -322,7 +322,7 @@ export default function Home() {
                 className="section-headline"
                 style={{ marginBottom: 0 }}
               >
-                where storeybox appears
+                where we are
               </h2>
             </div>
             <a href="#waitlist" className="btn-ghost">
@@ -382,24 +382,21 @@ export default function Home() {
           </div>
           <div className="cta-right">
             <p className="cta-body">
-              We place storeybox in high-traffic spaces:
-              <br />
-              campuses, cities, events, and pop-ups.
-              <br />
-              Tell us where to go next.
+              We place storeybox in high-traffic spaces:{" "}
+              <strong>
+                campuses, cities, events, venues, and pop-ups
+              </strong>
+              . Tell us where to go next.
             </p>
-            <div className="waitlist-form">
-              <div className="input-row">
-                <input
-                  className="waitlist-input"
-                  type="email"
-                  placeholder="your email address"
-                  aria-label="Email address"
-                />
-                <button className="btn-primary-sm" type="submit">
-                  get access
-                </button>
-              </div>
+            <div className="waitlist-cta">
+              <a
+                href="https://docs.google.com/forms/d/e/1FAIpQLSe4BYasJR_poDqHfGvPXVyCo7UNa4rmQ_fPAB15fOHDbfHCWQ/viewform?usp=publish-editor"
+                className="btn-primary"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                get access
+              </a>
             </div>
           </div>
         </div>
@@ -430,9 +427,20 @@ export default function Home() {
         </div>
         <div className="footer-right-col">
           <div className="footer-right">
-            <a href="#">instagram</a>
-            <a href="#">contact</a>
-            <a href="#">privacy</a>
+            <a
+              href="https://www.instagram.com/storeyboxhq/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              instagram
+            </a>
+            <a
+              href="https://www.linkedin.com/company/storeybox"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              linkedin
+            </a>
           </div>
           <p className="footer-plot">for the plot</p>
         </div>
