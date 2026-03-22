@@ -274,7 +274,7 @@ export default function Home() {
                 It was nice to have the opportunity to reflect on our friendship
                 and see how far we&apos;ve come.
               </p>
-              <span className="testimonial-attr">Celina Ynion</span>
+              <span className="testimonial-attr">Celina Y.</span>
             </div>
 
             <div className="testimonial-card">
