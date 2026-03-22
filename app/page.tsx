@@ -63,7 +63,7 @@ export default function Home() {
           </div>
           <div className="stat-item">
             <span className="stat-num">200+</span>
-            <span className="stat-label">sessions</span>
+            <span className="stat-label">all time sessions</span>
           </div>
         </div>
       </div>
@@ -260,7 +260,8 @@ export default function Home() {
                 &ldquo;
               </span>
               <p className="testimonial-quote" style={{ marginTop: -8 }}>
-                It&apos;s so cute. I reallyy want to use it at our wedding.
+                it&apos;s so cute. i can&apos;t wait to look back at this after
+                our wedding.
               </p>
               <span className="testimonial-attr">Abby J.</span>
             </div>
@@ -337,7 +338,7 @@ export default function Home() {
               <div className="location-meta">
                 <span className="location-status status-live">
                   <span className="location-dot-live" />
-                  live
+                  200+ stories collected
                 </span>
                 <span className="location-arrow">→</span>
               </div>
