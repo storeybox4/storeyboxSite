@@ -499,7 +499,11 @@
     ═══════════════════════════════════════ */
     .testimonials-header {
       text-align: center;
-      margin-bottom: 80px;
+      margin-bottom: 36px;
+    }
+
+    .testimonials-header .section-headline {
+      margin-bottom: 0;
     }
 
     .testimonials-grid {
@@ -522,7 +526,22 @@
       flex-direction: row;
       gap: 60px;
       align-items: center;
-      padding: 56px 60px;
+      padding: 40px 60px 48px;
+    }
+
+    .testimonial-card.featured .quote-mark {
+      margin-bottom: -14px;
+      line-height: 0.72;
+    }
+
+    .testimonial-card.featured .testimonial-attr {
+      display: block;
+      margin-top: 12px;
+    }
+
+    .testimonial-featured-inner {
+      flex: 1;
+      min-width: 0;
     }
 
     .quote-mark {
@@ -545,6 +564,7 @@
 
     .testimonial-card.featured .testimonial-quote {
       font-size: 22px;
+      margin-top: -4px;
     }
 
     .testimonial-quote--shout {

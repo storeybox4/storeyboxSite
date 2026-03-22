@@ -195,22 +195,14 @@ export default function Home() {
 
           <div className="testimonials-grid">
             <div className="testimonial-card featured">
-              <div style={{ flex: 1 }}>
+              <div className="testimonial-featured-inner">
                 <span className="quote-mark">&ldquo;</span>
-                <p
-                  className="testimonial-quote"
-                  style={{ marginTop: -12 }}
-                >
+                <p className="testimonial-quote">
                   I was struck while we were doing it that we might be watching
                   this video years later, and that this was acting as a sort of
                   time capsule, which meant a lot to me.
                 </p>
-                <span
-                  className="testimonial-attr"
-                  style={{ display: "block", marginTop: 24 }}
-                >
-                  Drew M.
-                </span>
+                <span className="testimonial-attr">Drew M.</span>
               </div>
             </div>
 
