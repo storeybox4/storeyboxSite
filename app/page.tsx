@@ -48,10 +48,8 @@ export default function Home() {
       <div id="stats">
         <div className="stats-inner">
           <div className="stat-item">
-            <span className="stat-num">
-              4.6<sup>/5</sup>
-            </span>
-            <span className="stat-label">avg enjoyment</span>
+            <span className="stat-num">556</span>
+            <span className="stat-label">stories captured</span>
           </div>
           <div className="stat-item">
             <span className="stat-num">100%</span>
@@ -59,11 +57,19 @@ export default function Home() {
           </div>
           <div className="stat-item">
             <span className="stat-num">~7 min</span>
-            <span className="stat-label">avg session</span>
+            <span className="stat-label">typical visit</span>
           </div>
           <div className="stat-item">
-            <span className="stat-num">556</span>
-            <span className="stat-label">stories captured</span>
+            <span className="stat-num stat-num-rating">
+              <span className="stat-num-rating-star" aria-hidden="true">
+                ★
+              </span>
+              <span className="stat-num-rating-score">
+                <span className="stat-num-rating-val">4.6</span>
+                <span className="stat-num-rating-scale">/5</span>
+              </span>
+            </span>
+            <span className="stat-label">avg rating of experience</span>
           </div>
         </div>
       </div>
