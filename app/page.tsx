@@ -58,12 +58,12 @@ export default function Home() {
             <span className="stat-label">stories collected</span>
           </div>
           <div className="stat-item">
-            <span className="stat-num">200+</span>
+            <span className="stat-num">150+</span>
             <span className="stat-label">people visited the booth</span>
           </div>
           <div className="stat-item">
-            <span className="stat-num">~7 min</span>
-            <span className="stat-label">typical visit</span>
+            <span className="stat-num">100%</span>
+            <span className="stat-label">would do it again</span>
           </div>
           <div className="stat-item">
             <span className="stat-num stat-num-rating">
@@ -336,7 +336,7 @@ export default function Home() {
               <div className="location-meta">
                 <span className="location-status status-live">
                   <span className="location-dot-live" />
-                  139 people visited the booth
+                  150+ people visited the booth
                 </span>
                 <span className="location-arrow">→</span>
               </div>
