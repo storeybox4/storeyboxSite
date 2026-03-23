@@ -156,7 +156,7 @@ export default function Home() {
           <div className="artifact-grid">
             <div>
               <h2 className="section-headline">
-                The story lives where you keep it.
+                The strip lives where you keep it.
               </h2>
               <p className="section-body">
                 Carry it in your wallet. Tape it to your mirror. Tuck it in a
