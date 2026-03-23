@@ -1,4 +1,6 @@
 import Image from "next/image";
+import { HowIntroPhoto } from "./HowIntroPhoto";
+import { StripSpread } from "./StripSpread";
 
 export default function Home() {
   return (
@@ -84,16 +86,7 @@ export default function Home() {
                   for real conversation
                 </span>
               </h2>
-              <div className="how-intro-photo">
-                <Image
-                  src="/assets/how-conversation.png"
-                  alt="Person smiling while holding a microphone in a warm outdoor setting"
-                  width={1024}
-                  height={768}
-                  sizes="(max-width: 900px) 100vw, min(520px, 48vw)"
-                  className="how-intro-photo-img"
-                />
-              </div>
+              <HowIntroPhoto />
             </header>
 
             <ol className="steps-list">
@@ -164,26 +157,7 @@ export default function Home() {
               </p>
             </div>
 
-            <div className="strip-visual">
-              <div className="photo-strip">
-                <Image
-                  src="/assets/strip-women.png"
-                  alt="storeybox photo strip: scan for video, four session photos and prompts"
-                  width={341}
-                  height={1024}
-                  sizes="(max-width: 900px) 28vw, 17vw"
-                />
-              </div>
-              <div className="photo-strip">
-                <Image
-                  src="/assets/strip-men.png"
-                  alt="storeybox photo strip sample with QR and interview frames"
-                  width={341}
-                  height={1024}
-                  sizes="(max-width: 900px) 28vw, 17vw"
-                />
-              </div>
-            </div>
+            <StripSpread />
           </div>
         </div>
       </div>
@@ -257,11 +231,13 @@ export default function Home() {
               <span className="quote-mark" style={{ fontSize: 40 }}>
                 &ldquo;
               </span>
-              <p className="testimonial-quote" style={{ marginTop: -8 }}>
-                it&apos;s so cute. i can&apos;t wait to look back at this after
-                our wedding.
+              <p
+                className="testimonial-quote testimonial-quote--shout"
+                style={{ marginTop: -8 }}
+              >
+                Just absolute joy.
               </p>
-              <span className="testimonial-attr">Abby J.</span>
+              <span className="testimonial-attr">Lily R.</span>
             </div>
 
             <div className="testimonial-card">
@@ -300,13 +276,11 @@ export default function Home() {
               <span className="quote-mark" style={{ fontSize: 40 }}>
                 &ldquo;
               </span>
-              <p
-                className="testimonial-quote testimonial-quote--shout"
-                style={{ marginTop: -8 }}
-              >
-                Just absolute joy.
+              <p className="testimonial-quote" style={{ marginTop: -8 }}>
+                it&apos;s so cute. i can&apos;t wait to look back at this after
+                our wedding.
               </p>
-              <span className="testimonial-attr">Lily R.</span>
+              <span className="testimonial-attr">Abby J.</span>
             </div>
           </div>
         </div>
@@ -331,19 +305,25 @@ export default function Home() {
           <div className="location-list">
             <div className="location-item">
               <span className="location-name">
-                La Mirada, CA · Biola University
+                La Mirada, CA ·{" "}
+                <span className="location-name-school location-name-school-biola">
+                  Biola University
+                </span>
               </span>
               <div className="location-meta">
                 <span className="location-status status-live">
                   <span className="location-dot-live" />
-                  139 people
+                  139 people visited the booth
                 </span>
                 <span className="location-arrow">→</span>
               </div>
             </div>
             <div className="location-item">
               <span className="location-name">
-                Seattle, WA · University of Washington
+                Seattle, WA ·{" "}
+                <span className="location-name-school location-name-school-uw">
+                  University of Washington
+                </span>
               </span>
               <div className="location-meta">
                 <span className="location-status status-soon">
@@ -381,9 +361,7 @@ export default function Home() {
           <div className="cta-right">
             <p className="cta-body">
               We place storeybox in high-traffic spaces:{" "}
-              <strong>
-                campuses, cities, events, venues, and pop-ups
-              </strong>
+              <strong>campuses, cities, events, venues, and pop-ups</strong>
               . Tell us where to go next.
             </p>
             <div className="waitlist-cta">
