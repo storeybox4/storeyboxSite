@@ -12,6 +12,9 @@ export const metadata: Metadata = {
   title: "storeybox",
   description:
     "A physical storytelling booth, placed where life actually happens.",
+  icons: {
+    icon: "/favicon.svg",
+  },
   openGraph: {
     title: "storeybox",
     description:
@@ -43,6 +46,12 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
+        <link
+          rel="icon"
+          href="/favicon.svg"
+          type="image/svg+xml"
+          sizes="any"
+        />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
           rel="preconnect"

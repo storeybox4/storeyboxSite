@@ -105,7 +105,7 @@ export default function Home() {
                   <h3>step inside</h3>
                   <p>
                     When you spot storeybox, you&apos;re already invited in.
-                    Step in alone or with someone who matters.
+                    Come in alone or with someone who matters.
                   </p>
                 </div>
               </li>
