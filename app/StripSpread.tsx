@@ -3,12 +3,6 @@
 import Image from "next/image";
 import { useCallback, useLayoutEffect, useRef } from "react";
 
-const easeOutCubic = (t: number) => 1 - (1 - t) ** 3;
-
-function lerp(a: number, b: number, t: number) {
-  return a + (b - a) * t;
-}
-
 const STRIPS = [
   {
     id: "women",
@@ -37,160 +31,94 @@ export function StripSpread() {
   const rootRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
-  const rafRef = useRef<number>(0);
-  const visibleRef = useRef(false);
   const stageWidthRef = useRef(0);
   const reduceMotionRef = useRef(false);
-  const coarsePointerRef = useRef(false);
-  const lastFrameTimeRef = useRef(0);
-  const lastRawRef = useRef<number | null>(null);
+  const isSpreadRef = useRef(false);
 
-  const applyFrame = useCallback(() => {
-    const el = rootRef.current;
-    if (!el) return;
-
-    const vh = window.innerHeight;
-    const rect = el.getBoundingClientRect();
-    const center = rect.top + rect.height / 2;
-    const start = vh * 0.92;
-    const end = vh * 0.5;
-    let raw = (start - center) / (start - end);
-    raw = Math.max(0, Math.min(1, raw));
-
-    if (
-      lastRawRef.current !== null &&
-      Math.abs(lastRawRef.current - raw) < 0.003
-    ) {
-      return;
-    }
-    lastRawRef.current = raw;
-
-    const pRaw = reduceMotionRef.current ? 1 : raw;
-    const p = easeOutCubic(pRaw);
+  const applyLayout = useCallback(() => {
     const stageW = stageWidthRef.current;
-
     if (!stageW) return;
 
     STRIPS.forEach((strip, i) => {
       const node = cardRefs.current[i];
       if (!node) return;
 
-      const sx = strip.stack.x;
-      const sy = strip.stack.y;
-      const sr = strip.stack.rot;
-      const ss = strip.stack.sc;
-      const ex = strip.spread.x * stageW;
-      const ey = strip.spread.y * stageW;
-      const er = strip.spread.rot;
-      const es = strip.spread.sc;
-      const tx = lerp(sx, ex, p);
-      const ty = lerp(sy, ey, p);
-      const rot = lerp(sr, er, p);
-      const sc = lerp(ss, es, p);
-      const z = Math.round(lerp(strip.stack.z, strip.spread.z, p));
+      const pose = isSpreadRef.current || reduceMotionRef.current
+        ? strip.spread
+        : strip.stack;
+      const tx = isSpreadRef.current || reduceMotionRef.current
+        ? pose.x * stageW
+        : pose.x;
+      const ty = isSpreadRef.current || reduceMotionRef.current
+        ? pose.y * stageW
+        : pose.y;
 
-      node.style.transform = `translate3d(calc(-50% + ${tx}px), calc(-50% + ${ty}px), 0) rotate(${rot}deg) scale(${sc})`;
-      node.style.zIndex = String(z);
+      node.style.transform = `translate3d(calc(-50% + ${tx}px), calc(-50% + ${ty}px), 0) rotate(${pose.rot}deg) scale(${pose.sc})`;
+      node.style.zIndex = String(pose.z);
     });
   }, []);
 
   useLayoutEffect(() => {
     const stage = stageRef.current;
+    const root = rootRef.current;
     const updateStageWidth = () => {
       stageWidthRef.current = stage?.clientWidth ?? 0;
     };
 
     const reduceMotionMq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const coarsePointerMq = window.matchMedia("(pointer: coarse)");
-
     reduceMotionRef.current = reduceMotionMq.matches;
-    coarsePointerRef.current = coarsePointerMq.matches;
     updateStageWidth();
-
-    const schedule = () => {
-      if (!visibleRef.current && !reduceMotionRef.current) {
-        return;
-      }
-
-      if (rafRef.current) cancelAnimationFrame(rafRef.current);
-      rafRef.current = requestAnimationFrame((time) => {
-        if (
-          coarsePointerRef.current &&
-          !reduceMotionRef.current &&
-          time - lastFrameTimeRef.current < 32
-        ) {
-          rafRef.current = 0;
-          return;
-        }
-
-        lastFrameTimeRef.current = time;
-        rafRef.current = 0;
-        applyFrame();
-      });
-    };
-
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule);
-    window.addEventListener("load", schedule);
-
-    const root = rootRef.current;
     const ro = new ResizeObserver(() => {
       updateStageWidth();
-      schedule();
+      applyLayout();
     });
-    if (root) ro.observe(root);
     if (stage) ro.observe(stage);
+    if (root) ro.observe(root);
 
     const io = new IntersectionObserver(
       ([entry]) => {
-        visibleRef.current = entry?.isIntersecting ?? false;
-        schedule();
+        const shouldSpread =
+          reduceMotionRef.current ||
+          (entry?.isIntersecting ?? false) &&
+            (entry?.intersectionRatio ?? 0) >= 0.25;
+
+        if (shouldSpread === isSpreadRef.current) return;
+        isSpreadRef.current = shouldSpread;
+        applyLayout();
       },
       {
-        threshold: [0, 0.15, 0.35, 0.6, 1],
-        rootMargin: "20% 0px 20% 0px",
+        threshold: [0, 0.25, 1],
+        rootMargin: "0px 0px -8% 0px",
       },
     );
     if (root) io.observe(root);
 
     const onReduceMotionChange = (event: MediaQueryListEvent) => {
       reduceMotionRef.current = event.matches;
-      lastRawRef.current = null;
-      schedule();
-    };
-    const onCoarsePointerChange = (event: MediaQueryListEvent) => {
-      coarsePointerRef.current = event.matches;
-      lastFrameTimeRef.current = 0;
-      schedule();
+      if (event.matches) {
+        isSpreadRef.current = true;
+      }
+      applyLayout();
     };
 
     if (reduceMotionMq.addEventListener) {
       reduceMotionMq.addEventListener("change", onReduceMotionChange);
-      coarsePointerMq.addEventListener("change", onCoarsePointerChange);
     } else {
       reduceMotionMq.addListener(onReduceMotionChange);
-      coarsePointerMq.addListener(onCoarsePointerChange);
     }
 
-    visibleRef.current = true;
-    schedule();
+    applyLayout();
 
     return () => {
-      window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
-      window.removeEventListener("load", schedule);
       ro.disconnect();
       io.disconnect();
       if (reduceMotionMq.removeEventListener) {
         reduceMotionMq.removeEventListener("change", onReduceMotionChange);
-        coarsePointerMq.removeEventListener("change", onCoarsePointerChange);
       } else {
         reduceMotionMq.removeListener(onReduceMotionChange);
-        coarsePointerMq.removeListener(onCoarsePointerChange);
       }
-      if (rafRef.current) cancelAnimationFrame(rafRef.current);
     };
-  }, [applyFrame]);
+  }, [applyLayout]);
 
   return (
     <div className="strip-fan" ref={rootRef}>
