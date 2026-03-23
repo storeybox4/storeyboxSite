@@ -54,12 +54,12 @@ export default function Home() {
       <div id="stats">
         <div className="stats-inner">
           <div className="stat-item">
-            <span className="stat-num">556</span>
-            <span className="stat-label">stories captured</span>
+            <span className="stat-num">600+</span>
+            <span className="stat-label">stories collected</span>
           </div>
           <div className="stat-item">
-            <span className="stat-num">100%</span>
-            <span className="stat-label">would do it again</span>
+            <span className="stat-num">200+</span>
+            <span className="stat-label">people visited the booth</span>
           </div>
           <div className="stat-item">
             <span className="stat-num">~7 min</span>
