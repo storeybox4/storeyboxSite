@@ -39,11 +39,15 @@ export function StripSpread() {
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
   const rafRef = useRef<number>(0);
   const visibleRef = useRef(false);
+  const stageWidthRef = useRef(0);
+  const reduceMotionRef = useRef(false);
+  const coarsePointerRef = useRef(false);
+  const lastFrameTimeRef = useRef(0);
+  const lastRawRef = useRef<number | null>(null);
 
   const applyFrame = useCallback(() => {
     const el = rootRef.current;
-    const stage = stageRef.current;
-    if (!el || !stage) return;
+    if (!el) return;
 
     const vh = window.innerHeight;
     const rect = el.getBoundingClientRect();
@@ -53,12 +57,17 @@ export function StripSpread() {
     let raw = (start - center) / (start - end);
     raw = Math.max(0, Math.min(1, raw));
 
-    const reduceMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-    const pRaw = reduceMotion ? 1 : raw;
+    if (
+      lastRawRef.current !== null &&
+      Math.abs(lastRawRef.current - raw) < 0.003
+    ) {
+      return;
+    }
+    lastRawRef.current = raw;
+
+    const pRaw = reduceMotionRef.current ? 1 : raw;
     const p = easeOutCubic(pRaw);
-    const stageW = stage.getBoundingClientRect().width || stage.offsetWidth;
+    const stageW = stageWidthRef.current;
 
     if (!stageW) return;
 
@@ -80,19 +89,44 @@ export function StripSpread() {
       const sc = lerp(ss, es, p);
       const z = Math.round(lerp(strip.stack.z, strip.spread.z, p));
 
-      node.style.transform = `translate(-50%, -50%) translate(${tx}px, ${ty}px) rotate(${rot}deg) scale(${sc})`;
+      node.style.transform = `translate3d(calc(-50% + ${tx}px), calc(-50% + ${ty}px), 0) rotate(${rot}deg) scale(${sc})`;
       node.style.zIndex = String(z);
     });
   }, []);
 
   useLayoutEffect(() => {
+    const stage = stageRef.current;
+    const updateStageWidth = () => {
+      stageWidthRef.current = stage?.clientWidth ?? 0;
+    };
+
+    const reduceMotionMq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const coarsePointerMq = window.matchMedia("(pointer: coarse)");
+
+    reduceMotionRef.current = reduceMotionMq.matches;
+    coarsePointerRef.current = coarsePointerMq.matches;
+    updateStageWidth();
+
     const schedule = () => {
-      if (!visibleRef.current && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      if (!visibleRef.current && !reduceMotionRef.current) {
         return;
       }
 
       if (rafRef.current) cancelAnimationFrame(rafRef.current);
-      rafRef.current = requestAnimationFrame(applyFrame);
+      rafRef.current = requestAnimationFrame((time) => {
+        if (
+          coarsePointerRef.current &&
+          !reduceMotionRef.current &&
+          time - lastFrameTimeRef.current < 32
+        ) {
+          rafRef.current = 0;
+          return;
+        }
+
+        lastFrameTimeRef.current = time;
+        rafRef.current = 0;
+        applyFrame();
+      });
     };
 
     window.addEventListener("scroll", schedule, { passive: true });
@@ -100,8 +134,10 @@ export function StripSpread() {
     window.addEventListener("load", schedule);
 
     const root = rootRef.current;
-    const stage = stageRef.current;
-    const ro = new ResizeObserver(schedule);
+    const ro = new ResizeObserver(() => {
+      updateStageWidth();
+      schedule();
+    });
     if (root) ro.observe(root);
     if (stage) ro.observe(stage);
 
@@ -117,10 +153,24 @@ export function StripSpread() {
     );
     if (root) io.observe(root);
 
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const onMq = schedule;
-    if (mq.addEventListener) mq.addEventListener("change", onMq);
-    else mq.addListener(onMq);
+    const onReduceMotionChange = (event: MediaQueryListEvent) => {
+      reduceMotionRef.current = event.matches;
+      lastRawRef.current = null;
+      schedule();
+    };
+    const onCoarsePointerChange = (event: MediaQueryListEvent) => {
+      coarsePointerRef.current = event.matches;
+      lastFrameTimeRef.current = 0;
+      schedule();
+    };
+
+    if (reduceMotionMq.addEventListener) {
+      reduceMotionMq.addEventListener("change", onReduceMotionChange);
+      coarsePointerMq.addEventListener("change", onCoarsePointerChange);
+    } else {
+      reduceMotionMq.addListener(onReduceMotionChange);
+      coarsePointerMq.addListener(onCoarsePointerChange);
+    }
 
     visibleRef.current = true;
     schedule();
@@ -131,8 +181,13 @@ export function StripSpread() {
       window.removeEventListener("load", schedule);
       ro.disconnect();
       io.disconnect();
-      if (mq.removeEventListener) mq.removeEventListener("change", onMq);
-      else mq.removeListener(onMq);
+      if (reduceMotionMq.removeEventListener) {
+        reduceMotionMq.removeEventListener("change", onReduceMotionChange);
+        coarsePointerMq.removeEventListener("change", onCoarsePointerChange);
+      } else {
+        reduceMotionMq.removeListener(onReduceMotionChange);
+        coarsePointerMq.removeListener(onCoarsePointerChange);
+      }
       if (rafRef.current) cancelAnimationFrame(rafRef.current);
     };
   }, [applyFrame]);

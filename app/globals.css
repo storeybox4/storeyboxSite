@@ -676,6 +676,7 @@
       width: 100%;
       max-width: 560px;
       min-height: clamp(300px, 44vw, 420px);
+      contain: layout paint;
     }
 
     .strip-fan-card {
@@ -685,6 +686,8 @@
       width: clamp(112px, 17vw, 200px);
       transform-origin: center center;
       will-change: transform;
+      backface-visibility: hidden;
+      transform: translateZ(0);
     }
 
     .photo-strip {
@@ -1052,6 +1055,11 @@
         min-height: clamp(260px, 78vw, 360px);
       }
       .strip-fan-card { width: clamp(96px, 28vw, 160px); }
+      .photo-strip {
+        box-shadow:
+          0 12px 28px rgba(12, 12, 11, 0.18),
+          0 0 0 1px rgba(12,12,11,0.1);
+      }
       .testimonials-grid { grid-template-columns: 1fr; gap: 1px; }
       .testimonial-card.featured { grid-column: span 1; flex-direction: column; padding: 40px 32px; }
       .stats-inner { flex-wrap: wrap; }
