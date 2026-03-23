@@ -247,7 +247,7 @@ export default function Home() {
               <span className="testimonial-attr">Audrey W.</span>
             </div>
 
-            <div className="testimonial-card">
+            <div className="testimonial-card desktop-only-testimonial">
               <span className="quote-mark" style={{ fontSize: 40 }}>
                 &ldquo;
               </span>
