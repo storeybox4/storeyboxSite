@@ -676,7 +676,8 @@
       width: 100%;
       max-width: 560px;
       min-height: clamp(300px, 44vw, 420px);
-      contain: layout paint;
+      contain: layout;
+      overflow: visible;
     }
 
     .strip-fan-card {
@@ -1051,11 +1052,11 @@
       .inner { padding: 80px 28px; }
       .artifact-grid, .cta-inner { grid-template-columns: 1fr; gap: 60px; }
       .strip-fan {
-        min-height: clamp(260px, 72vw, 360px);
-        padding: 8px 0 20px;
+        min-height: clamp(420px, 122vw, 560px);
+        padding: 16px 0 56px;
       }
       .strip-fan-stage {
-        min-height: clamp(260px, 78vw, 360px);
+        min-height: clamp(420px, 128vw, 580px);
       }
       .strip-fan-card { width: clamp(96px, 28vw, 160px); }
       .photo-strip {
@@ -1067,9 +1068,7 @@
         margin-bottom: 28px;
       }
       .testimonials-grid {
-        display: grid;
-        grid-auto-flow: column;
-        grid-auto-columns: minmax(82vw, 1fr);
+        display: flex;
         gap: 14px;
         overflow-x: auto;
         overscroll-behavior-x: contain;
@@ -1085,6 +1084,9 @@
         display: none;
       }
       .testimonial-card {
+        flex: 0 0 84vw;
+        width: 84vw;
+        max-width: 84vw;
         min-height: 240px;
         padding: 34px 28px 30px;
         border: 1px solid var(--border);
@@ -1106,6 +1108,10 @@
       }
       .testimonial-quote {
         font-size: 17px;
+        line-height: 1.45;
+        text-wrap: pretty;
+        overflow-wrap: normal;
+        word-break: normal;
       }
       .stats-inner { flex-wrap: wrap; }
       .stat-item {
