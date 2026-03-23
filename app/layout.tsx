@@ -12,6 +12,27 @@ export const metadata: Metadata = {
   title: "storeybox",
   description:
     "A physical storytelling booth, placed where life actually happens.",
+  openGraph: {
+    title: "storeybox",
+    description:
+      "A physical storytelling booth, placed where life actually happens.",
+    images: [
+      {
+        url: "/share-preview.png",
+        width: 1365,
+        height: 768,
+        alt: "future you is watching",
+      },
+    ],
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "storeybox",
+    description:
+      "A physical storytelling booth, placed where life actually happens.",
+    images: ["/share-preview.png"],
+  },
 };
 
 export default function RootLayout({

@@ -174,6 +174,19 @@ export default function Home() {
           </div>
 
           <div className="testimonials-grid">
+            <div className="testimonial-card mobile-only-testimonial">
+              <span className="quote-mark" style={{ fontSize: 40 }}>
+                &ldquo;
+              </span>
+              <p
+                className="testimonial-quote testimonial-quote--shout"
+                style={{ marginTop: -8 }}
+              >
+                Just absolute joy.
+              </p>
+              <span className="testimonial-attr">Lily R.</span>
+            </div>
+
             <div className="testimonial-card featured">
               <div className="testimonial-featured-inner">
                 <span className="quote-mark">&ldquo;</span>

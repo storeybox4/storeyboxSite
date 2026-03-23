@@ -654,6 +654,10 @@
       display: none;
     }
 
+    .mobile-only-testimonial {
+      display: none;
+    }
+
     /* ═══════════════════════════════════════
        ARTIFACT / PHOTO STRIP
     ═══════════════════════════════════════ */
@@ -1126,6 +1130,9 @@
         background:
           linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0)),
           var(--black);
+      }
+      .mobile-only-testimonial {
+        display: flex;
       }
       .testimonial-card.featured {
         grid-column: span 1;
