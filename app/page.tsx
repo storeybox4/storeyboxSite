@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { HeroCut } from "./HeroCut";
 import { HowIntroPhoto } from "./HowIntroPhoto";
 import { StripSpread } from "./StripSpread";
 
@@ -30,19 +31,25 @@ export default function Home() {
       <section id="hero">
         <div className="hero-bg" />
         <div className="hero-inner">
-          <h1 className="hero-headline">
-            <span className="hero-headline-line">storeybox</span>
-          </h1>
-          <p className="hero-tagline">
-            take a moment
-          </p>
-          <div className="hero-actions">
-            <a href="#locations" className="btn-primary">
-              find a booth
-            </a>
-            <a href="#how" className="btn-ghost">
-              see how it works
-            </a>
+          <div className="hero-layout">
+            <div className="hero-copy">
+              <h1 className="hero-headline">
+                <span className="hero-headline-line">storeybox</span>
+              </h1>
+              <p className="hero-tagline">
+                take a moment
+              </p>
+              <div className="hero-actions">
+                <a href="#locations" className="btn-primary">
+                  find a booth
+                </a>
+                <a href="#how" className="btn-ghost">
+                  see how it works
+                </a>
+              </div>
+            </div>
+
+            <HeroCut />
           </div>
         </div>
       </section>
