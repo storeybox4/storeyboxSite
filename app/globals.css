@@ -196,25 +196,27 @@
     }
 
     .hero-copy {
+      display: grid;
+      gap: clamp(10px, 1.2vw, 16px);
       min-width: 0;
-      max-width: 560px;
-      justify-self: center;
-      width: 100%;
+      width: min(100%, 560px);
+      justify-self: start;
+      align-self: center;
       transform: translateY(-10px);
     }
 
     .hero-headline {
       font-family: var(--font-head);
-      font-size: clamp(52px, 8.5vw, 108px);
-      line-height: 0.95;
+      font-size: clamp(52px, 8vw, 100px);
+      line-height: 0.92;
       letter-spacing: -0.02em;
       color: var(--pure-white);
       font-weight: 700;
-      margin-bottom: clamp(12px, 2vw, 20px);
+      margin: 0;
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      gap: clamp(12px, 1.4vw, 24px);
+      gap: 0;
     }
 
     .hero-headline-line {
@@ -224,13 +226,13 @@
 
     .hero-tagline {
       font-family: var(--font-body);
-      font-size: clamp(15px, 2.1vw, 18px);
-      line-height: 1.65;
+      font-size: clamp(15px, 1.8vw, 18px);
+      line-height: 1.2;
       color: var(--mid-grey);
       max-width: min(100%, 36rem);
-      margin-bottom: 48px;
+      margin: 0;
       font-weight: 400;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.01em;
     }
 
     .hero-actions {
@@ -238,11 +240,13 @@
       gap: 16px;
       flex-wrap: wrap;
       align-items: center;
+      margin-top: 20px;
     }
 
     .hero-screen-shell {
       position: relative;
-      justify-self: center;
+      justify-self: end;
+      align-self: center;
       width: min(100%, 840px);
     }
 
@@ -277,9 +281,7 @@
     .hero-video {
       display: block;
       width: 100%;
-      aspect-ratio: 16 / 10;
-      object-fit: cover;
-      object-position: center;
+      height: auto;
       background: #d8d8d1;
     }
 
@@ -1132,6 +1134,9 @@
       }
       .hero-copy {
         max-width: 100%;
+        width: 100%;
+        justify-self: stretch;
+        gap: 14px;
       }
       .hero-headline {
         font-size: clamp(36px, 10vw, 80px);
@@ -1159,7 +1164,7 @@
         border-radius: 20px;
       }
       .hero-video {
-        aspect-ratio: 16 / 10;
+        height: auto;
       }
       .hero-screen-badge {
         left: 14px;

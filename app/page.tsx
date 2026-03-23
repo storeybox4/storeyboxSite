@@ -36,9 +36,6 @@ export default function Home() {
               <h1 className="hero-headline">
                 <span className="hero-headline-line">storeybox</span>
               </h1>
-              <p className="hero-tagline">
-                take a moment
-              </p>
               <div className="hero-actions">
                 <a href="#locations" className="btn-primary">
                   find a booth
