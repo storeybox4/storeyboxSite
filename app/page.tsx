@@ -283,6 +283,12 @@ export default function Home() {
               <span className="testimonial-attr">Abby J.</span>
             </div>
           </div>
+
+          <div className="testimonials-swipe-hint" aria-hidden="true">
+            <span className="testimonials-swipe-hint-line" />
+            <span className="testimonials-swipe-hint-text">scroll</span>
+            <span className="testimonials-swipe-hint-arrow">→</span>
+          </div>
         </div>
       </div>
 
