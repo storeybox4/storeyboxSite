@@ -543,6 +543,7 @@
     .how-intro-photo-stack {
       position: relative;
       display: block;
+      outline: none;
     }
 
     .how-intro-photo-hover-layer {
@@ -559,7 +560,8 @@
       pointer-events: none;
     }
 
-    .how-intro-photo-stack.is-visible .how-intro-photo-hover-layer {
+    .how-intro-photo-stack:hover .how-intro-photo-hover-layer,
+    .how-intro-photo-stack:focus-visible .how-intro-photo-hover-layer {
       opacity: 1;
       transform: scale(1);
     }
