@@ -230,7 +230,7 @@
       line-height: 1.2;
       color: var(--mid-grey);
       max-width: min(100%, 36rem);
-      margin: 0;
+      margin: 8px 0 0;
       font-weight: 400;
       letter-spacing: 0.01em;
     }

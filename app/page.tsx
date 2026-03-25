@@ -36,6 +36,12 @@ export default function Home() {
               <h1 className="hero-headline">
                 <span className="hero-headline-line">storeybox</span>
               </h1>
+              <p className="hero-tagline">
+                storeybox is a new memory commons&mdash;a physical
+                storytelling booth that leaves every user with a personal
+                cinematic film &amp; an analog photo strip to keep forever.
+                we store your stories. in a box. storeybox.
+              </p>
               <div className="hero-actions">
                 <a href="#locations" className="btn-primary">
                   find a booth
