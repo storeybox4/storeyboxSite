@@ -39,8 +39,6 @@ export default function Home() {
               <p className="hero-tagline">
                 a physical storytelling booth that leaves every user with a
                 personal cinematic film &amp; a photostrip to keep forever.
-                we <strong>store</strong> your{" "}
-                <strong>story</strong> in a <strong>box</strong>.
               </p>
               <div className="hero-actions">
                 <a href="#locations" className="btn-primary">
