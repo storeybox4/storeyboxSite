@@ -23,7 +23,7 @@ export default function Home() {
           <a href="#locations">locations</a>
           <a href="#waitlist">get access</a>
         </div>
-        <a href="#waitlist" className="nav-cta">
+        <a href="#locations" className="nav-cta">
           find a booth
         </a>
       </nav>
