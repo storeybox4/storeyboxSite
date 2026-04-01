@@ -46,7 +46,7 @@ export function HeroCut() {
         <video
           ref={videoRef}
           className="hero-video"
-          src="/assets/storeywebsite herocutv1.mp4"
+          src="/assets/webherouv2.mp4"
           autoPlay
           loop
           muted
