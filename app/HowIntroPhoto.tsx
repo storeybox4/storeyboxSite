@@ -1,12 +1,40 @@
+"use client";
+
 import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
 
 export function HowIntroPhoto() {
+  const photoRef = useRef<HTMLDivElement | null>(null);
+  const [isRevealed, setIsRevealed] = useState(false);
+
+  useEffect(() => {
+    const photoNode = photoRef.current;
+
+    if (!photoNode) {
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIsRevealed(entry.intersectionRatio >= 0.75);
+      },
+      {
+        threshold: [0, 0.75, 1],
+      },
+    );
+
+    observer.observe(photoNode);
+
+    return () => {
+      observer.disconnect();
+    };
+  }, []);
+
   return (
     <div className="how-intro-photo">
       <div
-        className="how-intro-photo-stack"
-        aria-label="Photo with playful illustration revealed on hover"
-        tabIndex={0}
+        ref={photoRef}
+        className={`how-intro-photo-stack${isRevealed ? " is-revealed" : ""}`}
       >
         <Image
           src="/assets/how-conversation.png"
