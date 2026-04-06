@@ -517,6 +517,7 @@
       .how-intro-photo {
         grid-row: 2;
         align-self: end;
+        justify-self: stretch;
         margin-top: 0;
       }
     }
@@ -532,17 +533,19 @@
 
     .how-intro-photo {
       margin-top: clamp(20px, 3vw, 28px);
+      width: 100%;
       border-radius: 8px;
       overflow: hidden;
       box-shadow:
         0 16px 40px var(--strip-shadow),
         0 0 0 1px rgba(12, 12, 11, 0.1);
-      max-width: min(100%, 520px);
+      max-width: 520px;
     }
 
     .how-intro-photo-stack {
       position: relative;
       display: block;
+      width: 100%;
       outline: none;
     }
 
