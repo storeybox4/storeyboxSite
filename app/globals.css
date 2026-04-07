@@ -1264,15 +1264,16 @@
         min-height: 280px;
         padding: 38px 28px 34px;
       }
-      .testimonial-card.featured .testimonial-quote {
-        font-size: 20px;
-      }
       .testimonial-quote {
         font-size: 17px;
         line-height: 1.45;
         text-wrap: pretty;
         overflow-wrap: normal;
         word-break: normal;
+      }
+      .testimonial-card.featured .testimonial-quote,
+      .testimonial-quote--shout {
+        font-size: 17px;
       }
       .stats-inner { flex-wrap: wrap; }
       .stat-item {
