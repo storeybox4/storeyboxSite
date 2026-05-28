@@ -22,8 +22,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/share-preview.png",
-        width: 1365,
-        height: 768,
+        width: 1920,
+        height: 1080,
         alt: "future you is watching",
       },
     ],
