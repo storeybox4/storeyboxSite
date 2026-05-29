@@ -333,30 +333,14 @@ export default function Home() {
           <div className="location-list">
             <div className="location-item">
               <span className="location-name">
-                La Mirada, CA ·{" "}
                 <span className="location-name-school location-name-school-biola">
-                  Biola University
+                  Biola University pop-up
                 </span>
               </span>
               <div className="location-meta">
                 <span className="location-status status-live">
                   <span className="location-dot-live" />
-                  150+ people visited the booth
-                </span>
-                <span className="location-arrow">→</span>
-              </div>
-            </div>
-            <div className="location-item">
-              <span className="location-name">
-                Seattle, WA ·{" "}
-                <span className="location-name-school location-name-school-uw">
-                  University of Washington
-                </span>
-              </span>
-              <div className="location-meta">
-                <span className="location-status status-soon">
-                  <span className="location-dot-soon" />
-                  coming soon
+                  One-day campus activation
                 </span>
                 <span className="location-arrow">→</span>
               </div>
