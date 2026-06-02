@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   applicationName: "storeybox",
   title: {
-    default: "storeybox | physical storytelling booth",
+    default: "storeybox",
     template: "%s | storeybox",
   },
   description: siteDescription,
