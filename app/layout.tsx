@@ -1,6 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
+const siteUrl = "https://storeybox.club";
+const siteDescription =
+  "Storeybox is a physical storytelling booth that gives people a private cinematic film and analog photostrip to keep.";
+
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
@@ -9,16 +13,33 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "storeybox",
-  description:
-    "A physical storytelling booth, placed where life actually happens.",
+  metadataBase: new URL(siteUrl),
+  applicationName: "storeybox",
+  title: {
+    default: "storeybox | physical storytelling booth",
+    template: "%s | storeybox",
+  },
+  description: siteDescription,
+  alternates: {
+    canonical: "/",
+  },
+  keywords: [
+    "storeybox",
+    "storytelling booth",
+    "photo booth",
+    "video booth",
+    "campus activation",
+    "event activation",
+    "analog photostrip",
+  ],
   icons: {
     icon: "/favicon.png",
   },
   openGraph: {
-    title: "storeybox",
-    description:
-      "A physical storytelling booth, placed where life actually happens.",
+    title: "storeybox | physical storytelling booth",
+    description: siteDescription,
+    url: "/",
+    siteName: "storeybox",
     images: [
       {
         url: "/share-preview.png",
@@ -31,10 +52,20 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "storeybox",
-    description:
-      "A physical storytelling booth, placed where life actually happens.",
+    title: "storeybox | physical storytelling booth",
+    description: siteDescription,
     images: ["/share-preview.png"],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
   },
 };
 

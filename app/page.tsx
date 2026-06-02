@@ -1,13 +1,95 @@
 import Image from "next/image";
+import Link from "next/link";
 import { HeroCut } from "./HeroCut";
 import { HowIntroPhoto } from "./HowIntroPhoto";
 import { StripSpread } from "./StripSpread";
 
+const siteUrl = "https://storeybox.club";
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${siteUrl}/#organization`,
+      name: "storeybox",
+      url: siteUrl,
+      logo: `${siteUrl}/assets/g12.png`,
+      description:
+        "Storeybox is a physical storytelling booth that gives people a private cinematic film and analog photostrip to keep.",
+      sameAs: [
+        "https://www.instagram.com/storeyboxhq/",
+        "https://www.linkedin.com/company/storeybox",
+      ],
+      founder: [
+        {
+          "@type": "Person",
+          name: "Guru Lingamallu",
+          sameAs: "https://www.linkedin.com/in/gurul/",
+        },
+        {
+          "@type": "Person",
+          name: "Andreas Gabriel Johnson",
+          sameAs: "https://www.linkedin.com/in/andreasgabrieljohnson/",
+        },
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${siteUrl}/#website`,
+      url: siteUrl,
+      name: "storeybox",
+      inLanguage: "en-US",
+      publisher: {
+        "@id": `${siteUrl}/#organization`,
+      },
+      description:
+        "A physical storytelling booth, placed where life actually happens.",
+    },
+    {
+      "@type": "Service",
+      "@id": `${siteUrl}/#storytelling-booth`,
+      name: "Storeybox storytelling booth",
+      serviceType: "Physical storytelling booth",
+      provider: {
+        "@id": `${siteUrl}/#organization`,
+      },
+      areaServed: {
+        "@type": "Country",
+        name: "United States",
+      },
+      audience: [
+        {
+          "@type": "Audience",
+          audienceType: "campuses",
+        },
+        {
+          "@type": "Audience",
+          audienceType: "cities",
+        },
+        {
+          "@type": "Audience",
+          audienceType: "events and venues",
+        },
+      ],
+      description:
+        "Storeybox helps people answer guided prompts in a physical booth, then leave with a photostrip and private story film.",
+    },
+  ],
+};
+
 export default function Home() {
   return (
     <>
-      <nav>
-        <a href="#" className="nav-logo">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(structuredData),
+        }}
+      />
+
+      <nav className="site-nav" aria-label="primary">
+        <Link href="/" className="nav-logo">
           <Image
             src="/assets/g12.png"
             alt="storeybox"
@@ -17,9 +99,10 @@ export default function Home() {
             sizes="36px"
             priority
           />
-        </a>
+        </Link>
         <div className="nav-links">
           <a href="#how">how it works</a>
+          <a href="#keepsake">what you keep</a>
           <a href="#locations">locations</a>
           <a href="#waitlist">get access</a>
         </div>
@@ -132,7 +215,11 @@ export default function Home() {
                   <h3>leave with something to hold</h3>
                   <p>
                     A physical photo strip in your hand, plus a private film,
-                    shot and finished so it feels like a memory.
+                    shot and finished so it feels like a memory.{" "}
+                    <a href="#keepsake" className="inline-link">
+                      See what you keep
+                    </a>
+                    .
                   </p>
                 </div>
               </li>
@@ -144,7 +231,11 @@ export default function Home() {
                   <h3>yours alone, unless you say otherwise</h3>
                   <p>
                     Nothing is shared by default. Keep it, download it, or let
-                    it go. Your story stays under your control.
+                    it go. Your story stays under your control.{" "}
+                    <a href="#waitlist" className="inline-link">
+                      Request storeybox
+                    </a>
+                    .
                   </p>
                 </div>
               </li>
@@ -153,7 +244,7 @@ export default function Home() {
         </div>
       </div>
 
-      <div className="bg-black">
+      <div id="keepsake" className="bg-black">
         <div className="inner">
           <div className="artifact-grid">
             <div>
@@ -163,6 +254,11 @@ export default function Home() {
               <p className="section-body">
                 Carry it in your wallet. Tape it to your mirror. Tuck it in a
                 book. Scan the QR and your story plays back, anytime, anywhere.
+                {" "}
+                <a href="#locations" className="inline-link">
+                  Find a booth
+                </a>
+                .
               </p>
             </div>
 
@@ -171,7 +267,7 @@ export default function Home() {
         </div>
       </div>
 
-      <div className="bg-black">
+      <div id="testimonials" className="bg-black">
         <div className="inner">
           <div className="testimonials-header">
             <h2
@@ -374,7 +470,11 @@ export default function Home() {
             <p className="cta-body">
               We place storeybox in high-traffic spaces:{" "}
               <strong>campuses, cities, events, venues, and pop-ups</strong>
-              . Tell us where to go next.
+              .{" "}
+              <a href="#locations" className="inline-link">
+                See where we are
+              </a>
+              , then tell us where to go next.
             </p>
             <div className="waitlist-cta">
               <a
