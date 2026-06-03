@@ -421,9 +421,6 @@ export default function Home() {
                 where we are
               </h2>
             </div>
-            <a href="#waitlist" className="btn-ghost">
-              request a location
-            </a>
           </div>
 
           <div className="location-list">
@@ -470,11 +467,7 @@ export default function Home() {
             <p className="cta-body">
               We place storeybox in high-traffic spaces:{" "}
               <strong>campuses, cities, events, venues, and pop-ups</strong>
-              .{" "}
-              <a href="#locations" className="inline-link">
-                See where we are
-              </a>
-              , then tell us where to go next.
+              . Tell us where to go next.
             </p>
             <div className="waitlist-cta">
               <a
