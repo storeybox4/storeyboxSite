@@ -442,14 +442,14 @@ export default function Home() {
               className="location-item"
               style={{ opacity: 0.35, pointerEvents: "none" }}
             >
-              <span className="location-name">another place</span>
+              <span className="location-name">more places in the works</span>
               <div className="location-meta">
                 <span
                   className="location-status"
                   style={{ color: "var(--muted)" }}
                 >
                   <span className="location-dot-soon" />
-                  request it
+                  coming soon
                 </span>
                 <span className="location-arrow">→</span>
               </div>
