@@ -440,7 +440,7 @@ export default function Home() {
               <figure className="location-award-preview">
                 <p className="location-award-copy">
                   we captured 600+ student stories, tested our physical
-                  storytelling experience, and received a $1,000 impact award
+                  storytelling experience, and received the impact award
                   for contributing to positive change in the campus community.
                 </p>
                 <Image
