@@ -441,11 +441,12 @@ export default function Home() {
                 <p className="location-award-copy">
                   a campus pop-up where storeybox captured student stories,
                   tested our physical storytelling experience, and received a
-                  $1,000 impact award for positive social impact on campus.
+                  $1,000 impact award for contributing to positive change in
+                  the campus community.
                 </p>
                 <Image
                   src="/assets/biola-impact-award.png"
-                  alt="Biola University Impact Award check for storeybox for positive social impact on campus"
+                  alt="Biola University Impact Award check for storeybox for contributing to positive change in the campus community"
                   width={1770}
                   height={889}
                   sizes="(max-width: 560px) calc(100vw - 48px), 340px"
