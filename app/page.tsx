@@ -424,10 +424,10 @@ export default function Home() {
           </div>
 
           <div className="location-list">
-            <div className="location-item">
+            <div className="location-item location-item-award" tabIndex={0}>
               <span className="location-name">
                 <span className="location-name-school location-name-school-biola">
-                  Biola University pop-up
+                  Biola University
                 </span>
               </span>
               <div className="location-meta">
@@ -437,6 +437,21 @@ export default function Home() {
                 </span>
                 <span className="location-arrow">→</span>
               </div>
+              <figure className="location-award-preview">
+                <p className="location-award-copy">
+                  a campus pop-up where storeybox captured student stories,
+                  tested our physical storytelling experience, and received a
+                  $1,000 impact award for positive social impact on campus.
+                </p>
+                <Image
+                  src="/assets/biola-impact-award.png"
+                  alt="Biola University Impact Award check for storeybox for positive social impact on campus"
+                  width={1770}
+                  height={889}
+                  sizes="(max-width: 560px) calc(100vw - 48px), 340px"
+                  className="location-award-image"
+                />
+              </figure>
             </div>
             <div
               className="location-item"
