@@ -439,10 +439,9 @@ export default function Home() {
               </div>
               <figure className="location-award-preview">
                 <p className="location-award-copy">
-                  a campus pop-up where storeybox captured student stories,
-                  tested our physical storytelling experience, and received a
-                  $1,000 impact award for contributing to positive change in
-                  the campus community.
+                  we captured 600+ student stories, tested our physical
+                  storytelling experience, and received a $1,000 impact award
+                  for contributing to positive change in the campus community.
                 </p>
                 <Image
                   src="/assets/biola-impact-award.png"
