@@ -215,11 +215,7 @@ export default function Home() {
                   <h3>leave with something to hold</h3>
                   <p>
                     A physical photo strip in your hand, plus a private film,
-                    shot and finished so it feels like a memory.{" "}
-                    <a href="#keepsake" className="inline-link">
-                      See what you keep
-                    </a>
-                    .
+                    shot and finished so it feels like a memory.
                   </p>
                 </div>
               </li>
@@ -231,11 +227,7 @@ export default function Home() {
                   <h3>yours alone, unless you say otherwise</h3>
                   <p>
                     Nothing is shared by default. Keep it, download it, or let
-                    it go. Your story stays under your control.{" "}
-                    <a href="#waitlist" className="inline-link">
-                      Request storeybox
-                    </a>
-                    .
+                    it go. Your story stays under your control.
                   </p>
                 </div>
               </li>
@@ -254,11 +246,6 @@ export default function Home() {
               <p className="section-body">
                 Carry it in your wallet. Tape it to your mirror. Tuck it in a
                 book. Scan the QR and your story plays back, anytime, anywhere.
-                {" "}
-                <a href="#locations" className="inline-link">
-                  Find a booth
-                </a>
-                .
               </p>
             </div>
 
