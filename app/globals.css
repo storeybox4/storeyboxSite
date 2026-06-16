@@ -1293,6 +1293,17 @@
       letter-spacing: 0.02em;
       color: var(--footer-fg);
       margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .footer-pbc {
+      font-family: var(--font-body);
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      color: var(--footer-fg-soft);
     }
 
     .footer-right-col {

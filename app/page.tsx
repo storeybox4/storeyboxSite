@@ -516,7 +516,10 @@ export default function Home() {
 
       <footer>
         <div className="footer-left">
-          <div className="footer-logo">storeybox</div>
+          <div className="footer-logo">
+            storeybox
+            <span className="footer-pbc">public benefit corporation</span>
+          </div>
           <div className="footer-manifesto">
             <p className="footer-manifesto-lead">stories are disappearing.</p>
             <p>
