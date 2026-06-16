@@ -1259,9 +1259,9 @@
     }
 
     .footer-manifesto-lead {
-      color: var(--footer-fg);
-      font-weight: 500;
-      font-size: 15px;
+      color: var(--footer-fg-muted);
+      font-weight: 400;
+      font-size: 14px;
     }
 
     .footer-manifesto-sig {
@@ -1300,10 +1300,10 @@
 
     .footer-pbc {
       font-family: var(--font-body);
-      font-size: 10px;
-      font-weight: 400;
-      letter-spacing: 0.14em;
-      color: var(--footer-fg-soft);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0;
+      color: var(--footer-fg);
     }
 
     .footer-right-col {
