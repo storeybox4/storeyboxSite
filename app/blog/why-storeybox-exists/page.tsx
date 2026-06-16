@@ -256,11 +256,6 @@ export default function WhyStoreyboxExists() {
               <br />
               for stories worth keeping.
             </p>
-            <p>
-              captured with intention,
-              <br />
-              and carried forward as memory.
-            </p>
             <p className="footer-manifesto-sig">
               <a
                 href="https://www.linkedin.com/in/gurul/"
