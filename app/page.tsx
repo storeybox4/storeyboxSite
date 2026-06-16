@@ -104,6 +104,7 @@ export default function Home() {
           <a href="#how">how it works</a>
           <a href="#keepsake">what you keep</a>
           <a href="#locations">locations</a>
+          <a href="#journal">journal</a>
           <a href="#waitlist">get access</a>
         </div>
         <a href="#locations" className="nav-cta">
@@ -457,6 +458,34 @@ export default function Home() {
               </div>
             </div>
           </div>
+        </div>
+      </div>
+
+      <div id="journal" className="bg-black">
+        <div className="inner journal-inner">
+          <div className="journal-header">
+            <h2 className="section-headline" style={{ marginBottom: 0 }}>
+              journal
+            </h2>
+          </div>
+
+          <Link href="/blog/why-storeybox-exists" className="journal-feature">
+            <span className="journal-index" aria-hidden="true">
+              01
+            </span>
+            <div className="journal-feature-body">
+              <h3 className="journal-feature-title">why storeybox exists</h3>
+              <p className="journal-feature-excerpt">
+                ask someone about the most important moments of their life,
+                and they rarely mention historical events. they tell you
+                about a conversation, a road trip, the day they met their
+                spouse. here&apos;s why those stories deserve a future.
+              </p>
+              <span className="journal-feature-cta">
+                read the essay <span className="journal-feature-arrow">→</span>
+              </span>
+            </div>
+          </Link>
         </div>
       </div>
 
