@@ -470,9 +470,6 @@ export default function Home() {
           </div>
 
           <Link href="/blog/why-storeybox-exists" className="journal-feature">
-            <span className="journal-index" aria-hidden="true">
-              01
-            </span>
             <div className="journal-feature-body">
               <h3 className="journal-feature-title">why storeybox exists</h3>
               <p className="journal-feature-excerpt">
@@ -484,6 +481,15 @@ export default function Home() {
               <span className="journal-feature-cta">
                 read the essay <span className="journal-feature-arrow">→</span>
               </span>
+            </div>
+            <div className="journal-feature-media">
+              <Image
+                src="/assets/why-storeybox-exists.png"
+                alt="A luminous green landscape under a swirling field of stars"
+                width={480}
+                height={270}
+                sizes="(max-width: 900px) calc(100vw - 56px), 420px"
+              />
             </div>
           </Link>
         </div>
