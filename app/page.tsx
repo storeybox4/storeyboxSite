@@ -498,7 +498,7 @@ export default function Home() {
       <div id="waitlist" className="cta-section">
         <div className="cta-inner">
           <div>
-            <h2 className="cta-headline">want storeybox near you?</h2>
+            <h2 className="cta-headline">go home</h2>
           </div>
           <div className="cta-right">
             <p className="cta-body">
