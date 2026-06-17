@@ -102,7 +102,6 @@ export default function WhyStoreyboxExists() {
           </Link>
 
           <header className="post-header">
-            <span className="post-eyebrow">essay</span>
             <h1 className="post-title">
               Why Storeybox Exists: Preserving the Poetry of Everyday Life
             </h1>

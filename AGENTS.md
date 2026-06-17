@@ -1,13 +1,13 @@
 <claude-mem-context>
 # Memory Context
 
-# [storeyboxSite] recent context, 2026-06-16 5:49pm PDT
+# [storeyboxSite] recent context, 2026-06-16 5:56pm PDT
 
 Legend: 🎯session 🔴bugfix 🟣feature 🔄refactor ✅change 🔵discovery ⚖️decision 🚨security_alert 🔐security_note
 Format: ID TIME TYPE TITLE
 Fetch details: get_observations([IDs]) | Search: mem-search skill
 
-Stats: 41 obs (14,769t read) | 611,010t work | 98% savings
+Stats: 44 obs (15,815t read) | 857,784t work | 98% savings
 
 ### Jun 7, 2026
 277 1:18a 🔵 storeyboxSite — Landing Page Structure and Design System Mapped
@@ -62,6 +62,9 @@ S340 Storeybox Website — Footer logo margin-bottom iteratively tuned: 18px →
 S342 Storeybox Website — Footer manifesto trimmed to 3 stanzas + logo margin-bottom tuned to 75px (Jun 16 at 2:06 PM)
 381 2:07p ✅ Storeybox Website — Footer Manifesto Closing Stanza Removed and Spacing Tuned, Shipped to Production
 S344 Storeybox Website — Footer Manifesto Closing Stanza Removed and Spacing Tuned, Shipped to Production (Jun 16 at 2:07 PM)
+382 5:49p ✅ Storeybox "Why Storeybox Exists" — Section Number Removed and Image Added
+383 5:50p ✅ Storeybox Blog — "Why Storeybox Exists" Page UI Updates Requested
+384 5:55p 🟣 Storeybox Journal Card — "01" Index Removed and Hero Image Added Right-Aligned
 
-Access 611k tokens of past work via get_observations([IDs]) or mem-search skill.
+Access 858k tokens of past work via get_observations([IDs]) or mem-search skill.
 </claude-mem-context>
