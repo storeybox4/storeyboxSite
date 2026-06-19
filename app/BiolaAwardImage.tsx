@@ -21,9 +21,9 @@ export function BiolaAwardImage() {
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        setIsRevealed(entry.intersectionRatio >= 0.3);
+        setIsRevealed(entry.intersectionRatio >= 0.65);
       },
-      { threshold: [0, 0.3, 1] },
+      { threshold: [0, 0.65, 1] },
     );
 
     observer.observe(imageNode);

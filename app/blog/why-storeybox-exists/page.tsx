@@ -117,7 +117,7 @@ export default function WhyStoreyboxExists() {
             <p>
               Human beings understand the world through stories. Long before
               books or the internet, stories carried knowledge from one
-              generation to the next, what mattered, what to avoid, who we
+              generation to the next: what mattered, what to avoid, who we
               were.
             </p>
             <p>
@@ -129,10 +129,13 @@ export default function WhyStoreyboxExists() {
             <h2>Most Lives Are Forgotten</h2>
             <p>
               History remembers a tiny fraction of humanity: kings,
-              presidents, inventors, celebrities. But what about the mother
-              who crossed an ocean to build a better life for her children?
-              The grandfather whose stories made every family gathering
-              memorable? The thousands of ordinary moments that shaped a life?
+              presidents, inventors, celebrities.
+            </p>
+            <p>
+              But what about the mother who crossed an ocean to build a better
+              life for her children? The grandfather whose stories made every
+              family gathering memorable? The countless ordinary moments that
+              shaped a life?
             </p>
             <p>
               For most of human history, those stories vanished when the
@@ -144,8 +147,10 @@ export default function WhyStoreyboxExists() {
             <h2>We Record Everything Except What It Meant</h2>
             <p>
               On the surface, memory preservation looks like a solved problem.
-              Almost everyone carries a camera. We take billions of photos a
-              day. Storage is cheap.
+            </p>
+            <p>
+              Almost everyone carries a camera. We take billions of photos
+              every day. Storage is cheap.
             </p>
             <p>
               But we&apos;ve become very good at preserving moments and very
@@ -153,24 +158,32 @@ export default function WhyStoreyboxExists() {
             </p>
             <p>
               A photograph shows where someone stood. A story tells you why
-              that moment mattered. A video of a birthday party shows who
-              attended. A story reveals what everyone was feeling.
+              that moment mattered.
+            </p>
+            <p>
+              A video of a birthday party shows who attended. A story reveals
+              what everyone was feeling.
             </p>
             <p>
               Stories carry a kind of knowledge no textbook holds: how to
               recover from failure, what it feels like to raise a family,
               which sacrifices are worth making. They don&apos;t just tell us
-              what happened. They tell us what it meant. And when that meaning
-              disappears, something irreplaceable disappears with it.
+              what happened. They tell us what it meant.
+            </p>
+            <p>
+              And when that meaning disappears, something irreplaceable
+              disappears with it.
             </p>
 
             <h2>Why It Matters</h2>
             <p>
               The stories we inherit, where our family came from, how our
               parents met, what sacrifices made our opportunities possible,
-              help us answer the most fundamental questions. Who am I? Where
-              did I come from? What kind of life do I want to live?
+              help us answer some of life&apos;s most fundamental questions.
             </p>
+            <p>Who am I?</p>
+            <p>Where did I come from?</p>
+            <p>What kind of life do I want to live?</p>
             <p>
               But stories do more than connect us to our families. They
               connect us to our friends, our communities, and the people whose
@@ -185,48 +198,49 @@ export default function WhyStoreyboxExists() {
             <h2>What Storeybox Is Building</h2>
             <p>
               Storeybox began with a simple belief: every life contains
-              history worth preserving. That belief led to a simple question:
-              what if human stories could be captured, preserved, and
+              history worth preserving.
+            </p>
+            <p>That belief led to a simple question:</p>
+            <p>
+              What if human stories could be captured, preserved, and
               connected across generations?
             </p>
             <p>We are building a living archive of human memory.</p>
             <p>
               An archive where people can share the moments that shaped them,
               the lessons they learned, the people they loved, and the
-              experiences that defined their lives. An archive that grows with
-              every story contributed and becomes more valuable with every
-              generation that participates.
+              experiences that defined their lives.
             </p>
             <p>
               The goal is not simply to store recordings. It is to preserve
               human experience in a way that remains searchable, discoverable,
-              and meaningful long into the future. A grandchild should be able
-              to hear how their grandparents experienced the world. Future
-              generations should be able to understand not only what happened
-              in our time, but what it felt like to live through it.
+              and meaningful long into the future.
             </p>
-            <p>We believe ordinary lives are worthy of remembrance.</p>
+            <p>
+              A grandchild should be able to hear how their grandparents
+              experienced the world. Future generations should be able to
+              understand not only what happened in our time, but what it felt
+              like to live through it.
+            </p>
             <p>
               The stories shared between friends, families, coworkers,
               classmates, neighbors, and communities carry the history of what
-              it means to be human. Individually, they help us understand one
-              another. Preserved together, they become something larger: a
-              living archive of human memory.
+              it means to be human. They help us understand one another across
+              generations, cultures, and experiences.
             </p>
             <p>
-              The most meaningful stories rarely make headlines. They&apos;re
-              told around dinner tables, on long drives, during late-night
-              conversations, and in quiet moments between people who care about
-              one another. They begin with, &ldquo;Have I ever told you about
-              the time...&rdquo;
+              Storeybox exists to preserve those stories before they
+              disappear.
             </p>
-            <p>Those stories deserve a future.</p>
             <p>
-              Preserve enough of them, and we create something extraordinary.
-              Not just a collection of recordings, but a collective memory of
-              humanity.
+              Because the most meaningful stories rarely make headlines.
             </p>
-            <p className="post-closing">One story at a time.</p>
+            <p>
+              They&apos;re told around dinner tables, on long drives, during
+              late-night conversations, and in quiet moments between people
+              who care about one another.
+            </p>
+            <p className="post-closing">Those stories deserve a future.</p>
           </div>
 
           <div className="post-cta">
