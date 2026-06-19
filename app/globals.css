@@ -866,13 +866,7 @@
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto;
       align-items: center;
-    }
-
-    .location-item-award:focus { outline: none; }
-
-    .location-item-award:focus-visible {
-      outline: 1px solid var(--mid-grey);
-      outline-offset: 8px;
+      cursor: default;
     }
 
     .location-item:hover .location-name { padding-left: 12px; }
@@ -941,23 +935,9 @@
       gap: 24px clamp(24px, 4vw, 52px);
       width: 100%;
       justify-self: stretch;
-      max-height: 0;
-      margin-top: 0;
+      margin-top: 22px;
       margin-right: 0;
       margin-bottom: 0;
-      overflow: hidden;
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(-8px);
-      transition: max-height 0.35s ease, margin-top 0.35s ease, opacity 0.25s ease, transform 0.35s ease;
-    }
-
-    .location-item-award:hover .location-award-preview,
-    .location-item-award:focus .location-award-preview {
-      max-height: 280px;
-      margin-top: 22px;
-      opacity: 1;
-      transform: translateY(0);
     }
 
     .location-award-copy {
@@ -1645,10 +1625,6 @@
       }
       .location-item-award .location-meta {
         grid-column: 1;
-      }
-      .location-item-award:hover .location-award-preview,
-      .location-item-award:focus .location-award-preview {
-        max-height: 360px;
       }
     }
 

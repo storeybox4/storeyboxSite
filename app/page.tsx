@@ -412,7 +412,7 @@ export default function Home() {
           </div>
 
           <div className="location-list">
-            <div className="location-item location-item-award" tabIndex={0}>
+            <div className="location-item location-item-award">
               <span className="location-name">
                 <span className="location-name-school location-name-school-biola">
                   Biola University
@@ -423,7 +423,6 @@ export default function Home() {
                   <span className="location-dot-live" />
                   One-day campus activation
                 </span>
-                <span className="location-arrow">→</span>
               </div>
               <figure className="location-award-preview">
                 <p className="location-award-copy">
