@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { BiolaAwardImage } from "./BiolaAwardImage";
 import { HeroCut } from "./HeroCut";
 import { HowIntroPhoto } from "./HowIntroPhoto";
 import { StripSpread } from "./StripSpread";
@@ -430,14 +431,7 @@ export default function Home() {
                   storytelling experience, and received the impact award
                   for contributing to positive change in the campus community.
                 </p>
-                <Image
-                  src="/assets/biola-impact-award.png"
-                  alt="Biola University Impact Award check for storeybox for contributing to positive change in the campus community"
-                  width={1770}
-                  height={889}
-                  sizes="(max-width: 560px) calc(100vw - 48px), 340px"
-                  className="location-award-image"
-                />
+                <BiolaAwardImage />
               </figure>
             </div>
             <div
