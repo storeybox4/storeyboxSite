@@ -1558,7 +1558,22 @@
         white-space: normal;
       }
       .inner { padding: 64px 28px; }
-      .artifact-grid, .cta-inner { grid-template-columns: 1fr; gap: 40px; }
+      .artifact-grid { grid-template-columns: 1fr; gap: 40px; }
+      .cta-inner {
+        max-width: 1200px;
+        padding: 76px 28px 72px;
+        grid-template-columns: 1fr;
+        gap: 28px;
+        align-items: start;
+      }
+      .cta-headline {
+        line-height: 1.04;
+        letter-spacing: 0;
+      }
+      .cta-body {
+        line-height: 1.72;
+        margin-bottom: 20px;
+      }
       .testimonials-header {
         text-align: left;
       }
