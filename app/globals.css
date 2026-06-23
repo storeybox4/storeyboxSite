@@ -1205,6 +1205,15 @@
       text-wrap: balance;
     }
 
+    .post-subtitle {
+      font-family: var(--font-body);
+      font-size: clamp(18px, 2.6vw, 24px);
+      line-height: 1.45;
+      color: var(--mid-grey);
+      margin-top: 18px;
+      text-wrap: balance;
+    }
+
     .post-body p {
       font-family: var(--font-body);
       font-size: 18px;

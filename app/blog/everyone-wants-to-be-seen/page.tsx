@@ -104,10 +104,10 @@ export default function EveryoneWantsToBeSeen() {
           </Link>
 
           <header className="post-header">
-            <h1 className="post-title">
-              Everyone Wants to Be Seen: What Running Storeybox Pop-Ups Taught
-              Us About Human Connection
-            </h1>
+            <h1 className="post-title">everyone wants to be seen</h1>
+            <p className="post-subtitle">
+              what running storeybox pop-ups taught us about human connection
+            </p>
           </header>
 
           <div className="post-body">

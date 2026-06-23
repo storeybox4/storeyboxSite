@@ -102,9 +102,10 @@ export default function WhyStoreyboxExists() {
           </Link>
 
           <header className="post-header">
-            <h1 className="post-title">
-              Why Storeybox Exists: Preserving the Poetry of Everyday Life
-            </h1>
+            <h1 className="post-title">why storeybox exists</h1>
+            <p className="post-subtitle">
+              preserving the poetry of everyday life
+            </p>
           </header>
 
           <div className="post-body">
