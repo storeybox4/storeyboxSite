@@ -1152,6 +1152,10 @@
       transform: translateX(5px);
     }
 
+    .journal-swipe-hint {
+      display: none;
+    }
+
     /* ═══════════════════════════════════════
        BLOG POST (article page)
     ═══════════════════════════════════════ */
@@ -1478,19 +1482,74 @@
       }
       .inner { padding: 64px 28px; }
       .artifact-grid, .cta-inner { grid-template-columns: 1fr; gap: 40px; }
+      .testimonials-header {
+        text-align: left;
+      }
+      .testimonials-header .section-headline {
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+      }
+      .section-headline,
+      .cta-headline {
+        text-align: left;
+      }
       .journal-list {
-        grid-template-columns: 1fr;
+        display: flex;
+        gap: 14px;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scroll-snap-type: x mandatory;
+        scroll-padding-inline: 28px;
+        margin: 0 -28px;
+        padding: 1px 28px 14px;
+        background: transparent;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
+      .journal-list::-webkit-scrollbar {
+        display: none;
       }
       .journal-feature {
-        grid-template-columns: 1fr;
+        flex: 0 0 84vw;
+        width: 84vw;
+        max-width: 84vw;
         gap: 20px;
         padding: 28px;
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
       }
       .journal-feature-media {
         justify-self: stretch;
       }
       .journal-feature-title {
         font-size: 28px;
+      }
+      .journal-swipe-hint {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 8px;
+        color: var(--mid-grey);
+        font-family: var(--font-body);
+        font-size: 10px;
+        letter-spacing: 0.18em;
+        text-transform: lowercase;
+      }
+      .journal-swipe-hint-line {
+        width: 36px;
+        height: 1px;
+        background: var(--border);
+      }
+      .journal-swipe-hint-text {
+        display: inline-block;
+      }
+      .journal-swipe-hint-arrow {
+        display: inline-block;
+        font-size: 14px;
+        line-height: 1;
+        transform: translateX(0);
+        animation: testimonials-swipe-nudge 1.8s ease-in-out infinite;
       }
       .post-inner { padding: 128px 24px 96px; }
       .post-back { margin-bottom: 40px; }
@@ -1508,9 +1567,7 @@
           0 12px 28px rgba(12, 12, 11, 0.18),
           0 0 0 1px rgba(12,12,11,0.1);
       }
-      .testimonials-header {
-        margin-bottom: 20px;
-      }
+      .testimonials-header { margin-bottom: 20px; }
       .testimonials-grid {
         display: flex;
         gap: 14px;

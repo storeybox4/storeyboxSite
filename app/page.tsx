@@ -517,6 +517,12 @@ export default function Home() {
               </div>
             </Link>
           </div>
+
+          <div className="journal-swipe-hint" aria-hidden="true">
+            <span className="journal-swipe-hint-line" />
+            <span className="journal-swipe-hint-text">scroll</span>
+            <span className="journal-swipe-hint-arrow">→</span>
+          </div>
         </div>
       </div>
 
