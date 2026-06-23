@@ -1055,14 +1055,23 @@
       margin-bottom: 40px;
     }
 
+    .journal-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      align-items: stretch;
+    }
+
     .journal-feature {
       position: relative;
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(240px, 420px);
-      gap: clamp(28px, 5vw, 64px);
-      align-items: center;
+      grid-template-columns: 1fr;
+      grid-template-rows: auto 1fr;
+      gap: 22px;
+      align-items: stretch;
       width: 100%;
-      padding: clamp(36px, 5vw, 60px);
+      height: 100%;
+      padding: 32px;
       border: 1px solid var(--border);
       border-radius: 18px;
       background: var(--black);
@@ -1079,10 +1088,15 @@
       box-shadow: 0 24px 60px -28px rgba(15, 15, 12, 0.45);
     }
 
-    .journal-feature-body { min-width: 0; }
+    .journal-feature-body {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
 
     .journal-feature-media {
-      justify-self: end;
+      order: -1;
+      justify-self: stretch;
       width: 100%;
       aspect-ratio: 16 / 9;
       border: 1px solid rgba(245, 245, 235, 0.12);
@@ -1100,12 +1114,12 @@
 
     .journal-feature-title {
       font-family: var(--font-head);
-      font-size: clamp(26px, 3.6vw, 40px);
-      line-height: 1.05;
-      letter-spacing: -0.02em;
+      font-size: 32px;
+      line-height: 1.08;
+      letter-spacing: 0;
       font-weight: 700;
       color: var(--pure-white);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .journal-feature-excerpt {
@@ -1113,14 +1127,15 @@
       font-size: 15px;
       line-height: 1.7;
       color: var(--mid-grey);
-      max-width: 560px;
-      margin-bottom: 26px;
+      max-width: none;
+      margin-bottom: 24px;
     }
 
     .journal-feature-cta {
       display: inline-flex;
       align-items: center;
       gap: 10px;
+      margin-top: auto;
       font-family: var(--font-body);
       font-size: 11px;
       letter-spacing: 0.16em;
@@ -1454,12 +1469,19 @@
       }
       .inner { padding: 64px 28px; }
       .artifact-grid, .cta-inner { grid-template-columns: 1fr; gap: 40px; }
+      .journal-list {
+        grid-template-columns: 1fr;
+      }
       .journal-feature {
         grid-template-columns: 1fr;
         gap: 20px;
+        padding: 28px;
       }
       .journal-feature-media {
         justify-self: stretch;
+      }
+      .journal-feature-title {
+        font-size: 28px;
       }
       .post-inner { padding: 128px 24px 96px; }
       .post-back { margin-bottom: 40px; }
