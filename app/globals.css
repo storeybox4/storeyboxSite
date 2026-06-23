@@ -1590,16 +1590,39 @@
         flex: 0 0 84vw;
         width: 84vw;
         max-width: 84vw;
-        gap: 20px;
-        padding: 28px;
+        height: clamp(348px, 92vw, 620px);
+        min-height: 0;
+        grid-template-rows: auto minmax(0, 1fr);
+        gap: clamp(16px, 4vw, 22px);
+        padding: clamp(24px, 6vw, 28px);
         scroll-snap-align: start;
         scroll-snap-stop: always;
+      }
+      .journal-feature:hover {
+        transform: none;
+        border-color: var(--border);
+        box-shadow: none;
+      }
+      .journal-feature:hover .journal-feature-arrow {
+        transform: none;
+      }
+      .journal-feature-body {
+        height: 100%;
+        min-height: 0;
       }
       .journal-feature-media {
         justify-self: stretch;
       }
       .journal-feature-title {
-        font-size: 28px;
+        min-height: 2.16em;
+        margin-bottom: clamp(12px, 3vw, 16px);
+        font-size: clamp(25px, 7vw, 28px);
+      }
+      .journal-feature-excerpt {
+        display: none;
+      }
+      .journal-feature-cta {
+        min-height: 40px;
       }
       .journal-swipe-hint {
         display: flex;
