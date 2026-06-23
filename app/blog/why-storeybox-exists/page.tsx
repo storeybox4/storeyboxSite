@@ -123,8 +123,7 @@ export default function WhyStoreyboxExists() {
             </p>
             <p>
               Yet despite all our technology, human stories are disappearing
-              every day. Not because they aren&apos;t important. Because they
-              aren&apos;t being preserved.
+              every day.
             </p>
 
             <h2>Most Lives Are Forgotten</h2>
