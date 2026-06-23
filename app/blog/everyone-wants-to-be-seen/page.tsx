@@ -123,44 +123,25 @@ export default function EveryoneWantsToBeSeen() {
               funny. Others were emotional. Many surprised us.
             </p>
             <p>
-              What surprised us most, however, was how quickly people opened
-              up.
+              What surprised us most was not that people had stories. It was
+              how little prompting they needed once they realized someone was
+              actually listening.
             </p>
             <p>
-              Given the space and permission to share, most people don&apos;t
-              need much encouragement to talk about what matters to them.
+              One participant spent ten minutes talking about the weekly phone
+              calls he still has with his grandmother. Another talked about the
+              last conversation she had with a friend before they moved across
+              the country.
             </p>
             <p>
-              People told stories about friendship, family, identity, love,
-              loss, hope, and regret. The circumstances were always different,
-              but the underlying emotions were remarkably similar. A college
-              student talking about a close friend and a parent talking about
-              their child might be describing completely different experiences,
-              yet both were often expressing the same things: gratitude,
-              belonging, uncertainty, pride, or love.
-            </p>
-            <p>The details varied. The emotions rarely did.</p>
-            <p>
-              That observation changed the way we think about human
-              connection.
+              Different stories, same feeling: wanting someone to know they
+              mattered.
             </p>
             <p>
-              It&apos;s easy to focus on what separates people. Different
-              backgrounds, different beliefs, different experiences. But after
-              listening to story after story, those differences begin to matter
-              a little less. Beneath them, people are often wrestling with the
-              same questions, carrying the same hopes, and searching for the
-              same sense of meaning.
-            </p>
-            <p>
-              We also learned that people are hungry for in-person connection.
-            </p>
-            <p>
-              That may sound obvious, but the response to Storeybox
-              consistently reinforced it. In an age where most interaction is
-              mediated through screens, there is something powerful about
-              sitting across from another person and giving them your full
-              attention for ten minutes.
+              After listening to story after story, we started to understand
+              connection differently. People don&apos;t struggle to tell
+              stories. They struggle to find spaces where someone is genuinely
+              listening.
             </p>
             <p>
               Storeybox is intentionally designed around that idea.
@@ -170,7 +151,6 @@ export default function EveryoneWantsToBeSeen() {
               the discussion. Together, they create a space where people can
               focus entirely on one another.
             </p>
-            <p>What emerged from those conversations was not what we expected.</p>
             <p>
               The stories people remembered most were rarely dramatic. They
               weren&apos;t about awards, achievements, or major public
@@ -194,9 +174,13 @@ export default function EveryoneWantsToBeSeen() {
               After hundreds of conversations, our biggest takeaway is
               surprisingly simple:
             </p>
-            <p>People want to be seen.</p>
-            <p>People want to be heard.</p>
-            <p>People want to be understood.</p>
+            <p>
+              People aren&apos;t looking for attention. They&apos;re looking for
+              recognition.
+            </p>
+            <p>They want to be seen.</p>
+            <p>They want to be heard.</p>
+            <p>They want to be understood.</p>
             <p className="post-closing">
               Given the opportunity, they are remarkably willing to offer that
               gift to others as well.
