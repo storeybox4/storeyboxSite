@@ -236,7 +236,7 @@ export default function WhyStoreyboxExists() {
               Because the most meaningful stories rarely make headlines.
             </p>
             <p>
-              They&apos;re told around dinner tables, on long drives, during
+              They&apos;re told around dinner tables, during
               late-night conversations, and in quiet moments between people
               who care about one another.
             </p>
