@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 
-const siteUrl = "https://storeybox.club";
+const siteUrl = "https://www.storeybox.club";
 const postPath = "/blog/why-storeybox-exists";
 const title = "why storeybox exists";
 const description =

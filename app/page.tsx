@@ -5,7 +5,7 @@ import { HeroCut } from "./HeroCut";
 import { HowIntroPhoto } from "./HowIntroPhoto";
 import { StripSpread } from "./StripSpread";
 
-const siteUrl = "https://storeybox.club";
+const siteUrl = "https://www.storeybox.club";
 
 const structuredData = {
   "@context": "https://schema.org",

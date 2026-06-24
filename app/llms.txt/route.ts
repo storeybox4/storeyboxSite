@@ -1,4 +1,4 @@
-const siteUrl = "https://storeybox.club";
+const siteUrl = "https://www.storeybox.club";
 
 export function GET() {
   const body = `# storeybox
@@ -12,7 +12,13 @@ Storeybox is built for real conversation in campuses, cities, events, venues, an
 - [Home](${siteUrl}/): overview of the Storeybox experience, current locations, testimonials, and access request link.
 - [How it works](${siteUrl}/#how): four-step explanation of the booth experience.
 - [Locations](${siteUrl}/#locations): current and requested Storeybox locations.
+- [Journal](${siteUrl}/#journal): essays about Storeybox, storytelling, memory, and human connection.
 - [Get access](${siteUrl}/#waitlist): request Storeybox for a campus, venue, event, city, or pop-up.
+
+## Journal
+
+- [Why Storeybox Exists](${siteUrl}/blog/why-storeybox-exists): an essay on why everyday human stories deserve to be preserved, and why Storeybox is building a living archive of memory.
+- [Everyone Wants to Be Seen](${siteUrl}/blog/everyone-wants-to-be-seen): lessons from Storeybox pop-ups about recognition, listening, and the spaces people need in order to share what matters.
 
 ## Social profiles
 

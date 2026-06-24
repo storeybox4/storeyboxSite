@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
-const siteUrl = "https://storeybox.club";
+const siteUrl = "https://www.storeybox.club";
 const siteDescription =
   "Storeybox is a physical storytelling booth that gives people a private cinematic film and analog photostrip to keep.";
 
