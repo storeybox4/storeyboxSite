@@ -181,10 +181,6 @@ export default function EveryoneWantsToBeSeen() {
             <p>They want to be seen.</p>
             <p>They want to be heard.</p>
             <p>They want to be understood.</p>
-            <p className="post-closing">
-              Given the opportunity, they are remarkably willing to offer that
-              gift to others as well.
-            </p>
           </div>
 
           <div className="post-cta">

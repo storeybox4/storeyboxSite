@@ -1311,10 +1311,7 @@
     }
 
     .post-closing {
-      font-family: var(--font-head);
-      font-style: italic;
-      font-size: 22px !important;
-      color: var(--pure-white) !important;
+      font-style: normal;
       margin-top: 8px;
     }
 
