@@ -1325,12 +1325,14 @@
        FOOTER
     ═══════════════════════════════════════ */
     footer {
+      --footer-pad-x: clamp(28px, 5vw, 56px);
+      --footer-pad-y: 52px;
       --footer-fg: #ffffff;
       --footer-fg-muted: rgba(255, 255, 255, 0.78);
       --footer-fg-soft: rgba(255, 255, 255, 0.58);
       background: #0c0c0b;
       color: var(--footer-fg);
-      padding: 52px 56px;
+      padding: var(--footer-pad-y) calc(var(--footer-pad-x) + env(safe-area-inset-right, 0px)) var(--footer-pad-y) calc(var(--footer-pad-x) + env(safe-area-inset-left, 0px));
       display: flex;
       justify-content: space-between;
       align-items: stretch;
@@ -1791,9 +1793,18 @@
         box-sizing: border-box;
       }
       footer {
+        --footer-pad-x: 28px;
+        --footer-pad-y: 48px;
         flex-direction: column;
         align-items: flex-start;
-        gap: 28px;
+        gap: 32px;
+      }
+      .footer-left {
+        width: 100%;
+        max-width: none;
+      }
+      .footer-logo {
+        margin-bottom: 56px;
       }
       .footer-right-col {
         width: 100%;
@@ -1851,6 +1862,9 @@
 
     @media (max-width: 480px) {
       .hero-headline { font-size: clamp(32px, 11vw, 64px); }
+      .footer-right {
+        gap: 18px 28px;
+      }
       .footer-plot { font-size: clamp(32px, 11vw, 64px); }
       .cta-headline { font-size: clamp(26px, 8.5vw, 44px); }
     }
