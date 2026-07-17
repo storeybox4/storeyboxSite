@@ -57,6 +57,12 @@
       scroll-padding-top: calc(104px + env(safe-area-inset-top, 0px));
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    html::-webkit-scrollbar {
+      display: none;
     }
 
     body {
