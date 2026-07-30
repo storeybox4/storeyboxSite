@@ -42,9 +42,9 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/share-preview.png",
-        width: 1920,
-        height: 1080,
-        alt: "future you is watching",
+        width: 2000,
+        height: 1093,
+        alt: "infrastructure to preserve human memory",
       },
     ],
     type: "website",
