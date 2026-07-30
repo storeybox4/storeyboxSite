@@ -3,7 +3,14 @@
 import * as React from "react";
 import { useEffect, useMemo, useRef } from "react";
 
-type GalleryImage = { src: string; srcSet?: string; alt?: string };
+type GalleryImage = {
+  src: string;
+  srcSet?: string;
+  alt?: string;
+  /** Optional category tag. When present, tiles are dealt with the categories
+   *  interleaved so any screenful shows a near-equal mix of each category. */
+  category?: string;
+};
 
 interface InfiniteGalleryProps {
   width?: string | number;
@@ -232,6 +239,19 @@ export default function InfiniteGallery(props: InfiniteGalleryProps) {
 
   const imagesCount = safeImages.length;
 
+  // Image indices grouped by category (uncategorized images form one group).
+  // Used to deal decks with categories interleaved for an even on-screen mix.
+  const categoryGroups = useMemo(() => {
+    const byCategory = new Map<string, number[]>();
+    safeImages.forEach((img, i) => {
+      const key = img.category ?? "__uncategorized__";
+      const group = byCategory.get(key);
+      if (group) group.push(i);
+      else byCategory.set(key, [i]);
+    });
+    return Array.from(byCategory.values());
+  }, [safeImages]);
+
   const SCALE_MIN = 0.45;
   const SCALE_MAX = 1.6;
 
@@ -242,15 +262,28 @@ export default function InfiniteGallery(props: InfiniteGalleryProps) {
   const SUPER = 3;
 
   const generateCell = useMemo(() => {
+    // Build the block's deck by shuffling each category group, then dealing
+    // round-robin across categories (category order reshuffled every round).
+    // Consecutive deck positions land on neighboring tiles, so any run of N
+    // tiles contains at most ~ceil(N / numCategories) images per category —
+    // an even splay of categories on screen instead of random clumping.
     const deckFor = (sgx: number, sgy: number, octave: number): number[] => {
       const rand = mulberry32(hash3(sgx, sgy, octave | 0, 0x51ed270b));
-      const deck = new Array<number>(imagesCount);
-      for (let i = 0; i < imagesCount; i++) deck[i] = i;
-      for (let i = imagesCount - 1; i > 0; i--) {
-        const j = Math.floor(rand() * (i + 1));
-        const tmp = deck[i];
-        deck[i] = deck[j];
-        deck[j] = tmp;
+      const shuffle = <T,>(arr: T[]) => {
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(rand() * (i + 1));
+          const tmp = arr[i];
+          arr[i] = arr[j];
+          arr[j] = tmp;
+        }
+        return arr;
+      };
+
+      const pools = categoryGroups.map((g) => shuffle(g.slice()));
+      const deck: number[] = [];
+      while (deck.length < imagesCount) {
+        const live = shuffle(pools.filter((p) => p.length > 0).slice());
+        for (const pool of live) deck.push(pool.pop() as number);
       }
       return deck;
     };
@@ -323,7 +356,7 @@ export default function InfiniteGallery(props: InfiniteGalleryProps) {
 
       return tiles;
     };
-  }, [imagesCount, safeImageWidth, safeImageHeight, subN, subSize, effectivePerCell]);
+  }, [imagesCount, categoryGroups, safeImageWidth, safeImageHeight, subN, subSize, effectivePerCell]);
 
   // ---- Per-frame loop -----------------------------------------------------
 
