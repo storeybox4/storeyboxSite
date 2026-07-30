@@ -1,8 +1,18 @@
 import Link from "next/link";
+import InfiniteGallery from "./InfiniteGallery";
+
+const GALLERY_IMAGES = Array.from({ length: 31 }, (_, i) => ({
+  src: `/gallery/photo-${String(i + 1).padStart(2, "0")}.jpg`,
+  alt: "",
+}));
 
 export default function Home() {
   return (
     <main className="stealth">
+      <div className="stealth-gallery" aria-hidden="true">
+        <InfiniteGallery backgroundColor="#0C0C0B" images={GALLERY_IMAGES} />
+      </div>
+
       <header className="stealth-header">
         <span className="stealth-wordmark">storeybox</span>
         <div className="stealth-products">
@@ -21,9 +31,9 @@ export default function Home() {
           human memory
         </h1>
         <p className="stealth-statement">
-          we believe every life contains history worth preserving.
+          every life holds a story worth remembering.
           <br />
-          we&apos;re building a living archive to hold it.
+          we&apos;re building a living archive to carry it forward.
         </p>
       </div>
     </main>
