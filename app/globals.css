@@ -1874,3 +1874,114 @@
       .footer-plot { font-size: clamp(32px, 11vw, 64px); }
       .cta-headline { font-size: clamp(26px, 8.5vw, 44px); }
     }
+
+    /* ═══════════════════════════════════════
+       STEALTH LANDING
+    ═══════════════════════════════════════ */
+    html:has(.stealth),
+    body:has(.stealth) {
+      background: #0C0C0B;
+    }
+
+    .stealth {
+      position: relative;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 120px 28px;
+      background: #0C0C0B;
+    }
+
+    .stealth-header {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 32px 44px;
+      padding-top: calc(32px + env(safe-area-inset-top, 0px));
+      padding-left: calc(44px + env(safe-area-inset-left, 0px));
+      padding-right: calc(44px + env(safe-area-inset-right, 0px));
+    }
+
+    .stealth-wordmark {
+      font-family: var(--font-head);
+      font-size: 22px;
+      letter-spacing: -0.01em;
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    .stealth-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .stealth-headline {
+      font-family: var(--font-head);
+      font-size: clamp(38px, 5.4vw, 76px);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+      font-weight: 700;
+      text-wrap: balance;
+    }
+
+    .stealth-statement {
+      font-family: var(--font-body);
+      font-size: clamp(15px, 1.9vw, 19px);
+      line-height: 1.7;
+      color: #C8C8C0;
+      letter-spacing: 0.01em;
+      margin-top: clamp(36px, 6vh, 64px);
+    }
+
+    @media (max-width: 640px) {
+      .stealth-statement br {
+        display: none;
+      }
+      .stealth-statement {
+        max-width: 34rem;
+        text-wrap: pretty;
+      }
+    }
+
+    .stealth-products {
+      display: flex;
+      align-items: baseline;
+      gap: clamp(20px, 3vw, 36px);
+    }
+
+    .stealth-product {
+      font-family: var(--font-body);
+      font-size: clamp(15px, 1.9vw, 18px);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: #8A8A80;
+      text-decoration: none;
+    }
+
+    .stealth-product-link {
+      color: #FFFFFF;
+      transition: opacity var(--button-hover-duration) var(--button-ease);
+    }
+
+    .stealth-product-link:hover {
+      opacity: 0.6;
+    }
+
+    @media (max-width: 480px) {
+      .stealth-header {
+        padding: 24px 28px;
+        padding-top: calc(24px + env(safe-area-inset-top, 0px));
+      }
+      .stealth-products {
+        gap: 28px;
+      }
+    }

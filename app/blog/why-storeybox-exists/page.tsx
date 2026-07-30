@@ -72,7 +72,7 @@ export default function WhyStoreyboxExists() {
       />
 
       <nav className="site-nav" aria-label="primary">
-        <Link href="/" className="nav-logo">
+        <Link href="/booth" className="nav-logo">
           <Image
             src="/assets/g12.png"
             alt="storeybox"
@@ -84,20 +84,20 @@ export default function WhyStoreyboxExists() {
           />
         </Link>
         <div className="nav-links">
-          <Link href="/#how">how it works</Link>
-          <Link href="/#keepsake">what you keep</Link>
-          <Link href="/#locations">locations</Link>
-          <Link href="/#journal">journal</Link>
-          <Link href="/#waitlist">get access</Link>
+          <Link href="/booth#how">how it works</Link>
+          <Link href="/booth#keepsake">what you keep</Link>
+          <Link href="/booth#locations">locations</Link>
+          <Link href="/booth#journal">journal</Link>
+          <Link href="/booth#waitlist">get access</Link>
         </div>
-        <Link href="/#locations" className="nav-cta">
+        <Link href="/booth#locations" className="nav-cta">
           find a booth
         </Link>
       </nav>
 
       <article className="post">
         <div className="post-inner">
-          <Link href="/#journal" className="post-back">
+          <Link href="/booth#journal" className="post-back">
             ← journal
           </Link>
 
@@ -244,7 +244,7 @@ export default function WhyStoreyboxExists() {
           </div>
 
           <div className="post-cta">
-            <Link href="/#waitlist" className="btn-primary">
+            <Link href="/booth#waitlist" className="btn-primary">
               want storeybox near you?
             </Link>
           </div>
