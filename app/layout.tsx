@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     siteName: "storeybox",
     images: [
       {
-        url: "/share-preview.png",
+        url: "/share-preview.png?v=2",
         width: 2000,
         height: 1093,
         alt: "infrastructure to preserve human memory",
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "storeybox | physical storytelling booth",
     description: siteDescription,
-    images: ["/share-preview.png"],
+    images: ["/share-preview.png?v=2"],
   },
   robots: {
     index: true,
