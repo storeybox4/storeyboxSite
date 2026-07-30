@@ -35,6 +35,7 @@ export default function Home() {
           <br />
           we&apos;re building a living archive to carry it forward.
         </p>
+        <p className="stealth-plot">for the plot</p>
       </div>
     </main>
   );

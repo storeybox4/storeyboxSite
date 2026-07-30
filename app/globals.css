@@ -1975,6 +1975,17 @@
       margin-top: clamp(36px, 6vh, 64px);
     }
 
+    /* ~30% larger than the statement, bold, in the headline's white. */
+    .stealth-plot {
+      font-family: var(--font-body);
+      font-size: clamp(20px, 2.5vw, 25px);
+      font-weight: 700;
+      line-height: 1.4;
+      color: #FFFFFF;
+      letter-spacing: 0.01em;
+      margin-top: clamp(20px, 3.5vh, 36px);
+    }
+
     @media (max-width: 640px) {
       .stealth-statement br {
         display: none;
