@@ -31,8 +31,8 @@ export default function Home() {
           human memory
         </h1>
         <p className="stealth-statement">
-          every life holds a story worth remembering.
-          <br />
+          every person holds a story worth remembering.
+          <br />{" "}
           we&apos;re building a living archive to carry it forward.
         </p>
         <p className="stealth-plot">for the plot</p>

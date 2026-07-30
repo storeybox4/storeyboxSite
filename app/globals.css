@@ -1992,7 +1992,7 @@
       }
       .stealth-statement {
         max-width: 34rem;
-        text-wrap: pretty;
+        text-wrap: balance;
       }
     }
 
