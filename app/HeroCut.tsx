@@ -1,14 +1,23 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { preload } from "react-dom";
 
 export function HeroCut() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [muted, setMuted] = useState(true);
+  const [isReady, setIsReady] = useState(false);
+
+  preload("/assets/hero-poster.jpg", { as: "image", fetchPriority: "high" });
 
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
+
+    // The video may have buffered its first frame before hydration.
+    if (video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) {
+      setIsReady(true);
+    }
 
     video.muted = muted;
     const playPromise = video.play();
@@ -45,13 +54,15 @@ export function HeroCut() {
       >
         <video
           ref={videoRef}
-          className="hero-video"
-          src="/assets/webherouv2.mp4"
+          className={`hero-video${isReady ? " is-ready" : ""}`}
+          src="/assets/webherouv3.mp4"
+          poster="/assets/hero-poster.jpg"
           autoPlay
           loop
           muted
           playsInline
           preload="auto"
+          onLoadedData={() => setIsReady(true)}
         />
         <span className="hero-screen-badge">
           <span className="hero-screen-dot" />

@@ -325,9 +325,22 @@
       display: block;
       width: 100%;
       height: auto;
+      aspect-ratio: 4 / 3;
       background: #d8d8d1;
       outline: 1px solid rgba(0, 0, 0, 0.1);
       outline-offset: -1px;
+      opacity: 0;
+      transition: opacity 0.7s ease;
+    }
+
+    .hero-video.is-ready {
+      opacity: 1;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-video {
+        transition: none;
+      }
     }
 
     .hero-screen-badge {
