@@ -26,9 +26,9 @@ export default function Home() {
 
       <div className="stealth-inner">
         <h1 className="stealth-headline">
-          frontier infrastructure to preserve
+          frontier infrastructure
           <br />
-          human memory
+          to preserve human memory
         </h1>
         <p className="stealth-statement">
           every life holds a story worth remembering.
