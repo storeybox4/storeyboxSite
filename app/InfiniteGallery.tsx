@@ -369,6 +369,14 @@ export default function InfiniteGallery(props: InfiniteGalleryProps) {
     // the whole screen is always filled (no fixed "view range").
     let cW = container ? container.clientWidth || 900 : 900;
     let cH = container ? container.clientHeight || 600 : 600;
+
+    // Anchor for the intro reveal: tiles born within the first moments of
+    // mount are part of the "constellation" intro and stagger in over ~2.5s
+    // from a black screen; tiles created later (panning/zooming) get a quick
+    // fade so they never pop in harshly.
+    const introStart = performance.now();
+    const INTRO_BIRTH_WINDOW_MS = 600;
+    const INTRO_MAX_DELAY_MS = 2200;
     const ro = new ResizeObserver(() => {
       if (container) {
         cW = container.clientWidth || cW;
@@ -444,6 +452,35 @@ export default function InfiniteGallery(props: InfiniteGalleryProps) {
         img.style.display = "block";
         img.style.pointerEvents = "none";
         img.style.userSelect = "none";
+
+        // Reveal animation: each image waits until it has actually decoded,
+        // then fades + eases up from 85% scale. Intro-era tiles draw a
+        // deterministic per-tile delay so the screen fills in a sparkling,
+        // one-by-one scatter instead of a single simultaneous blink.
+        const isIntroTile =
+          performance.now() - introStart < INTRO_BIRTH_WINDOW_MS;
+        const delayMs = isIntroTile
+          ? (hash3(t.cx, t.cy, t.slot * 31 + t.octave, 0x1ec0de) % 1000) *
+            (INTRO_MAX_DELAY_MS / 1000)
+          : 0;
+        const durationMs = isIntroTile ? 1100 : 450;
+        img.style.opacity = "0";
+        img.style.transform = "scale(0.85)";
+        const reveal = () => {
+          img.style.transition =
+            `opacity ${durationMs}ms cubic-bezier(0.22, 1, 0.36, 1) ${delayMs}ms, ` +
+            `transform ${durationMs}ms cubic-bezier(0.22, 1, 0.36, 1) ${delayMs}ms`;
+          requestAnimationFrame(() => {
+            img.style.opacity = "1";
+            img.style.transform = "scale(1)";
+          });
+        };
+        if (img.complete && img.naturalWidth > 0) reveal();
+        else {
+          img.onload = reveal;
+          img.onerror = reveal;
+        }
+
         el.appendChild(img);
 
         scene.appendChild(el);
