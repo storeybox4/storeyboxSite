@@ -228,10 +228,35 @@ export default function InfiniteGallery(props: InfiniteGalleryProps) {
   const SCALE_MIN = 0.45;
   const SCALE_MAX = 1.6;
 
+  // Super-cell size (in cells) for duplicate-free image dealing. Every tile
+  // inside a SUPER×SUPER block of cells draws a distinct image from a deck
+  // shuffled deterministically per block, so the same photo can only repeat
+  // across block boundaries — far apart instead of side by side.
+  const SUPER = 3;
+
   const generateCell = useMemo(() => {
+    const deckFor = (sgx: number, sgy: number, octave: number): number[] => {
+      const rand = mulberry32(hash3(sgx, sgy, octave | 0, 0x51ed270b));
+      const deck = new Array<number>(imagesCount);
+      for (let i = 0; i < imagesCount; i++) deck[i] = i;
+      for (let i = imagesCount - 1; i > 0; i--) {
+        const j = Math.floor(rand() * (i + 1));
+        const tmp = deck[i];
+        deck[i] = deck[j];
+        deck[j] = tmp;
+      }
+      return deck;
+    };
+
     return (gx: number, gy: number, octave: number): Tile[] => {
       const seed = hash3(gx, gy, octave | 0, 0x9e3779b1);
       const rand = mulberry32(seed);
+
+      // This cell's position inside its super-cell, and the block's deck.
+      const sgx = Math.floor(gx / SUPER);
+      const sgy = Math.floor(gy / SUPER);
+      const localCell = (gx - sgx * SUPER) + (gy - sgy * SUPER) * SUPER;
+      const deck = imagesCount > 0 ? deckFor(sgx, sgy, octave) : [];
 
       const totalSubs = subN * subN;
       const subs = new Array<number>(totalSubs);
@@ -266,8 +291,13 @@ export default function InfiniteGallery(props: InfiniteGalleryProps) {
 
         const bakedScale = SCALE_MIN + rand() * (SCALE_MAX - SCALE_MIN);
 
+        // Deal from the super-cell deck: consecutive positions are distinct
+        // until the deck wraps (only when a block holds more tiles than there
+        // are images).
         const imgIdx =
-          imagesCount > 0 ? Math.floor(rand() * imagesCount) % imagesCount : 0;
+          imagesCount > 0
+            ? deck[(localCell * effectivePerCell + slot) % imagesCount]
+            : 0;
 
         tiles.push({
           wx,
