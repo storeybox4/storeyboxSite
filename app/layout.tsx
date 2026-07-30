@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     icon: "/favicon.png",
   },
   openGraph: {
-    title: "storeybox | physical storytelling booth",
+    title: "storeybox — infrastructure to preserve human memory",
     description: siteDescription,
     url: "/",
     siteName: "storeybox",
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "storeybox | physical storytelling booth",
+    title: "storeybox — infrastructure to preserve human memory",
     description: siteDescription,
     images: ["/share-preview.png?v=2"],
   },
