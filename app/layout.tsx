@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 const siteUrl = "https://www.storeybox.club";
-const siteDescription = "Infrastructure to preserve human memory.";
+const siteDescription = "Frontier infrastructure to preserve human memory.";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     icon: "/favicon.png",
   },
   openGraph: {
-    title: "storeybox — infrastructure to preserve human memory",
+    title: "storeybox — frontier infrastructure to preserve human memory",
     description: siteDescription,
     url: "/",
     siteName: "storeybox",
@@ -44,14 +44,14 @@ export const metadata: Metadata = {
         url: "/share-preview.png?v=2",
         width: 2000,
         height: 1093,
-        alt: "infrastructure to preserve human memory",
+        alt: "frontier infrastructure to preserve human memory",
       },
     ],
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "storeybox — infrastructure to preserve human memory",
+    title: "storeybox — frontier infrastructure to preserve human memory",
     description: siteDescription,
     images: ["/share-preview.png?v=2"],
   },
