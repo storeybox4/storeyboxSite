@@ -19,6 +19,8 @@ interface InfiniteGalleryProps {
   friction?: number;
   backgroundColor?: string;
   style?: React.CSSProperties;
+  /** While true, the camera zooms steadily inward (hyperspace fly-through). */
+  autoZoom?: boolean;
 }
 
 const DEFAULT_IMAGES: GalleryImage[] = [
@@ -178,10 +180,15 @@ export default function InfiniteGallery(props: InfiniteGalleryProps) {
     friction,
     backgroundColor,
     style,
+    autoZoom,
   } = props;
 
   const containerRef = useRef<HTMLDivElement | null>(null);
   const sceneRef = useRef<HTMLDivElement | null>(null);
+
+  // Read by the rAF loop each frame so toggling hover doesn't restart the loop.
+  const autoZoomRef = useRef(false);
+  autoZoomRef.current = !!autoZoom;
 
   // Clamp props into their official ranges.
   const safeImages =
@@ -543,6 +550,14 @@ export default function InfiniteGallery(props: InfiniteGalleryProps) {
       if (vlz !== 0) {
         targetLogZoom.set(targetLogZoom.get() + vlz);
         velLogZoom.set(vlz * safeFriction);
+      }
+
+      // Hyperspace auto-zoom: advance the zoom target at a steady rate while
+      // engaged (~0.7 octaves/sec — the scene doubles roughly every 1.4s).
+      // The logZoom lerp below eases the start, and easing out happens
+      // naturally when the target stops advancing.
+      if (autoZoomRef.current) {
+        targetLogZoom.set(targetLogZoom.get() + 0.0117);
       }
 
       // 2) Smooth drift toward mouse-parallax target.
