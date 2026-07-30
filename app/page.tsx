@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import InfiniteGallery from "./InfiniteGallery";
 
-const GALLERY_IMAGES = Array.from({ length: 89 }, (_, i) => ({
+const GALLERY_IMAGES = Array.from({ length: 130 }, (_, i) => ({
   src: `/gallery/photo-${String(i + 1).padStart(2, "0")}.jpg`,
   alt: "",
 }));
