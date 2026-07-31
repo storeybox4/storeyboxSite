@@ -87,7 +87,7 @@ export default function Home() {
             booth
           </Link>
           <span className="stealth-product">home</span>
-          <span className="stealth-product">circle</span>
+          <span className="stealth-product">circles</span>
         </div>
       </header>
 
