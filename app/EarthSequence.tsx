@@ -273,7 +273,7 @@ export default function EarthSequence({ onExit }: { onExit: () => void }) {
           className="plot-seq-attrib"
           style={{ animationDelay: `${ATTRIB_DELAY.toFixed(2)}s` }}
         >
-          &mdash; carl sagan
+          &mdash; carl sagan, 1994
         </p>
       </div>
 
