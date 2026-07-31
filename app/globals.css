@@ -2073,16 +2073,18 @@
       inset: 0;
       z-index: 2;
       pointer-events: none;
-      animation: plotWarpFlash 3.6s linear forwards;
+      animation: plotWarpFlash 3.2s linear forwards;
     }
 
+    /* Full white from 1.86s to 2.11s — the scene swap fires at 1.9s, so the
+       mount (and its jank) stays hidden behind the opaque hold. */
     @keyframes plotWarpFlash {
       0%   { background: rgba(255, 255, 255, 0); }
-      42%  { background: rgba(255, 255, 255, 0); }
-      53%  { background: rgba(255, 255, 255, 1); }
+      47%  { background: rgba(255, 255, 255, 0); }
       58%  { background: rgba(255, 255, 255, 1); }
-      70%  { background: rgba(255, 255, 255, 0.5); }
-      84%  { background: rgba(255, 255, 255, 0.15); }
+      66%  { background: rgba(255, 255, 255, 1); }
+      78%  { background: rgba(255, 255, 255, 0.5); }
+      89%  { background: rgba(255, 255, 255, 0.15); }
       100% { background: rgba(255, 255, 255, 0); }
     }
 
