@@ -1,0 +1,284 @@
+"use client";
+
+import { Suspense, useMemo, useRef, useState } from "react";
+import { Canvas, useFrame, useLoader, useThree } from "@react-three/fiber";
+import { Stars } from "@react-three/drei";
+import * as THREE from "three";
+import { TextureLoader } from "three";
+
+// Earth textures — 8K day/night/cloud maps (solarsystemscope.com, CC BY 4.0).
+const TEXTURE_URLS = [
+  "/earth/earth-day-8k.jpg",
+  "/earth/earth-night-8k.jpg",
+  "/earth/earth-clouds-8k.jpg",
+];
+
+// Kick off texture fetches as soon as this module is imported (the landing
+// page imports it when the warp starts, ~2.4s before the canvas mounts).
+useLoader.preload(TextureLoader, TEXTURE_URLS);
+
+// ---- Timeline (seconds from canvas mount) ----------------------------------
+// 0.0        black → stars + a pale dot fade in
+// 1.6–7.4    opening line: "look again at that dot..."
+// 8.0–33.0   camera dollies from deep space down to Earth (eased)
+// 8.6→~27    quote body reveals word by word
+// 23→33      framing drifts so Earth settles cropped off the right edge
+// ~34        attribution + back button
+const DOLLY_START = 8.0;
+const DOLLY_END = 33.0;
+const CAM_FAR = 300;
+const CAM_NEAR = 5.3;
+const FRAME_SHIFT_START = 23.0;
+const FRAME_SHIFT_END = 33.0;
+const SKIP_TO = 34.0;
+
+const QUOTE_BODY =
+  "on it everyone you love, everyone you know, everyone you ever heard of, " +
+  "every human being who ever was, lived out their lives. the aggregate of our " +
+  "joy and suffering, thousands of confident religions, ideologies, and " +
+  "economic doctrines, every hunter and forager, every hero and coward, every " +
+  "creator and destroyer of civilization, every king and peasant, every young " +
+  "couple in love, every mother and father, hopeful child, inventor and " +
+  "explorer, every teacher of morals, every corrupt politician, every " +
+  "“superstar,” every “supreme leader,” every saint and " +
+  "sinner in the history of our species lived there — on a mote of dust " +
+  "suspended in a sunbeam.";
+
+const WORDS = QUOTE_BODY.split(" ");
+const WORD_START = 8.6;
+const WORD_STEP = 0.155;
+const ATTRIB_DELAY = WORD_START + WORDS.length * WORD_STEP + 1.6;
+
+function easeInOutCubic(x: number) {
+  return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+}
+
+// Sun sits far off to the upper right; lights the day side, leaves the rest
+// to city lights.
+const SUN_DIR = new THREE.Vector3(6, 1.5, 3).normalize();
+
+function EarthScene({ skipped }: { skipped: boolean }) {
+  const { camera } = useThree();
+  const earthRef = useRef<THREE.Mesh>(null);
+  const cloudsRef = useRef<THREE.Mesh>(null);
+  const skipOffset = useRef<number | null>(null);
+
+  const [day, night, clouds] = useLoader(TextureLoader, TEXTURE_URLS);
+
+  useMemo(() => {
+    for (const tex of [day, night, clouds]) {
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.anisotropy = 8;
+    }
+  }, [day, night, clouds]);
+
+  // City lights only on the night side: mask the emissive map by how far the
+  // surface faces away from the sun (view-space, so it tracks the rotation).
+  const sunDirView = useMemo(() => ({ value: new THREE.Vector3() }), []);
+  const onBeforeCompile = useMemo(
+    () => (shader: THREE.WebGLProgramParametersWithUniforms) => {
+      shader.uniforms.uSunDirView = sunDirView;
+      shader.fragmentShader = shader.fragmentShader
+        .replace(
+          "#include <common>",
+          "#include <common>\nuniform vec3 uSunDirView;"
+        )
+        .replace(
+          "#include <emissivemap_fragment>",
+          `#ifdef USE_EMISSIVEMAP
+             vec4 emissiveColor = texture2D( emissiveMap, vEmissiveMapUv );
+             float nightSide = smoothstep( 0.12, -0.22, dot( normalize( vNormal ), uSunDirView ) );
+             totalEmissiveRadiance *= emissiveColor.rgb * nightSide;
+           #endif`
+        );
+    },
+    [sunDirView]
+  );
+
+  // Thin fresnel-glow atmosphere shell, brightest along the sunlit rim.
+  const atmosphereMaterial = useMemo(
+    () =>
+      new THREE.ShaderMaterial({
+        transparent: true,
+        blending: THREE.AdditiveBlending,
+        side: THREE.BackSide,
+        depthWrite: false,
+        uniforms: { uSunDirView: sunDirView },
+        vertexShader: `
+          varying vec3 vNormal;
+          void main() {
+            vNormal = normalize( normalMatrix * normal );
+            gl_Position = projectionMatrix * modelViewMatrix * vec4( position, 1.0 );
+          }
+        `,
+        fragmentShader: `
+          uniform vec3 uSunDirView;
+          varying vec3 vNormal;
+          void main() {
+            float rim = pow( 1.0 - abs( vNormal.z ), 3.0 );
+            float lit = 0.25 + 0.75 * smoothstep( -0.4, 0.6, dot( vNormal, uSunDirView ) );
+            gl_FragColor = vec4( vec3( 0.35, 0.55, 1.0 ) * rim * lit, rim * lit );
+          }
+        `,
+      }),
+    [sunDirView]
+  );
+
+  useFrame(({ clock }, delta) => {
+    let t = clock.getElapsedTime();
+    if (skipped) {
+      if (skipOffset.current === null) skipOffset.current = SKIP_TO - t;
+      t += skipOffset.current;
+    }
+
+    // Dolly: deep space → close orbit. Log-space interpolation keeps the
+    // apparent growth rate steady (a linear dolly crawls forever at 300 and
+    // then slams the last meters).
+    const p = easeInOutCubic(
+      THREE.MathUtils.clamp((t - DOLLY_START) / (DOLLY_END - DOLLY_START), 0, 1)
+    );
+    const z = Math.exp(
+      THREE.MathUtils.lerp(Math.log(CAM_FAR), Math.log(CAM_NEAR), p)
+    );
+
+    // Late framing shift: look-at point slides left so Earth exits center
+    // frame and settles large, cropped off the right edge of the screen.
+    const shift = easeInOutCubic(
+      THREE.MathUtils.clamp(
+        (t - FRAME_SHIFT_START) / (FRAME_SHIFT_END - FRAME_SHIFT_START),
+        0,
+        1
+      )
+    );
+    const lookX = -1.55 * shift;
+
+    // Hand-held micro-drift so the long dolly never feels locked-off.
+    const swayX = Math.sin(t * 0.21) * 0.06;
+    const swayY = Math.cos(t * 0.17) * 0.05;
+
+    camera.position.set(swayX, swayY, z);
+    camera.lookAt(lookX, 0, 0);
+
+    if (earthRef.current) earthRef.current.rotation.y += delta * 0.02;
+    if (cloudsRef.current) cloudsRef.current.rotation.y += delta * 0.026;
+
+    // Sun direction in view space, for the night-lights mask + atmosphere.
+    sunDirView.value.copy(SUN_DIR).transformDirection(camera.matrixWorldInverse);
+  });
+
+  return (
+    <>
+      <ambientLight intensity={0.07} />
+      <directionalLight position={[60, 15, 30]} intensity={3.4} />
+
+      <group rotation={[0, 0, -0.2]}>
+        <mesh ref={earthRef} rotation={[0, 3.9, 0]}>
+          <sphereGeometry args={[2, 128, 128]} />
+          <meshStandardMaterial
+            map={day}
+            roughness={0.9}
+            metalness={0}
+            emissiveMap={night}
+            emissive="#ffd9a0"
+            emissiveIntensity={1.6}
+            onBeforeCompile={onBeforeCompile}
+          />
+        </mesh>
+
+        <mesh ref={cloudsRef} scale={1.008}>
+          <sphereGeometry args={[2, 96, 96]} />
+          <meshStandardMaterial
+            color="#ffffff"
+            alphaMap={clouds}
+            transparent
+            opacity={0.55}
+            depthWrite={false}
+            roughness={1}
+          />
+        </mesh>
+
+        <mesh scale={1.045}>
+          <sphereGeometry args={[2, 64, 64]} />
+          <primitive object={atmosphereMaterial} attach="material" />
+        </mesh>
+      </group>
+    </>
+  );
+}
+
+export default function EarthSequence({ onExit }: { onExit: () => void }) {
+  const [skipped, setSkipped] = useState(false);
+
+  return (
+    <div
+      className={`plot-seq${skipped ? " plot-seq-skipped" : ""}`}
+      onClick={() => setSkipped(true)}
+    >
+      <div className="plot-seq-canvas">
+        <Canvas
+          camera={{ position: [0, 0, CAM_FAR], fov: 38, near: 0.1, far: 1500 }}
+          dpr={[1, 2]}
+          gl={{ antialias: true }}
+        >
+          <Stars
+            radius={320}
+            depth={80}
+            count={7000}
+            factor={5}
+            saturation={0}
+            fade
+            speed={0.4}
+          />
+          <Suspense fallback={null}>
+            <EarthScene skipped={skipped} />
+          </Suspense>
+        </Canvas>
+      </div>
+
+      {/* Faint diagonal sunbeam behind the dot — "suspended in a sunbeam". */}
+      <div className="plot-seq-beam" aria-hidden="true" />
+
+      {/* Cinematic letterbox bars + edge vignette. */}
+      <div className="plot-seq-bar plot-seq-bar-top" aria-hidden="true" />
+      <div className="plot-seq-bar plot-seq-bar-bottom" aria-hidden="true" />
+      <div className="plot-seq-vignette" aria-hidden="true" />
+
+      <p className="plot-seq-opening">
+        look again at that dot.
+        <br />
+        that&apos;s here. that&apos;s home. that&apos;s us.
+      </p>
+
+      <div className="plot-seq-quote">
+        <p>
+          {WORDS.map((word, i) => (
+            <span
+              key={i}
+              className="plot-seq-word"
+              style={{ animationDelay: `${(WORD_START + i * WORD_STEP).toFixed(2)}s` }}
+            >
+              {word}{" "}
+            </span>
+          ))}
+        </p>
+        <p
+          className="plot-seq-attrib"
+          style={{ animationDelay: `${ATTRIB_DELAY.toFixed(2)}s` }}
+        >
+          &mdash; carl sagan
+        </p>
+      </div>
+
+      <button
+        className="plot-seq-back"
+        style={{ animationDelay: skipped ? "0s" : `${(ATTRIB_DELAY + 2).toFixed(2)}s` }}
+        onClick={(e) => {
+          e.stopPropagation();
+          onExit();
+        }}
+      >
+        &larr; back
+      </button>
+    </div>
+  );
+}

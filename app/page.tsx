@@ -1,8 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import InfiniteGallery from "./InfiniteGallery";
+
+const EarthSequence = dynamic(() => import("./EarthSequence"), { ssr: false });
 
 // Photo numbers grouped by visual category. InfiniteGallery interleaves the
 // categories when dealing tiles so every screenful shows a near-equal mix
@@ -39,18 +42,40 @@ const GALLERY_IMAGES = Object.entries(GALLERY_CATEGORIES).flatMap(
     }))
 );
 
+// How long the gallery warp-jump runs before we cut to space.
+const WARP_MS = 2400;
+
+type Phase = "idle" | "warp" | "earth";
+
 export default function Home() {
-  const [warp, setWarp] = useState(false);
+  const [hoverZoom, setHoverZoom] = useState(false);
+  const [phase, setPhase] = useState<Phase>("idle");
+
+  // Warp phase: preload the Earth module + textures, then cut to space right
+  // as the flash overlay lands on black.
+  useEffect(() => {
+    if (phase !== "warp") return;
+    import("./EarthSequence");
+    const id = setTimeout(() => setPhase("earth"), WARP_MS);
+    return () => clearTimeout(id);
+  }, [phase]);
 
   return (
     <main className="stealth">
-      <div className="stealth-gallery" aria-hidden="true">
-        <InfiniteGallery
-          backgroundColor="#0C0C0B"
-          images={GALLERY_IMAGES}
-          autoZoom={warp}
-        />
-      </div>
+      {phase !== "earth" && (
+        <div className="stealth-gallery" aria-hidden="true">
+          <InfiniteGallery
+            backgroundColor="#0C0C0B"
+            images={GALLERY_IMAGES}
+            autoZoom={hoverZoom || phase === "warp"}
+            warp={phase === "warp"}
+          />
+        </div>
+      )}
+
+      {phase === "warp" && <div className="plot-warp-flash" aria-hidden="true" />}
+
+      {phase === "earth" && <EarthSequence onExit={() => setPhase("idle")} />}
 
       <header className="stealth-header">
         <span className="stealth-wordmark">storeybox</span>
@@ -63,7 +88,9 @@ export default function Home() {
         </div>
       </header>
 
-      <div className="stealth-inner">
+      <div
+        className={`stealth-inner${phase !== "idle" ? " stealth-inner-hidden" : ""}`}
+      >
         <h1 className="stealth-headline">
           frontier infrastructure
           <br />
@@ -76,8 +103,9 @@ export default function Home() {
         </p>
         <p
           className="stealth-plot"
-          onMouseEnter={() => setWarp(true)}
-          onMouseLeave={() => setWarp(false)}
+          onMouseEnter={() => setHoverZoom(true)}
+          onMouseLeave={() => setHoverZoom(false)}
+          onClick={() => phase === "idle" && setPhase("warp")}
         >
           for the plot
         </p>

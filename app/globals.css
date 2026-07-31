@@ -2049,3 +2049,234 @@
         gap: 28px;
       }
     }
+
+    /* ═══════════════════════════════════════
+       FOR THE PLOT — warp jump + earth sequence
+    ═══════════════════════════════════════ */
+
+    /* Landing copy fades away as the warp begins (header stays). */
+    .stealth-inner {
+      transition: opacity 0.6s ease;
+    }
+    .stealth-inner-hidden {
+      opacity: 0;
+    }
+    .stealth-inner-hidden .stealth-plot {
+      pointer-events: none;
+    }
+
+    /* Warp overlay: clear while the photos tear past, then a white bloom
+       that lands on black right as we cut to space. */
+    .plot-warp-flash {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      animation: plotWarpFlash 2.4s linear forwards;
+    }
+
+    @keyframes plotWarpFlash {
+      0%   { background: rgba(255, 255, 255, 0); }
+      62%  { background: rgba(255, 255, 255, 0); }
+      78%  { background: rgba(255, 255, 255, 0.85); }
+      88%  { background: #000000; }
+      100% { background: #000000; }
+    }
+
+    /* ---- The sequence itself ---- */
+
+    .plot-seq {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      background: #000000;
+      overflow: hidden;
+    }
+
+    .plot-seq-canvas {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      animation: plotFadeIn 2.6s ease 0.2s forwards;
+    }
+
+    /* Faint diagonal shaft of light — "a mote of dust suspended in a
+       sunbeam". Fades out as the approach begins. */
+    .plot-seq-beam {
+      position: absolute;
+      inset: -20%;
+      pointer-events: none;
+      background: linear-gradient(
+        115deg,
+        transparent 38%,
+        rgba(255, 244, 214, 0.10) 50%,
+        transparent 62%
+      );
+      mix-blend-mode: screen;
+      opacity: 0;
+      animation: plotBeam 13s ease both;
+    }
+
+    @keyframes plotBeam {
+      0%   { opacity: 0; }
+      18%  { opacity: 1; }
+      65%  { opacity: 1; }
+      100% { opacity: 0; }
+    }
+
+    /* Letterbox bars slide in from off-screen. */
+    .plot-seq-bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 7vh;
+      background: #000000;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .plot-seq-bar-top {
+      top: 0;
+      transform: translateY(-100%);
+      animation: plotBarTop 1.8s cubic-bezier(0.22, 1, 0.36, 1) 0.3s forwards;
+    }
+    .plot-seq-bar-bottom {
+      bottom: 0;
+      transform: translateY(100%);
+      animation: plotBarBottom 1.8s cubic-bezier(0.22, 1, 0.36, 1) 0.3s forwards;
+    }
+    @keyframes plotBarTop { to { transform: translateY(0); } }
+    @keyframes plotBarBottom { to { transform: translateY(0); } }
+
+    .plot-seq-vignette {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(
+        ellipse 75% 70% at center,
+        transparent 55%,
+        rgba(0, 0, 0, 0.55) 100%
+      );
+    }
+
+    /* Opening line, held while Earth is still a pale dot. */
+    .plot-seq-opening {
+      position: absolute;
+      top: 61%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(90vw, 640px);
+      text-align: center;
+      font-family: var(--font-head);
+      font-size: clamp(18px, 2.3vw, 25px);
+      line-height: 1.75;
+      letter-spacing: 0.02em;
+      color: #EDEDE6;
+      text-shadow: 0 1px 16px rgba(0, 0, 0, 0.9);
+      opacity: 0;
+      animation: plotOpening 5.8s ease 1.6s both;
+      pointer-events: none;
+    }
+
+    @keyframes plotOpening {
+      0%   { opacity: 0; }
+      18%  { opacity: 1; }
+      80%  { opacity: 1; }
+      100% { opacity: 0; }
+    }
+
+    /* Quote body: settles on the left while Earth fills the right. */
+    .plot-seq-quote {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      left: clamp(28px, 8vw, 130px);
+      max-width: min(560px, 46vw);
+      font-family: var(--font-body);
+      font-size: clamp(14px, 1.55vw, 19px);
+      line-height: 2.05;
+      letter-spacing: 0.015em;
+      color: #E8E8E0;
+      text-shadow: 0 1px 14px rgba(0, 0, 0, 0.9);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .plot-seq-word {
+      opacity: 0;
+      animation: plotWord 1.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes plotWord {
+      from { opacity: 0; filter: blur(5px); }
+      to   { opacity: 1; filter: blur(0); }
+    }
+
+    @keyframes plotFadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    .plot-seq-attrib {
+      margin-top: 28px;
+      font-size: clamp(12px, 1.1vw, 14px);
+      letter-spacing: 0.1em;
+      color: #9A9A90;
+      opacity: 0;
+      animation: plotWord 1.8s ease both;
+    }
+
+    .plot-seq-back {
+      position: absolute;
+      bottom: 30px;
+      left: 44px;
+      z-index: 3;
+      background: none;
+      border: none;
+      font-family: var(--font-body);
+      font-size: 14px;
+      letter-spacing: 0.06em;
+      color: #8A8A80;
+      cursor: pointer;
+      opacity: 0;
+      animation: plotWord 1.2s ease both;
+      transition: color 0.25s ease;
+    }
+    .plot-seq-back:hover {
+      color: #FFFFFF;
+    }
+
+    /* Click-to-skip: jump every element to its settled state. */
+    .plot-seq-skipped .plot-seq-canvas,
+    .plot-seq-skipped .plot-seq-word,
+    .plot-seq-skipped .plot-seq-attrib,
+    .plot-seq-skipped .plot-seq-back {
+      animation: none;
+      opacity: 1;
+      filter: none;
+    }
+    .plot-seq-skipped .plot-seq-opening,
+    .plot-seq-skipped .plot-seq-beam {
+      animation: none;
+      opacity: 0;
+    }
+    .plot-seq-skipped .plot-seq-bar-top,
+    .plot-seq-skipped .plot-seq-bar-bottom {
+      animation: none;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 720px) {
+      .plot-seq-quote {
+        left: 24px;
+        right: 24px;
+        max-width: none;
+        top: auto;
+        bottom: 12vh;
+        transform: none;
+        font-size: 13px;
+        line-height: 1.9;
+      }
+      .plot-seq-back {
+        left: 28px;
+      }
+    }

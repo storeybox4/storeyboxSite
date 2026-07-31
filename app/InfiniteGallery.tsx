@@ -28,6 +28,8 @@ interface InfiniteGalleryProps {
   style?: React.CSSProperties;
   /** While true, the camera zooms steadily inward (hyperspace fly-through). */
   autoZoom?: boolean;
+  /** While true, the zoom rate ramps up hard — warp-speed jump. */
+  warp?: boolean;
 }
 
 const DEFAULT_IMAGES: GalleryImage[] = [
@@ -188,6 +190,7 @@ export default function InfiniteGallery(props: InfiniteGalleryProps) {
     backgroundColor,
     style,
     autoZoom,
+    warp,
   } = props;
 
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -196,6 +199,8 @@ export default function InfiniteGallery(props: InfiniteGalleryProps) {
   // Read by the rAF loop each frame so toggling hover doesn't restart the loop.
   const autoZoomRef = useRef(false);
   autoZoomRef.current = !!autoZoom;
+  const warpRef = useRef(false);
+  warpRef.current = !!warp;
 
   // Clamp props into their official ranges.
   const safeImages =
@@ -229,6 +234,8 @@ export default function InfiniteGallery(props: InfiniteGalleryProps) {
   const driftTY = useValue(0);
   const driftX = useValue(0);
   const driftY = useValue(0);
+
+  const warpVel = useValue(0);
 
   // ---- Cell generation -----------------------------------------------------
 
@@ -644,6 +651,17 @@ export default function InfiniteGallery(props: InfiniteGalleryProps) {
         targetLogZoom.set(targetLogZoom.get() + 0.0117);
       }
 
+      // Warp jump: the zoom rate itself accelerates every frame, so the scene
+      // goes from a gentle drift to tearing past the camera in ~2 seconds.
+      if (warpRef.current) {
+        warpVel.set(Math.min(0.22, warpVel.get() + 0.0028));
+      } else if (warpVel.get() > 0) {
+        warpVel.set(warpVel.get() < 0.001 ? 0 : warpVel.get() * 0.9);
+      }
+      if (warpVel.get() > 0) {
+        targetLogZoom.set(targetLogZoom.get() + warpVel.get());
+      }
+
       // 2) Smooth drift toward mouse-parallax target.
       driftX.set(lerp(driftX.get(), driftTX.get() * safeDriftAmount, 0.08));
       driftY.set(lerp(driftY.get(), driftTY.get() * safeDriftAmount, 0.08));
@@ -677,6 +695,7 @@ export default function InfiniteGallery(props: InfiniteGalleryProps) {
     velX,
     velY,
     velLogZoom,
+    warpVel,
     driftX,
     driftY,
     driftTX,
