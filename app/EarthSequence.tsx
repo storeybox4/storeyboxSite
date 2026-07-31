@@ -45,6 +45,8 @@ const QUOTE_BODY =
   "suspended in a sunbeam.";
 
 const WORDS = QUOTE_BODY.split(" ");
+// "on a mote of dust suspended in a sunbeam." — the closing phrase, bolded.
+const BOLD_FROM = WORDS.length - 9;
 const WORD_START = 8.6;
 const WORD_STEP = 0.155;
 const ATTRIB_DELAY = WORD_START + WORDS.length * WORD_STEP + 1.6;
@@ -58,7 +60,7 @@ function easeInOutCubic(x: number) {
 const SUN_DIR = new THREE.Vector3(6, 1.5, 3).normalize();
 
 function EarthScene({ skipped }: { skipped: boolean }) {
-  const { camera } = useThree();
+  const { camera, size } = useThree();
   const earthRef = useRef<THREE.Mesh>(null);
   const cloudsRef = useRef<THREE.Mesh>(null);
   const skipOffset = useRef<number | null>(null);
@@ -131,18 +133,25 @@ function EarthScene({ skipped }: { skipped: boolean }) {
       t += skipOffset.current;
     }
 
+    // Portrait screens get their own ending: Earth settles in the top half
+    // (cropped off the top) with the quote anchored below it, instead of the
+    // landscape crop off the right edge.
+    const portrait = size.height > size.width;
+
     // Dolly: deep space → close orbit. Log-space interpolation keeps the
     // apparent growth rate steady (a linear dolly crawls forever at 300 and
     // then slams the last meters).
     const p = easeInOutCubic(
       THREE.MathUtils.clamp((t - DOLLY_START) / (DOLLY_END - DOLLY_START), 0, 1)
     );
+    const camEnd = portrait ? 7.4 : CAM_NEAR;
     const z = Math.exp(
-      THREE.MathUtils.lerp(Math.log(CAM_FAR), Math.log(CAM_NEAR), p)
+      THREE.MathUtils.lerp(Math.log(CAM_FAR), Math.log(camEnd), p)
     );
 
-    // Late framing shift: look-at point slides left so Earth exits center
-    // frame and settles large, cropped off the right edge of the screen.
+    // Late framing shift: the look-at point slides away from Earth so it
+    // exits center frame — left on landscape (Earth crops off the right),
+    // down on portrait (Earth rises into the top half).
     const shift = easeInOutCubic(
       THREE.MathUtils.clamp(
         (t - FRAME_SHIFT_START) / (FRAME_SHIFT_END - FRAME_SHIFT_START),
@@ -150,14 +159,15 @@ function EarthScene({ skipped }: { skipped: boolean }) {
         1
       )
     );
-    const lookX = -1.55 * shift;
+    const lookX = portrait ? 0 : -1.55 * shift;
+    const lookY = portrait ? -1.2 * shift : 0;
 
     // Hand-held micro-drift so the long dolly never feels locked-off.
     const swayX = Math.sin(t * 0.21) * 0.06;
     const swayY = Math.cos(t * 0.17) * 0.05;
 
     camera.position.set(swayX, swayY, z);
-    camera.lookAt(lookX, 0, 0);
+    camera.lookAt(lookX, lookY, 0);
 
     if (earthRef.current) earthRef.current.rotation.y += delta * 0.02;
     if (cloudsRef.current) cloudsRef.current.rotation.y += delta * 0.026;
@@ -238,13 +248,11 @@ export default function EarthSequence({ onExit }: { onExit: () => void }) {
       {/* Faint diagonal sunbeam behind the dot — "suspended in a sunbeam". */}
       <div className="plot-seq-beam" aria-hidden="true" />
 
-      {/* Cinematic letterbox bars + edge vignette. */}
-      <div className="plot-seq-bar plot-seq-bar-top" aria-hidden="true" />
-      <div className="plot-seq-bar plot-seq-bar-bottom" aria-hidden="true" />
+      {/* Soft edge vignette. */}
       <div className="plot-seq-vignette" aria-hidden="true" />
 
       <p className="plot-seq-opening">
-        look again at that dot.
+        look at that dot.
         <br />
         that&apos;s here. that&apos;s home. that&apos;s us.
       </p>
@@ -254,7 +262,7 @@ export default function EarthSequence({ onExit }: { onExit: () => void }) {
           {WORDS.map((word, i) => (
             <span
               key={i}
-              className="plot-seq-word"
+              className={`plot-seq-word${i >= BOLD_FROM ? " plot-seq-word-bold" : ""}`}
               style={{ animationDelay: `${(WORD_START + i * WORD_STEP).toFixed(2)}s` }}
             >
               {word}{" "}

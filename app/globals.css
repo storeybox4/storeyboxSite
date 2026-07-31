@@ -2124,29 +2124,6 @@
       100% { opacity: 0; }
     }
 
-    /* Letterbox bars slide in from off-screen. */
-    .plot-seq-bar {
-      position: absolute;
-      left: 0;
-      right: 0;
-      height: 7vh;
-      background: #000000;
-      z-index: 2;
-      pointer-events: none;
-    }
-    .plot-seq-bar-top {
-      top: 0;
-      transform: translateY(-100%);
-      animation: plotBarTop 1.8s cubic-bezier(0.22, 1, 0.36, 1) 0.3s forwards;
-    }
-    .plot-seq-bar-bottom {
-      bottom: 0;
-      transform: translateY(100%);
-      animation: plotBarBottom 1.8s cubic-bezier(0.22, 1, 0.36, 1) 0.3s forwards;
-    }
-    @keyframes plotBarTop { to { transform: translateY(0); } }
-    @keyframes plotBarBottom { to { transform: translateY(0); } }
-
     .plot-seq-vignette {
       position: absolute;
       inset: 0;
@@ -2206,6 +2183,11 @@
       animation: plotWord 1.3s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
+    .plot-seq-word-bold {
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
     @keyframes plotWord {
       from { opacity: 0; filter: blur(5px); }
       to   { opacity: 1; filter: blur(0); }
@@ -2235,14 +2217,14 @@
       font-family: var(--font-body);
       font-size: 14px;
       letter-spacing: 0.06em;
-      color: #8A8A80;
+      color: #FFFFFF;
       cursor: pointer;
       opacity: 0;
       animation: plotWord 1.2s ease both;
-      transition: color 0.25s ease;
+      transition: opacity 0.25s ease;
     }
     .plot-seq-back:hover {
-      color: #FFFFFF;
+      opacity: 0.6;
     }
 
     /* Click-to-skip: jump every element to its settled state. */
@@ -2254,29 +2236,40 @@
       opacity: 1;
       filter: none;
     }
+    .plot-seq-skipped .plot-seq-back:hover {
+      opacity: 0.6;
+    }
     .plot-seq-skipped .plot-seq-opening,
     .plot-seq-skipped .plot-seq-beam {
       animation: none;
       opacity: 0;
     }
-    .plot-seq-skipped .plot-seq-bar-top,
-    .plot-seq-skipped .plot-seq-bar-bottom {
-      animation: none;
-      transform: translateY(0);
-    }
 
+    /* Portrait phones: Earth rises into the top half of the frame (see
+       EarthScene's portrait framing), and the quote anchors to the bottom
+       over a scrim so the two never fight for the same pixels. */
     @media (max-width: 720px) {
       .plot-seq-quote {
-        left: 24px;
-        right: 24px;
-        max-width: none;
         top: auto;
-        bottom: 12vh;
+        left: 0;
+        right: 0;
+        bottom: 0;
         transform: none;
-        font-size: 13px;
-        line-height: 1.9;
+        max-width: none;
+        padding: 56px 22px 64px;
+        font-size: 12.5px;
+        line-height: 1.85;
+        background: linear-gradient(
+          to top,
+          rgba(0, 0, 0, 0.82) 60%,
+          rgba(0, 0, 0, 0)
+        );
+      }
+      .plot-seq-attrib {
+        margin-top: 16px;
       }
       .plot-seq-back {
-        left: 28px;
+        left: 22px;
+        bottom: 22px;
       }
     }
