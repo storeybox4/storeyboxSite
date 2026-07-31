@@ -2066,25 +2066,39 @@
     }
 
     /* Warp overlay: clear while the photos tear past, then a white bloom
-       that peaks right as the space scene mounts beneath it and slowly
-       dissolves to reveal the stars — no hard cut to black. */
+       that peaks right as the space scene mounts beneath it — and HOLDS full
+       white until the earth scene reports its first painted frame. Only then
+       does .plot-warp-flash-out dissolve it, so the reveal always lands on
+       the fully assembled scene (stars + sunbeam + earth), never a pop-in. */
     .plot-warp-flash {
       position: fixed;
       inset: 0;
       z-index: 2;
       pointer-events: none;
-      animation: plotWarpFlash 3.2s linear forwards;
+      animation: plotWarpIn 2s linear forwards;
     }
 
-    /* Full white from 1.86s to 2.11s — the scene swap fires at 1.9s, so the
-       mount (and its jank) stays hidden behind the opaque hold. */
-    @keyframes plotWarpFlash {
+    /* Full white by 1.86s; the scene swap fires at 1.9s, so the mount (and
+       its jank) stays hidden behind the opaque hold. `forwards` keeps it
+       white indefinitely until the reveal class lands. */
+    @keyframes plotWarpIn {
       0%   { background: rgba(255, 255, 255, 0); }
-      47%  { background: rgba(255, 255, 255, 0); }
-      58%  { background: rgba(255, 255, 255, 1); }
-      66%  { background: rgba(255, 255, 255, 1); }
-      78%  { background: rgba(255, 255, 255, 0.5); }
-      89%  { background: rgba(255, 255, 255, 0.15); }
+      75%  { background: rgba(255, 255, 255, 0); }
+      93%  { background: rgba(255, 255, 255, 1); }
+      100% { background: rgba(255, 255, 255, 1); }
+    }
+
+    /* The dissolve: brief hold so the swap never shows, then the same
+       tapering tail as before. */
+    .plot-warp-flash-out {
+      animation: plotWarpOut 1.55s linear forwards;
+    }
+
+    @keyframes plotWarpOut {
+      0%   { background: rgba(255, 255, 255, 1); }
+      16%  { background: rgba(255, 255, 255, 1); }
+      41%  { background: rgba(255, 255, 255, 0.5); }
+      64%  { background: rgba(255, 255, 255, 0.15); }
       100% { background: rgba(255, 255, 255, 0); }
     }
 
@@ -2098,11 +2112,11 @@
       overflow: hidden;
     }
 
+    /* No fade of its own — the canvas sits fully opaque under the held white
+       flash, and the flash's dissolve is what reveals it. */
     .plot-seq-canvas {
       position: absolute;
       inset: 0;
-      opacity: 0;
-      animation: plotFadeIn 2.6s ease 0.2s forwards;
     }
 
     /* Faint diagonal shaft of light — "a mote of dust suspended in a
@@ -2124,7 +2138,7 @@
 
     @keyframes plotBeam {
       0%   { opacity: 0; }
-      18%  { opacity: 1; }
+      12%  { opacity: 1; }
       65%  { opacity: 1; }
       100% { opacity: 0; }
     }
@@ -2196,11 +2210,6 @@
     @keyframes plotWord {
       from { opacity: 0; filter: blur(5px); }
       to   { opacity: 1; filter: blur(0); }
-    }
-
-    @keyframes plotFadeIn {
-      from { opacity: 0; }
-      to   { opacity: 1; }
     }
 
     .plot-seq-attrib {

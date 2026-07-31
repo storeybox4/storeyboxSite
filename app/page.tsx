@@ -43,7 +43,8 @@ const GALLERY_IMAGES = Object.entries(GALLERY_CATEGORIES).flatMap(
 );
 
 // How long the gallery warp-jump runs before we cut to space. The cut lands
-// at the white-flash peak; the flash then dissolves over the space scene.
+// at the white-flash peak; the flash holds white until the earth scene has
+// painted its first frame, then dissolves over the finished scene.
 const WARP_MS = 1900;
 
 type Phase = "idle" | "warp" | "earth";
@@ -51,6 +52,7 @@ type Phase = "idle" | "warp" | "earth";
 export default function Home() {
   const [hoverZoom, setHoverZoom] = useState(false);
   const [phase, setPhase] = useState<Phase>("idle");
+  const [revealed, setRevealed] = useState(false);
 
   // Warp phase: preload the Earth module + textures, then swap in the space
   // scene while the screen is fully white so the cut is invisible.
@@ -58,6 +60,18 @@ export default function Home() {
     if (phase !== "warp") return;
     import("./EarthSequence");
     const id = setTimeout(() => setPhase("earth"), WARP_MS);
+    return () => clearTimeout(id);
+  }, [phase]);
+
+  // The flash holds full white until the earth scene reports its first
+  // rendered frame (textures loaded), then dissolves — so the reveal always
+  // lands on the fully assembled scene. Safety valve in case a texture stalls.
+  useEffect(() => {
+    if (phase !== "earth") {
+      setRevealed(false);
+      return;
+    }
+    const id = setTimeout(() => setRevealed(true), 8000);
     return () => clearTimeout(id);
   }, [phase]);
 
@@ -76,9 +90,19 @@ export default function Home() {
 
       {/* Stays mounted through the earth phase so the white bloom can
           dissolve over the space scene instead of cutting away. */}
-      {phase !== "idle" && <div className="plot-warp-flash" aria-hidden="true" />}
+      {phase !== "idle" && (
+        <div
+          className={`plot-warp-flash${revealed ? " plot-warp-flash-out" : ""}`}
+          aria-hidden="true"
+        />
+      )}
 
-      {phase === "earth" && <EarthSequence onExit={() => setPhase("idle")} />}
+      {phase === "earth" && (
+        <EarthSequence
+          onReady={() => setRevealed(true)}
+          onExit={() => setPhase("idle")}
+        />
+      )}
 
       <header className="stealth-header">
         <span className="stealth-wordmark">storeybox</span>

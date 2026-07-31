@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useMemo, useRef, useState } from "react";
+import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame, useLoader, useThree } from "@react-three/fiber";
 import { Stars } from "@react-three/drei";
 import * as THREE from "three";
@@ -59,13 +59,34 @@ function easeInOutCubic(x: number) {
 // to city lights.
 const SUN_DIR = new THREE.Vector3(6, 1.5, 3).normalize();
 
-function EarthScene({ skipped }: { skipped: boolean }) {
+function EarthScene({
+  skipped,
+  onReady,
+}: {
+  skipped: boolean;
+  onReady?: () => void;
+}) {
   const { camera, size } = useThree();
   const earthRef = useRef<THREE.Mesh>(null);
   const cloudsRef = useRef<THREE.Mesh>(null);
   const skipOffset = useRef<number | null>(null);
 
   const [day, night, clouds] = useLoader(TextureLoader, TEXTURE_URLS);
+
+  // This effect only runs once useLoader has resolved (Suspense held us until
+  // then). Wait two frames so Earth is actually painted, then tell the page
+  // it can dissolve the warp flash over the finished scene.
+  useEffect(() => {
+    if (!onReady) return;
+    let raf2 = 0;
+    const raf1 = requestAnimationFrame(() => {
+      raf2 = requestAnimationFrame(() => onReady());
+    });
+    return () => {
+      cancelAnimationFrame(raf1);
+      cancelAnimationFrame(raf2);
+    };
+  }, [onReady]);
 
   useMemo(() => {
     for (const tex of [day, night, clouds]) {
@@ -216,7 +237,13 @@ function EarthScene({ skipped }: { skipped: boolean }) {
   );
 }
 
-export default function EarthSequence({ onExit }: { onExit: () => void }) {
+export default function EarthSequence({
+  onExit,
+  onReady,
+}: {
+  onExit: () => void;
+  onReady?: () => void;
+}) {
   const [skipped, setSkipped] = useState(false);
 
   return (
@@ -240,7 +267,7 @@ export default function EarthSequence({ onExit }: { onExit: () => void }) {
             speed={0.4}
           />
           <Suspense fallback={null}>
-            <EarthScene skipped={skipped} />
+            <EarthScene skipped={skipped} onReady={onReady} />
           </Suspense>
         </Canvas>
       </div>
