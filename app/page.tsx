@@ -42,8 +42,9 @@ const GALLERY_IMAGES = Object.entries(GALLERY_CATEGORIES).flatMap(
     }))
 );
 
-// How long the gallery warp-jump runs before we cut to space.
-const WARP_MS = 2400;
+// How long the gallery warp-jump runs before we cut to space. The cut lands
+// at the white-flash peak; the flash then dissolves over the space scene.
+const WARP_MS = 1900;
 
 type Phase = "idle" | "warp" | "earth";
 
@@ -51,8 +52,8 @@ export default function Home() {
   const [hoverZoom, setHoverZoom] = useState(false);
   const [phase, setPhase] = useState<Phase>("idle");
 
-  // Warp phase: preload the Earth module + textures, then cut to space right
-  // as the flash overlay lands on black.
+  // Warp phase: preload the Earth module + textures, then swap in the space
+  // scene while the screen is fully white so the cut is invisible.
   useEffect(() => {
     if (phase !== "warp") return;
     import("./EarthSequence");
@@ -73,7 +74,9 @@ export default function Home() {
         </div>
       )}
 
-      {phase === "warp" && <div className="plot-warp-flash" aria-hidden="true" />}
+      {/* Stays mounted through the earth phase so the white bloom can
+          dissolve over the space scene instead of cutting away. */}
+      {phase !== "idle" && <div className="plot-warp-flash" aria-hidden="true" />}
 
       {phase === "earth" && <EarthSequence onExit={() => setPhase("idle")} />}
 

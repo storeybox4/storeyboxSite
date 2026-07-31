@@ -14,11 +14,11 @@ const TEXTURE_URLS = [
 ];
 
 // Kick off texture fetches as soon as this module is imported (the landing
-// page imports it when the warp starts, ~2.4s before the canvas mounts).
+// page imports it when the warp starts, ~1.9s before the canvas mounts).
 useLoader.preload(TextureLoader, TEXTURE_URLS);
 
 // ---- Timeline (seconds from canvas mount) ----------------------------------
-// 0.0        black → stars + a pale dot fade in
+// 0.0        mounts under the dissolving warp flash; stars + a pale dot fade in
 // 1.6–7.4    opening line: "look again at that dot..."
 // 8.0–33.0   camera dollies from deep space down to Earth (eased)
 // 8.6→~27    quote body reveals word by word

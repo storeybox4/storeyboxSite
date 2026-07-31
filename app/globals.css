@@ -2066,21 +2066,25 @@
     }
 
     /* Warp overlay: clear while the photos tear past, then a white bloom
-       that lands on black right as we cut to space. */
+       that peaks right as the space scene mounts beneath it and slowly
+       dissolves to reveal the stars — no hard cut to black. */
     .plot-warp-flash {
       position: fixed;
       inset: 0;
-      z-index: 1;
+      z-index: 2;
       pointer-events: none;
-      animation: plotWarpFlash 2.4s linear forwards;
+      animation: plotWarpFlash 4.6s linear forwards;
     }
 
     @keyframes plotWarpFlash {
       0%   { background: rgba(255, 255, 255, 0); }
-      62%  { background: rgba(255, 255, 255, 0); }
-      78%  { background: rgba(255, 255, 255, 0.85); }
-      88%  { background: #000000; }
-      100% { background: #000000; }
+      33%  { background: rgba(255, 255, 255, 0); }
+      41%  { background: rgba(255, 255, 255, 1); }
+      46%  { background: rgba(255, 255, 255, 1); }
+      58%  { background: rgba(255, 255, 255, 0.55); }
+      72%  { background: rgba(255, 255, 255, 0.22); }
+      86%  { background: rgba(255, 255, 255, 0.07); }
+      100% { background: rgba(255, 255, 255, 0); }
     }
 
     /* ---- The sequence itself ---- */
