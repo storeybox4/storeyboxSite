@@ -55,7 +55,7 @@ export function HeroCut() {
         <video
           ref={videoRef}
           className={`hero-video${isReady ? " is-ready" : ""}`}
-          src="/assets/webherouv3.mp4"
+          src="/assets/webherouv4.mp4"
           poster="/assets/hero-poster.jpg"
           autoPlay
           loop
