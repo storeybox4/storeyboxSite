@@ -2073,17 +2073,16 @@
       inset: 0;
       z-index: 2;
       pointer-events: none;
-      animation: plotWarpFlash 4.6s linear forwards;
+      animation: plotWarpFlash 3.6s linear forwards;
     }
 
     @keyframes plotWarpFlash {
       0%   { background: rgba(255, 255, 255, 0); }
-      33%  { background: rgba(255, 255, 255, 0); }
-      41%  { background: rgba(255, 255, 255, 1); }
-      46%  { background: rgba(255, 255, 255, 1); }
-      58%  { background: rgba(255, 255, 255, 0.55); }
-      72%  { background: rgba(255, 255, 255, 0.22); }
-      86%  { background: rgba(255, 255, 255, 0.07); }
+      42%  { background: rgba(255, 255, 255, 0); }
+      53%  { background: rgba(255, 255, 255, 1); }
+      58%  { background: rgba(255, 255, 255, 1); }
+      70%  { background: rgba(255, 255, 255, 0.5); }
+      84%  { background: rgba(255, 255, 255, 0.15); }
       100% { background: rgba(255, 255, 255, 0); }
     }
 
