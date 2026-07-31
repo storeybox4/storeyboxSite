@@ -255,20 +255,34 @@ export default function InfiniteGallery(props: InfiniteGalleryProps) {
   const SCALE_MIN = 0.45;
   const SCALE_MAX = 1.6;
 
-  // Super-cell size (in cells) for duplicate-free image dealing. Every tile
-  // inside a SUPER×SUPER block of cells draws a distinct image from a deck
-  // shuffled deterministically per block, so the same photo can only repeat
-  // across block boundaries — far apart instead of side by side.
-  const SUPER = 3;
-
   const generateCell = useMemo(() => {
-    // Build the block's deck by shuffling each category group, then dealing
+    // Duplicate-free dealing: ONE shuffled deck per octave, laid out over a
+    // periodX×periodY block of cells sized so a full block deals at most
+    // imagesCount tiles. The assignment tiles the plane with that period, so
+    // a photo can only repeat at exact period translations — periodX cells
+    // apart horizontally / periodY vertically, several screens away at normal
+    // zoom — never in neighboring cells. (The old per-super-block decks were
+    // shuffled independently, so repeats could still meet at block seams.)
+    // Position/scale jitter is still seeded per real cell, so the period
+    // itself is invisible.
+    const cellsPerPeriod = Math.max(
+      1,
+      Math.floor(imagesCount / Math.max(1, effectivePerCell))
+    );
+    const periodX = Math.ceil(Math.sqrt(cellsPerPeriod));
+    const periodY = Math.max(1, Math.floor(cellsPerPeriod / periodX));
+    const mod = (n: number, m: number) => ((n % m) + m) % m;
+
+    // Build an octave's deck by shuffling each category group, then dealing
     // round-robin across categories (category order reshuffled every round).
     // Consecutive deck positions land on neighboring tiles, so any run of N
     // tiles contains at most ~ceil(N / numCategories) images per category —
     // an even splay of categories on screen instead of random clumping.
-    const deckFor = (sgx: number, sgy: number, octave: number): number[] => {
-      const rand = mulberry32(hash3(sgx, sgy, octave | 0, 0x51ed270b));
+    const decks = new Map<number, number[]>();
+    const deckFor = (octave: number): number[] => {
+      const cached = decks.get(octave);
+      if (cached) return cached;
+      const rand = mulberry32(hash3(octave | 0, 0, 0, 0x51ed270b));
       const shuffle = <T,>(arr: T[]) => {
         for (let i = arr.length - 1; i > 0; i--) {
           const j = Math.floor(rand() * (i + 1));
@@ -285,6 +299,7 @@ export default function InfiniteGallery(props: InfiniteGalleryProps) {
         const live = shuffle(pools.filter((p) => p.length > 0).slice());
         for (const pool of live) deck.push(pool.pop() as number);
       }
+      decks.set(octave, deck);
       return deck;
     };
 
@@ -292,11 +307,9 @@ export default function InfiniteGallery(props: InfiniteGalleryProps) {
       const seed = hash3(gx, gy, octave | 0, 0x9e3779b1);
       const rand = mulberry32(seed);
 
-      // This cell's position inside its super-cell, and the block's deck.
-      const sgx = Math.floor(gx / SUPER);
-      const sgy = Math.floor(gy / SUPER);
-      const localCell = (gx - sgx * SUPER) + (gy - sgy * SUPER) * SUPER;
-      const deck = imagesCount > 0 ? deckFor(sgx, sgy, octave) : [];
+      // This cell's slot in the duplicate-free period, and the octave's deck.
+      const periodCell = mod(gx, periodX) + mod(gy, periodY) * periodX;
+      const deck = imagesCount > 0 ? deckFor(octave) : [];
 
       const totalSubs = subN * subN;
       const subs = new Array<number>(totalSubs);
@@ -331,12 +344,13 @@ export default function InfiniteGallery(props: InfiniteGalleryProps) {
 
         const bakedScale = SCALE_MIN + rand() * (SCALE_MAX - SCALE_MIN);
 
-        // Deal from the super-cell deck: consecutive positions are distinct
-        // until the deck wraps (only when a block holds more tiles than there
-        // are images).
+        // Deal from the octave deck: every cell in a periodX×periodY window
+        // reads a disjoint run of the deck, so no photo appears twice within
+        // that window (wraps only if a full period holds more tiles than
+        // there are images).
         const imgIdx =
           imagesCount > 0
-            ? deck[(localCell * effectivePerCell + slot) % imagesCount]
+            ? deck[(periodCell * effectivePerCell + slot) % imagesCount]
             : 0;
 
         tiles.push({
