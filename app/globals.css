@@ -2273,11 +2273,30 @@
         padding: 56px 22px 64px;
         font-size: 12.5px;
         line-height: 1.85;
+      }
+      /* The scrim overlaps the opening line's spot, so hold it invisible
+         until that line has faded out (7.4s) and bring it in just before
+         the first quote words land (8.6s). */
+      .plot-seq-quote::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
         background: linear-gradient(
           to top,
           rgba(0, 0, 0, 0.82) 60%,
           rgba(0, 0, 0, 0)
         );
+        opacity: 0;
+        animation: plotScrim 1.2s ease 7.6s both;
+      }
+      .plot-seq-skipped .plot-seq-quote::before {
+        animation: none;
+        opacity: 1;
+      }
+      @keyframes plotScrim {
+        from { opacity: 0; }
+        to   { opacity: 1; }
       }
       .plot-seq-attrib {
         margin-top: 16px;
