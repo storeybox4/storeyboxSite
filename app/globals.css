@@ -2065,9 +2065,9 @@
       pointer-events: none;
     }
 
-    /* Warp overlay: clear while the photos tear past, then a white bloom
+    /* Warp overlay: clear while the photos tear past, then a dip to black
        that peaks right as the space scene mounts beneath it — and HOLDS full
-       white until the earth scene reports its first painted frame. Only then
+       black until the earth scene reports its first painted frame. Only then
        does .plot-warp-flash-out dissolve it, so the reveal always lands on
        the fully assembled scene (stars + sunbeam + earth), never a pop-in. */
     .plot-warp-flash {
@@ -2078,14 +2078,14 @@
       animation: plotWarpIn 2s linear forwards;
     }
 
-    /* Full white by 1.86s; the scene swap fires at 1.9s, so the mount (and
+    /* Fully opaque by 1.86s; the scene swap fires at 1.9s, so the mount (and
        its jank) stays hidden behind the opaque hold. `forwards` keeps it
-       white indefinitely until the reveal class lands. */
+       black indefinitely until the reveal class lands. */
     @keyframes plotWarpIn {
-      0%   { background: rgba(255, 255, 255, 0); }
-      75%  { background: rgba(255, 255, 255, 0); }
-      93%  { background: rgba(255, 255, 255, 1); }
-      100% { background: rgba(255, 255, 255, 1); }
+      0%   { background: rgba(0, 0, 0, 0); }
+      75%  { background: rgba(0, 0, 0, 0); }
+      93%  { background: rgba(0, 0, 0, 1); }
+      100% { background: rgba(0, 0, 0, 1); }
     }
 
     /* The dissolve: brief hold so the swap never shows, then the same
@@ -2095,11 +2095,11 @@
     }
 
     @keyframes plotWarpOut {
-      0%   { background: rgba(255, 255, 255, 1); }
-      16%  { background: rgba(255, 255, 255, 1); }
-      41%  { background: rgba(255, 255, 255, 0.5); }
-      64%  { background: rgba(255, 255, 255, 0.15); }
-      100% { background: rgba(255, 255, 255, 0); }
+      0%   { background: rgba(0, 0, 0, 1); }
+      16%  { background: rgba(0, 0, 0, 1); }
+      41%  { background: rgba(0, 0, 0, 0.5); }
+      64%  { background: rgba(0, 0, 0, 0.15); }
+      100% { background: rgba(0, 0, 0, 0); }
     }
 
     /* ---- The sequence itself ---- */
