@@ -11,6 +11,48 @@ export const viewport: Viewport = {
   themeColor: "#ffffff",
 };
 
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${siteUrl}/#organization`,
+      name: "storeybox",
+      url: siteUrl,
+      logo: `${siteUrl}/assets/g12.png`,
+      description:
+        "Storeybox is a public benefit corporation building frontier infrastructure to preserve human memory — a living archive of everyday human stories, starting with a physical storytelling booth.",
+      sameAs: [
+        "https://www.instagram.com/storeyboxhq/",
+        "https://www.linkedin.com/company/storeybox",
+      ],
+      founder: [
+        {
+          "@type": "Person",
+          name: "Guru Lingamallu",
+          sameAs: "https://www.linkedin.com/in/gurul/",
+        },
+        {
+          "@type": "Person",
+          name: "Andreas Gabriel Johnson",
+          sameAs: "https://www.linkedin.com/in/andreasgabrieljohnson/",
+        },
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${siteUrl}/#website`,
+      url: siteUrl,
+      name: "storeybox",
+      inLanguage: "en-US",
+      publisher: {
+        "@id": `${siteUrl}/#organization`,
+      },
+      description: siteDescription,
+    },
+  ],
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   applicationName: "storeybox",
@@ -88,7 +130,15 @@ export default function RootLayout({
           crossOrigin="anonymous"
         />
       </head>
-      <body>{children}</body>
+      <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(structuredData),
+          }}
+        />
+        {children}
+      </body>
     </html>
   );
 }

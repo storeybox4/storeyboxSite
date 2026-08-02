@@ -1,24 +1,44 @@
+export const dynamic = "force-static";
+
 const siteUrl = "https://www.storeybox.club";
 
 export function GET() {
   const body = `# storeybox
 
-> A physical storytelling booth that leaves each visitor with a private cinematic film and analog photostrip.
+> Frontier infrastructure to preserve human memory. Storeybox is a public benefit corporation building a living archive of everyday human stories, starting with a physical storytelling booth that leaves each visitor with a private cinematic film and an analog photostrip.
 
-Storeybox is built for real conversation in campuses, cities, events, venues, and pop-ups. Visitors answer guided prompts inside the booth, receive a physical photostrip, and can scan a QR code to watch their private story film.
+Storeybox believes every life holds a story worth remembering — most are told but never held. The company is building dedicated spaces and systems to capture those stories and carry them forward.
+
+## Products
+
+- **booth** (live): a physical storytelling booth placed where life actually happens — campuses, cities, events, venues, and pop-ups. Visitors step inside alone or with someone who matters, answer four guided prompts written for real conversation, and leave with an analog photostrip in hand plus a private cinematic film reachable by scanning the strip's QR code. Nothing is shared by default; each story stays under its owner's control.
+- **home** (in development): not yet announced.
+- **circles** (in development): not yet announced.
+
+## Traction
+
+- 600+ stories collected across pop-ups.
+- 150+ people visited the booth at a one-day campus activation at Biola University, which earned an impact award for contributing to positive change in the campus community.
+- 4.6/5 average experience rating; 100% of visitors said they would do it again.
 
 ## Key pages
 
-- [Home](${siteUrl}/): overview of the Storeybox experience, current locations, testimonials, and access request link.
-- [How it works](${siteUrl}/#how): four-step explanation of the booth experience.
-- [Locations](${siteUrl}/#locations): current and requested Storeybox locations.
-- [Journal](${siteUrl}/#journal): essays about Storeybox, storytelling, memory, and human connection.
-- [Get access](${siteUrl}/#waitlist): request Storeybox for a campus, venue, event, city, or pop-up.
+- [Home](${siteUrl}/): storeybox's mission — frontier infrastructure to preserve human memory — and its product lines.
+- [Booth](${siteUrl}/booth): the storytelling booth — how it works, what you keep, testimonials, locations, journal, and access requests.
+- [How it works](${siteUrl}/booth#how): the four-step booth experience.
+- [What you keep](${siteUrl}/booth#keepsake): the photostrip and QR-linked private film.
+- [Locations](${siteUrl}/booth#locations): where the booth has been and where it's headed.
+- [Get access](${siteUrl}/booth#waitlist): request storeybox for a campus, venue, event, city, or pop-up.
 
 ## Journal
 
-- [Why Storeybox Exists](${siteUrl}/blog/why-storeybox-exists): an essay on why everyday human stories deserve to be preserved, and why Storeybox is building a living archive of memory.
-- [Everyone Wants to Be Seen](${siteUrl}/blog/everyone-wants-to-be-seen): lessons from Storeybox pop-ups about recognition, listening, and the spaces people need in order to share what matters.
+- [why storeybox exists](${siteUrl}/blog/why-storeybox-exists): human beings understand the world through stories, yet most lives are forgotten — why storeybox is building a living archive of human memory, one story at a time.
+- [everyone wants to be seen](${siteUrl}/blog/everyone-wants-to-be-seen): after hundreds of storeybox pop-up conversations, one lesson kept returning — people open up quickly when given the space, attention, and permission to share what matters.
+
+## Company
+
+- Structure: public benefit corporation.
+- Founders: [Guru Lingamallu](https://www.linkedin.com/in/gurul/) and [Andreas Gabriel Johnson](https://www.linkedin.com/in/andreasgabrieljohnson/).
 
 ## Social profiles
 

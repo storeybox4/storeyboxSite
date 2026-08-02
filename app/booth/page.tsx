@@ -17,46 +17,11 @@ export const metadata: Metadata = {
   },
 };
 
+// Organization and WebSite schema live in the root layout; this page adds
+// the booth-specific Service node, linked by @id.
 const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
-    {
-      "@type": "Organization",
-      "@id": `${siteUrl}/#organization`,
-      name: "storeybox",
-      url: siteUrl,
-      logo: `${siteUrl}/assets/g12.png`,
-      description:
-        "Storeybox is a physical storytelling booth that gives people a private cinematic film and analog photostrip to keep.",
-      sameAs: [
-        "https://www.instagram.com/storeyboxhq/",
-        "https://www.linkedin.com/company/storeybox",
-      ],
-      founder: [
-        {
-          "@type": "Person",
-          name: "Guru Lingamallu",
-          sameAs: "https://www.linkedin.com/in/gurul/",
-        },
-        {
-          "@type": "Person",
-          name: "Andreas Gabriel Johnson",
-          sameAs: "https://www.linkedin.com/in/andreasgabrieljohnson/",
-        },
-      ],
-    },
-    {
-      "@type": "WebSite",
-      "@id": `${siteUrl}/#website`,
-      url: siteUrl,
-      name: "storeybox",
-      inLanguage: "en-US",
-      publisher: {
-        "@id": `${siteUrl}/#organization`,
-      },
-      description:
-        "A physical storytelling booth, placed where life actually happens.",
-    },
     {
       "@type": "Service",
       "@id": `${siteUrl}/#storytelling-booth`,
