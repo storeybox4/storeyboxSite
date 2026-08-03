@@ -59,6 +59,25 @@ function easeInOutCubic(x: number) {
 // to city lights.
 const SUN_DIR = new THREE.Vector3(6, 1.5, 3).normalize();
 
+// Land-centered view targets as [latitude°, longitude°E]. One is chosen at
+// random per visit so the dolly always settles over a continent, never open
+// ocean. Latitudes stay within ~±40° so the tilt never pitches a pole at the
+// camera.
+const LAND_POINTS: [number, number][] = [
+  [38, -98], // North America — central US
+  [-12, -52], // South America — Brazil
+  [9, 20], // Africa — Sahel / central Africa
+  [48, 15], // Europe — central Europe
+  [23, 78], // India
+  [35, 105], // East Asia — China
+  [-25, 134], // Australia — outback
+];
+
+// The slow spin (0.02 rad/s in useFrame) adds this much yaw by the time the
+// dolly settles at ~30s; the initial yaw subtracts it so the chosen point
+// faces the viewer at settle, not at mount.
+const SPIN_AT_SETTLE = 0.02 * 30;
+
 function EarthScene({
   skipped,
   onReady,
@@ -72,6 +91,19 @@ function EarthScene({
   const skipOffset = useRef<number | null>(null);
 
   const [day, night, clouds] = useLoader(TextureLoader, TEXTURE_URLS);
+
+  // Pick a random land point once per mount and derive the orientation that
+  // puts it dead-center at settle. For this sphere geometry / equirect map,
+  // longitude L faces the +Z camera when effective yaw ≡ -π/2 - L; pitching
+  // the group by the latitude then raises that parallel to face the camera.
+  const { tiltX, yaw } = useMemo(() => {
+    const [lat, lon] =
+      LAND_POINTS[Math.floor(Math.random() * LAND_POINTS.length)];
+    return {
+      tiltX: THREE.MathUtils.degToRad(lat),
+      yaw: -Math.PI / 2 - THREE.MathUtils.degToRad(lon) - SPIN_AT_SETTLE,
+    };
+  }, []);
 
   // This effect only runs once useLoader has resolved (Suspense held us until
   // then). Wait two frames so Earth is actually painted, then tell the page
@@ -202,11 +234,11 @@ function EarthScene({
       <ambientLight intensity={0.07} />
       <directionalLight position={[60, 15, 30]} intensity={3.4} />
 
-      {/* x tilt pitches the northern hemisphere toward camera; the mesh yaw is
-          picked so North America (~98°W) faces the viewer when the dolly
-          settles at ~30s, after the slow spin has added ~0.6 rad. */}
-      <group rotation={[0.4, 0, -0.2]}>
-        <mesh ref={earthRef} rotation={[0, 5.8, 0]}>
+      {/* Tilt + yaw aim the randomly chosen land point at the viewer for the
+          moment the dolly settles at ~30s; the -0.2 roll keeps the slight
+          off-axis framing. */}
+      <group rotation={[tiltX, 0, -0.2]}>
+        <mesh ref={earthRef} rotation={[0, yaw, 0]}>
           <sphereGeometry args={[2, 128, 128]} />
           <meshStandardMaterial
             map={day}
