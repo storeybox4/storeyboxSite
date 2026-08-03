@@ -17,6 +17,31 @@ const TEXTURE_URLS = [
 // page imports it when the warp starts, ~1.9s before the canvas mounts).
 useLoader.preload(TextureLoader, TEXTURE_URLS);
 
+type Place = { lat: number; lon: number; city?: string };
+
+// Where the viewer is, roughly — city-level, from the IP the request arrived
+// on (see app/api/where/route.ts). Requested at module import for the same
+// reason as the textures: it gives the answer a head start over the mount, and
+// the dolly doesn't need it until ~8s in anyway. One request per page load.
+let placeRequest: Promise<Place | null> | null = null;
+
+function requestPlace(): Promise<Place | null> {
+  if (typeof window === "undefined") return Promise.resolve(null);
+  if (!placeRequest) {
+    placeRequest = fetch("/api/where")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) =>
+        data && Number.isFinite(data.lat) && Number.isFinite(data.lon)
+          ? (data as Place)
+          : null
+      )
+      .catch(() => null);
+  }
+  return placeRequest;
+}
+
+requestPlace();
+
 // ---- Timeline (seconds from canvas mount) ----------------------------------
 // 0.0        mounts under the dissolving warp flash; stars + a pale dot fade in
 // 1.6–7.4    opening line: "look again at that dot..."
@@ -31,6 +56,17 @@ const CAM_NEAR = 5.3;
 const FRAME_SHIFT_START = 23.0;
 const FRAME_SHIFT_END = 33.0;
 const SKIP_TO = 34.0;
+
+// The opening line runs on a fixed CSS animation (`plotOpening ... 1.6s`), so
+// it starts fading in 1.6s after mount and is fully legible by ~2.6s. A city
+// name that landed after that would swap a word in text the viewer is already
+// reading, which is worse than never naming the city — so name it only if the
+// answer beats the fade-in, and otherwise say "here" as before.
+const CITY_DEADLINE_MS = 1400;
+
+// Long names ("frankfurt am main") push the two-line block to three and break
+// the framing; those fall back to "here" too.
+const CITY_MAX_LENGTH = 20;
 
 const QUOTE_BODY =
   "on it everyone you love, everyone you know, everyone you ever heard of, " +
@@ -59,10 +95,11 @@ function easeInOutCubic(x: number) {
 // to city lights.
 const SUN_DIR = new THREE.Vector3(6, 1.5, 3).normalize();
 
-// Land-centered view targets as [latitude°, longitude°E]. One is chosen at
-// random per visit so the dolly always settles over a continent, never open
-// ocean. Latitudes stay within ~±40° so the tilt never pitches a pole at the
-// camera.
+// Fallback view targets as [latitude°, longitude°E], used when the visitor's
+// location is unknown (lookup failed, blocked, or still in flight). One is
+// chosen at random per visit so the dolly always settles over a continent,
+// never open ocean. Latitudes stay within ~±40° so the tilt never pitches a
+// pole at the camera.
 const LAND_POINTS: [number, number][] = [
   [38, -98], // North America — central US
   [-12, -52], // South America — Brazil
@@ -74,9 +111,17 @@ const LAND_POINTS: [number, number][] = [
 ];
 
 // The slow spin (0.02 rad/s in useFrame) adds this much yaw by the time the
-// dolly settles at ~30s; the initial yaw subtracts it so the chosen point
-// faces the viewer at settle, not at mount.
+// dolly settles at ~30s; the base yaw subtracts it so the chosen point faces
+// the viewer at settle, not at mount.
 const SPIN_AT_SETTLE = 0.02 * 30;
+
+// Past ±55° the tilt starts pitching a pole toward the camera and the framing
+// falls apart, so high-latitude visitors settle a little south of themselves.
+const MAX_TILT_DEG = 55;
+
+// A location that lands after this point would visibly snap the globe mid-dolly
+// — by then Earth is large enough to read. Late answers are simply dropped.
+const RETARGET_DEADLINE = 6.0;
 
 function EarthScene({
   skipped,
@@ -92,18 +137,39 @@ function EarthScene({
 
   const [day, night, clouds] = useLoader(TextureLoader, TEXTURE_URLS);
 
-  // Pick a random land point once per mount and derive the orientation that
-  // puts it dead-center at settle. For this sphere geometry / equirect map,
-  // longitude L faces the +Z camera when effective yaw ≡ -π/2 - L; pitching
-  // the group by the latitude then raises that parallel to face the camera.
-  const { tiltX, yaw } = useMemo(() => {
-    const [lat, lon] =
-      LAND_POINTS[Math.floor(Math.random() * LAND_POINTS.length)];
-    return {
-      tiltX: THREE.MathUtils.degToRad(lat),
-      yaw: -Math.PI / 2 - THREE.MathUtils.degToRad(lon) - SPIN_AT_SETTLE,
+  // Where the dolly settles: the viewer's own coordinates if we know them,
+  // otherwise a random continent.
+  const [place, setPlace] = useState<Place | null>(null);
+  const elapsed = useRef(0);
+
+  useEffect(() => {
+    let alive = true;
+    requestPlace().then((p) => {
+      if (alive && p && elapsed.current < RETARGET_DEADLINE) setPlace(p);
+    });
+    return () => {
+      alive = false;
     };
   }, []);
+
+  const fallback = useMemo(
+    () => LAND_POINTS[Math.floor(Math.random() * LAND_POINTS.length)],
+    []
+  );
+
+  // Derive the orientation that puts the target dead-center at settle. For this
+  // sphere geometry / equirect map, longitude L faces the +Z camera when
+  // effective yaw ≡ -π/2 - L; pitching the group by the latitude then raises
+  // that parallel to face the camera.
+  const { tiltX, yaw } = useMemo(() => {
+    const [lat, lon] = place ? [place.lat, place.lon] : fallback;
+    return {
+      tiltX: THREE.MathUtils.degToRad(
+        THREE.MathUtils.clamp(lat, -MAX_TILT_DEG, MAX_TILT_DEG)
+      ),
+      yaw: -Math.PI / 2 - THREE.MathUtils.degToRad(lon) - SPIN_AT_SETTLE,
+    };
+  }, [place, fallback]);
 
   // This effect only runs once useLoader has resolved (Suspense held us until
   // then). Wait two frames so Earth is actually painted, then tell the page
@@ -179,12 +245,13 @@ function EarthScene({
     [sunDirView]
   );
 
-  useFrame(({ clock }, delta) => {
+  useFrame(({ clock }) => {
     let t = clock.getElapsedTime();
     if (skipped) {
       if (skipOffset.current === null) skipOffset.current = SKIP_TO - t;
       t += skipOffset.current;
     }
+    elapsed.current = t;
 
     // Portrait screens get their own ending: Earth settles in the top half
     // (cropped off the top) with the quote anchored below it, instead of the
@@ -222,8 +289,10 @@ function EarthScene({
     camera.position.set(swayX, swayY, z);
     camera.lookAt(lookX, lookY, 0);
 
-    if (earthRef.current) earthRef.current.rotation.y += delta * 0.02;
-    if (cloudsRef.current) cloudsRef.current.rotation.y += delta * 0.026;
+    // Spin is driven off absolute time rather than accumulated deltas so a
+    // late retarget (or a skip) lands the aim point exactly, with no drift.
+    if (earthRef.current) earthRef.current.rotation.y = yaw + t * 0.02;
+    if (cloudsRef.current) cloudsRef.current.rotation.y = t * 0.026;
 
     // Sun direction in view space, for the night-lights mask + atmosphere.
     sunDirView.value.copy(SUN_DIR).transformDirection(camera.matrixWorldInverse);
@@ -234,11 +303,11 @@ function EarthScene({
       <ambientLight intensity={0.07} />
       <directionalLight position={[60, 15, 30]} intensity={3.4} />
 
-      {/* Tilt + yaw aim the randomly chosen land point at the viewer for the
-          moment the dolly settles at ~30s; the -0.2 roll keeps the slight
-          off-axis framing. */}
+      {/* Tilt + yaw (the latter applied per-frame with the spin) aim the target
+          point at the viewer for the moment the dolly settles at ~30s; the -0.2
+          roll keeps the slight off-axis framing. */}
       <group rotation={[tiltX, 0, -0.2]}>
-        <mesh ref={earthRef} rotation={[0, yaw, 0]}>
+        <mesh ref={earthRef}>
           <sphereGeometry args={[2, 128, 128]} />
           <meshStandardMaterial
             map={day}
@@ -281,6 +350,27 @@ export default function EarthSequence({
 }) {
   const [skipped, setSkipped] = useState(false);
 
+  // The opening line names the viewer's city when we have one in time. The
+  // scene's own copy of the location lives inside <Canvas>, a separate
+  // reconciler — but requestPlace() memoizes its promise at module scope, so
+  // asking again here joins the same single request rather than making a new one.
+  const [city, setCity] = useState<string | null>(null);
+  const mountedAt = useRef(0);
+  if (mountedAt.current === 0) mountedAt.current = performance.now();
+
+  useEffect(() => {
+    let alive = true;
+    requestPlace().then((place) => {
+      const name = place?.city?.trim().toLowerCase();
+      if (!alive || !name || name.length > CITY_MAX_LENGTH) return;
+      if (performance.now() - mountedAt.current > CITY_DEADLINE_MS) return;
+      setCity(name);
+    });
+    return () => {
+      alive = false;
+    };
+  }, []);
+
   return (
     <div
       className={`plot-seq${skipped ? " plot-seq-skipped" : ""}`}
@@ -316,7 +406,7 @@ export default function EarthSequence({
       <p className="plot-seq-opening">
         look at that dot.
         <br />
-        that&apos;s here. that&apos;s home. that&apos;s us.
+        that&apos;s {city ?? "here"}. that&apos;s home. that&apos;s us.
       </p>
 
       <div className="plot-seq-quote">

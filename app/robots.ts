@@ -8,6 +8,8 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
+        // Per-request endpoints with nothing to index (see /api/where).
+        disallow: "/api/",
       },
       {
         userAgent: [
