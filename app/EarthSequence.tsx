@@ -17,7 +17,7 @@ const TEXTURE_URLS = [
 // page imports it when the warp starts, ~1.9s before the canvas mounts).
 useLoader.preload(TextureLoader, TEXTURE_URLS);
 
-type Place = { lat: number; lon: number; city?: string };
+type Place = { lat: number; lon: number };
 
 // Where the viewer is, roughly — city-level, from the IP the request arrived
 // on (see app/api/where/route.ts). Requested at module import for the same
@@ -56,17 +56,6 @@ const CAM_NEAR = 5.3;
 const FRAME_SHIFT_START = 23.0;
 const FRAME_SHIFT_END = 33.0;
 const SKIP_TO = 34.0;
-
-// The opening line runs on a fixed CSS animation (`plotOpening ... 1.6s`), so
-// it starts fading in 1.6s after mount and is fully legible by ~2.6s. A city
-// name that landed after that would swap a word in text the viewer is already
-// reading, which is worse than never naming the city — so name it only if the
-// answer beats the fade-in, and otherwise say "here" as before.
-const CITY_DEADLINE_MS = 1400;
-
-// Long names ("frankfurt am main") push the two-line block to three and break
-// the framing; those fall back to "here" too.
-const CITY_MAX_LENGTH = 20;
 
 const QUOTE_BODY =
   "on it everyone you love, everyone you know, everyone you ever heard of, " +
@@ -350,27 +339,6 @@ export default function EarthSequence({
 }) {
   const [skipped, setSkipped] = useState(false);
 
-  // The opening line names the viewer's city when we have one in time. The
-  // scene's own copy of the location lives inside <Canvas>, a separate
-  // reconciler — but requestPlace() memoizes its promise at module scope, so
-  // asking again here joins the same single request rather than making a new one.
-  const [city, setCity] = useState<string | null>(null);
-  const mountedAt = useRef(0);
-  if (mountedAt.current === 0) mountedAt.current = performance.now();
-
-  useEffect(() => {
-    let alive = true;
-    requestPlace().then((place) => {
-      const name = place?.city?.trim().toLowerCase();
-      if (!alive || !name || name.length > CITY_MAX_LENGTH) return;
-      if (performance.now() - mountedAt.current > CITY_DEADLINE_MS) return;
-      setCity(name);
-    });
-    return () => {
-      alive = false;
-    };
-  }, []);
-
   return (
     <div
       className={`plot-seq${skipped ? " plot-seq-skipped" : ""}`}
@@ -406,7 +374,7 @@ export default function EarthSequence({
       <p className="plot-seq-opening">
         look at that dot.
         <br />
-        that&apos;s {city ?? "here"}.
+        that&apos;s here.
         <br />
         that&apos;s home. that&apos;s us.
       </p>

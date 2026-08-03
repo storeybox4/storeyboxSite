@@ -14,9 +14,6 @@ const LOOKUP_TIMEOUT_MS = 1500;
 export type Place = {
   lat: number;
   lon: number;
-  city?: string;
-  region?: string;
-  country?: string;
 };
 
 function noStore(body: unknown, status = 200) {
@@ -24,16 +21,6 @@ function noStore(body: unknown, status = 200) {
     status,
     headers: { "cache-control": "no-store" },
   });
-}
-
-// Vercel percent-encodes header values that can contain non-ASCII (e.g. "Zürich").
-function decodeHeader(value: string | null) {
-  if (!value) return undefined;
-  try {
-    return decodeURIComponent(value) || undefined;
-  } catch {
-    return value || undefined;
-  }
 }
 
 function isPublicIp(ip: string) {
@@ -61,13 +48,7 @@ async function lookupByIp(ip: string): Promise<Place | null> {
     const lat = Number(data.latitude);
     const lon = Number(data.longitude);
     if (!Number.isFinite(lat) || !Number.isFinite(lon)) return null;
-    return {
-      lat,
-      lon,
-      city: data.city || undefined,
-      region: data.region || undefined,
-      country: data.country_name || undefined,
-    };
+    return { lat, lon };
   } catch {
     return null;
   }
@@ -80,13 +61,7 @@ export async function GET(request: Request) {
   const lat = Number(h.get("x-vercel-ip-latitude") ?? h.get("cf-iplatitude"));
   const lon = Number(h.get("x-vercel-ip-longitude") ?? h.get("cf-iplongitude"));
   if (Number.isFinite(lat) && Number.isFinite(lon) && (lat !== 0 || lon !== 0)) {
-    return noStore({
-      lat,
-      lon,
-      city: decodeHeader(h.get("x-vercel-ip-city") ?? h.get("cf-ipcity")),
-      region: decodeHeader(h.get("x-vercel-ip-country-region")),
-      country: decodeHeader(h.get("x-vercel-ip-country") ?? h.get("cf-ipcountry")),
-    } satisfies Place);
+    return noStore({ lat, lon } satisfies Place);
   }
 
   const ip = (h.get("x-forwarded-for") ?? "").split(",")[0].trim();
