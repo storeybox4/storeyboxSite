@@ -202,8 +202,11 @@ function EarthScene({
       <ambientLight intensity={0.07} />
       <directionalLight position={[60, 15, 30]} intensity={3.4} />
 
-      <group rotation={[0, 0, -0.2]}>
-        <mesh ref={earthRef} rotation={[0, 3.9, 0]}>
+      {/* x tilt pitches the northern hemisphere toward camera; the mesh yaw is
+          picked so North America (~98°W) faces the viewer when the dolly
+          settles at ~30s, after the slow spin has added ~0.6 rad. */}
+      <group rotation={[0.4, 0, -0.2]}>
+        <mesh ref={earthRef} rotation={[0, 5.8, 0]}>
           <sphereGeometry args={[2, 128, 128]} />
           <meshStandardMaterial
             map={day}
