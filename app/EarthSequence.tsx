@@ -406,7 +406,9 @@ export default function EarthSequence({
       <p className="plot-seq-opening">
         look at that dot.
         <br />
-        that&apos;s {city ?? "here"}. that&apos;s home. that&apos;s us.
+        that&apos;s {city ?? "here"}.
+        <br />
+        that&apos;s home. that&apos;s us.
       </p>
 
       <div className="plot-seq-quote">

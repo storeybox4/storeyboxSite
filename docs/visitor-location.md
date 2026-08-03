@@ -50,13 +50,20 @@ In `app/EarthSequence.tsx`:
 
 ## The opening line
 
-The line that fades in over the pale dot names the city when one is known:
+The line that fades in over the pale dot names the city when one is known, on
+its own line so the place lands as its own beat:
 
 > look at that dot.
-> that's oakland. that's home. that's us.
+> that's oakland.
+> that's home. that's us.
 
-The substitution is `that's {city ?? "here"}`, so with no city the line is
+The substitution is `that's {city ?? "here"}`, so with no city the wording is
 exactly the copy it has always been — there is no separate variant to maintain.
+
+The block is anchored by its top edge (`top: 61%`, horizontal transform only),
+so the third line extends downward and the gap between the dot and the first
+line is unchanged. Nothing occupies that space while the line is up: on mobile
+the quote scrim fades in at 8.6s, well after this line is gone at 7.4s.
 
 The outer `EarthSequence` component (which owns the DOM overlay) is outside the
 `<Canvas>` reconciler and therefore cannot see `EarthScene`'s `place` state.
