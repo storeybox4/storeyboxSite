@@ -19,8 +19,9 @@ useLoader.preload(TextureLoader, TEXTURE_URLS);
 
 type Place = { lat: number; lon: number };
 
-// Where the viewer is, roughly — city-level, from the IP the request arrived
-// on (see app/api/where/route.ts). Requested at module import for the same
+// Where the viewer is, roughly — the center of the country the IP the request
+// arrived on belongs to (see app/api/where/route.ts). Requested at module
+// import for the same
 // reason as the textures: it gives the answer a head start over the mount, and
 // the dolly doesn't need it until ~8s in anyway. One request per page load.
 let placeRequest: Promise<Place | null> | null = null;
@@ -105,7 +106,8 @@ const LAND_POINTS: [number, number][] = [
 const SPIN_AT_SETTLE = 0.02 * 30;
 
 // Past ±55° the tilt starts pitching a pole toward the camera and the framing
-// falls apart, so high-latitude visitors settle a little south of themselves.
+// falls apart, so far-northern countries (Iceland, Norway, Greenland, Russia's
+// centroid) settle a little south of their true center.
 const MAX_TILT_DEG = 55;
 
 // A location that lands after this point would visibly snap the globe mid-dolly
@@ -126,7 +128,7 @@ function EarthScene({
 
   const [day, night, clouds] = useLoader(TextureLoader, TEXTURE_URLS);
 
-  // Where the dolly settles: the viewer's own coordinates if we know them,
+  // Where the dolly settles: the center of the viewer's country if we know it,
   // otherwise a random continent.
   const [place, setPlace] = useState<Place | null>(null);
   const elapsed = useRef(0);

@@ -1,11 +1,19 @@
 // Approximate visitor location, used only to aim the earth sequence's dolly at
-// the viewer's part of the world. Nothing is stored or logged: the coordinates
-// are read off the request, returned once, and forgotten.
+// the viewer's part of the world. Resolution stops at the country: the request's
+// IP is turned into a country code, and the country code into that country's
+// geographic center (see countryCentroids.ts). The city-level point the edge
+// network offers is deliberately not used — the shot only needs to bring the
+// right part of the globe around to face the camera.
 //
-// On Vercel the edge network already resolves the client IP to a city-level
-// point and forwards it as `x-vercel-ip-*` headers, so the common path needs no
-// third-party lookup at all. The ipapi.co fallback only fires off-Vercel, which
-// in practice means `next dev` on a laptop.
+// Nothing is stored or logged: the country is read off the request, converted to
+// a fixed pair of coordinates, returned once, and forgotten.
+//
+// On Vercel the edge network already resolves the client IP to a country and
+// forwards it as `x-vercel-ip-country`, so the common path needs no third-party
+// lookup at all. The ipapi.co fallback only fires off-Vercel, which in practice
+// means `next dev` on a laptop.
+
+import { centroidForCountry } from "./countryCentroids";
 
 export const dynamic = "force-dynamic";
 
@@ -31,12 +39,13 @@ function isPublicIp(ip: string) {
   return true;
 }
 
-// Local dev only: ask ipapi.co where the caller is. With no IP in the path it
-// geolocates whatever address the request came from, which is the dev machine.
-async function lookupByIp(ip: string): Promise<Place | null> {
+// Local dev only: ask ipapi.co which country the caller is in. With no IP in the
+// path it geolocates whatever address the request came from, which is the dev
+// machine. Only the country code is read off the response.
+async function lookupCountry(ip: string): Promise<string | null> {
   const url = isPublicIp(ip)
-    ? `https://ipapi.co/${encodeURIComponent(ip)}/json/`
-    : "https://ipapi.co/json/";
+    ? `https://ipapi.co/${encodeURIComponent(ip)}/country/`
+    : "https://ipapi.co/country/";
   try {
     const res = await fetch(url, {
       signal: AbortSignal.timeout(LOOKUP_TIMEOUT_MS),
@@ -44,11 +53,7 @@ async function lookupByIp(ip: string): Promise<Place | null> {
       cache: "no-store",
     });
     if (!res.ok) return null;
-    const data = await res.json();
-    const lat = Number(data.latitude);
-    const lon = Number(data.longitude);
-    if (!Number.isFinite(lat) || !Number.isFinite(lon)) return null;
-    return { lat, lon };
+    return (await res.text()).trim() || null;
   } catch {
     return null;
   }
@@ -57,15 +62,18 @@ async function lookupByIp(ip: string): Promise<Place | null> {
 export async function GET(request: Request) {
   const h = request.headers;
 
-  // Vercel (and Cloudflare, if this ever moves) hands us the point directly.
-  const lat = Number(h.get("x-vercel-ip-latitude") ?? h.get("cf-iplatitude"));
-  const lon = Number(h.get("x-vercel-ip-longitude") ?? h.get("cf-iplongitude"));
-  if (Number.isFinite(lat) && Number.isFinite(lon) && (lat !== 0 || lon !== 0)) {
-    return noStore({ lat, lon } satisfies Place);
+  // Vercel (and Cloudflare, if this ever moves) hands us the country directly.
+  const header = centroidForCountry(
+    h.get("x-vercel-ip-country") ?? h.get("cf-ipcountry")
+  );
+  if (header) {
+    return noStore({ lat: header[0], lon: header[1] } satisfies Place);
   }
 
   const ip = (h.get("x-forwarded-for") ?? "").split(",")[0].trim();
-  // No location available — the client falls back to its random land point.
-  const place = await lookupByIp(ip);
-  return noStore(place ?? {});
+  const centroid = centroidForCountry(await lookupCountry(ip));
+  // No country available — the client falls back to its random land point.
+  return noStore(
+    centroid ? ({ lat: centroid[0], lon: centroid[1] } satisfies Place) : {}
+  );
 }
