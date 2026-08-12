@@ -47,6 +47,7 @@ app/
   blog/*/page.tsx        # journal essays (+ Article JSON-LD)
   InfiniteGallery.tsx    # draggable infinite photo wall on the home page
   EarthSequence.tsx      # three.js Earth scene behind "for the plot"
+  where.ts               # memoized client fetch of /api/where, fired on landing
   HeroCut.tsx, HowIntroPhoto.tsx, StripSpread.tsx, BiolaAwardImage.tsx
                          # booth-page visual components
 public/

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import InfiniteGallery from "./InfiniteGallery";
+import { requestPlace } from "./where";
 
 const EarthSequence = dynamic(() => import("./EarthSequence"), { ssr: false });
 
@@ -59,6 +60,13 @@ export default function Home() {
   const [hoverZoom, setHoverZoom] = useState(false);
   const [phase, setPhase] = useState<Phase>("idle");
   const [revealed, setRevealed] = useState(false);
+
+  // Resolve the visitor's location the moment the page mounts, so the Earth
+  // sequence never waits on it — by warp time it's long since answered, and
+  // the request doesn't compete with the scene's chunk + texture downloads.
+  useEffect(() => {
+    requestPlace();
+  }, []);
 
   // Warp phase: preload the Earth module + textures, then swap in the space
   // scene while the screen is fully black so the cut is invisible.

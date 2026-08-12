@@ -5,6 +5,7 @@ import { Canvas, useFrame, useLoader, useThree } from "@react-three/fiber";
 import { Stars } from "@react-three/drei";
 import * as THREE from "three";
 import { TextureLoader } from "three";
+import { requestPlace, type Place } from "./where";
 
 // Earth textures — 8K day/night/cloud maps (solarsystemscope.com, CC BY 4.0).
 const TEXTURE_URLS = [
@@ -17,30 +18,11 @@ const TEXTURE_URLS = [
 // page imports it when the warp starts, ~1.9s before the canvas mounts).
 useLoader.preload(TextureLoader, TEXTURE_URLS);
 
-type Place = { lat: number; lon: number };
-
 // Where the viewer is, roughly — the center of the country the IP the request
-// arrived on belongs to (see app/api/where/route.ts). Requested at module
-// import for the same
-// reason as the textures: it gives the answer a head start over the mount, and
-// the dolly doesn't need it until ~8s in anyway. One request per page load.
-let placeRequest: Promise<Place | null> | null = null;
-
-function requestPlace(): Promise<Place | null> {
-  if (typeof window === "undefined") return Promise.resolve(null);
-  if (!placeRequest) {
-    placeRequest = fetch("/api/where")
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) =>
-        data && Number.isFinite(data.lat) && Number.isFinite(data.lon)
-          ? (data as Place)
-          : null
-      )
-      .catch(() => null);
-  }
-  return placeRequest;
-}
-
+// arrived on belongs to (see app/api/where/route.ts). The landing page fires
+// the request on mount (app/where.ts memoizes it), so by the time this module
+// loads the answer is usually already resolved; calling again here just
+// re-reads the shared promise, and covers any path that skipped the warm-up.
 requestPlace();
 
 // ---- Timeline (seconds from canvas mount) ----------------------------------

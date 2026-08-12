@@ -37,13 +37,17 @@ would hand one visitor another visitor's country. `/api/` is disallowed in
 
 ## How the scene uses it
 
-In `app/EarthSequence.tsx`:
+`requestPlace()` lives in `app/where.ts`, a tiny module with no three.js
+dependencies, and is consumed by `app/EarthSequence.tsx`:
 
-- `requestPlace()` fires the `GET /api/where` request at **module import**, the
-  same moment the 8K textures start loading. The landing page imports the module
-  when the warp begins, roughly 1.9s before the canvas mounts and ~10s before
-  the dolly needs an answer, so the request is never on the critical path.
-  Exactly one request per page load; the promise is memoized.
+- The landing page (`app/page.tsx`) calls `requestPlace()` in a mount effect,
+  so the `GET /api/where` request fires **as soon as the visitor lands** —
+  before the warp is even clicked, and long before the Earth chunk and 8K
+  textures start downloading and competing for bandwidth. By the time the
+  dolly needs an answer it has usually been resolved for many seconds. The
+  promise is memoized — exactly one request per page load — and
+  `EarthSequence.tsx` re-calls it at module import as a backstop for any path
+  that skipped the warm-up.
 - The answer sets `place` state, which re-derives `tiltX` / `yaw`. Longitude L
   faces the camera when the effective yaw is `-π/2 - L`; pitching the parent
   group by the latitude raises that parallel to face the camera.
