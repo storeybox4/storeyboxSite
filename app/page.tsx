@@ -125,9 +125,9 @@ export default function Home() {
         className={`stealth-inner${phase !== "idle" ? " stealth-inner-hidden" : ""}`}
       >
         <h1 className="stealth-headline">
-          frontier infrastructure
+          infrastructure to preserve
           <br />
-          to preserve human memory
+          human memory
         </h1>
         <p className="stealth-statement">
           every life holds a story worth remembering.

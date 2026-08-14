@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 const siteUrl = "https://www.storeybox.club";
-const siteDescription = "Frontier infrastructure to preserve human memory.";
+const siteDescription = "Infrastructure to preserve human memory.";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -21,7 +21,7 @@ const structuredData = {
       url: siteUrl,
       logo: `${siteUrl}/assets/g12.png`,
       description:
-        "Storeybox is a public benefit corporation building frontier infrastructure to preserve human memory — a living archive of everyday human stories, starting with a physical storytelling booth.",
+        "Storeybox is a public benefit corporation building infrastructure to preserve human memory — a living archive of everyday human stories, starting with a physical storytelling booth.",
       sameAs: [
         "https://www.instagram.com/storeyboxhq/",
         "https://www.linkedin.com/company/storeybox",
@@ -77,7 +77,7 @@ export const metadata: Metadata = {
     icon: "/favicon.png",
   },
   openGraph: {
-    title: "storeybox — frontier infrastructure to preserve human memory",
+    title: "storeybox — infrastructure to preserve human memory",
     description: siteDescription,
     url: "/",
     siteName: "storeybox",
@@ -86,14 +86,14 @@ export const metadata: Metadata = {
         url: "/share-preview.png?v=3",
         width: 2000,
         height: 1138,
-        alt: "frontier infrastructure to preserve human memory",
+        alt: "infrastructure to preserve human memory",
       },
     ],
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "storeybox — frontier infrastructure to preserve human memory",
+    title: "storeybox — infrastructure to preserve human memory",
     description: siteDescription,
     images: ["/share-preview.png?v=3"],
   },

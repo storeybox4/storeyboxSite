@@ -5,7 +5,7 @@ const siteUrl = "https://www.storeybox.club";
 export function GET() {
   const body = `# storeybox
 
-> Frontier infrastructure to preserve human memory. Storeybox is a public benefit corporation building a living archive of everyday human stories, starting with a physical storytelling booth that leaves each visitor with a private cinematic film and an analog photostrip.
+> Infrastructure to preserve human memory. Storeybox is a public benefit corporation building a living archive of everyday human stories, starting with a physical storytelling booth that leaves each visitor with a private cinematic film and an analog photostrip.
 
 Storeybox believes every life holds a story worth remembering — most are told but never held. The company is building dedicated spaces and systems to capture those stories and carry them forward.
 
@@ -23,7 +23,7 @@ Storeybox believes every life holds a story worth remembering — most are told 
 
 ## Key pages
 
-- [Home](${siteUrl}/): storeybox's mission — frontier infrastructure to preserve human memory — and its product lines.
+- [Home](${siteUrl}/): storeybox's mission — infrastructure to preserve human memory — and its product lines.
 - [Booth](${siteUrl}/booth): the storytelling booth — how it works, what you keep, testimonials, locations, journal, and access requests.
 - [How it works](${siteUrl}/booth#how): the four-step booth experience.
 - [What you keep](${siteUrl}/booth#keepsake): the photostrip and QR-linked private film.
