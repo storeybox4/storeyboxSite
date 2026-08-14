@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import InfiniteGallery from "./InfiniteGallery";
-import { requestPlace } from "./where";
 
 const EarthSequence = dynamic(() => import("./EarthSequence"), { ssr: false });
 
@@ -52,7 +51,7 @@ const GALLERY_IMAGES = Object.entries(GALLERY_CATEGORIES).flatMap(
 // How long the gallery warp-jump runs before we cut to space. The cut lands
 // at the blackout peak; the overlay holds black until the earth scene has
 // painted its first frame, then dissolves over the finished scene.
-const WARP_MS = 1900;
+const WARP_MS = 1400;
 
 type Phase = "idle" | "warp" | "earth";
 
@@ -60,13 +59,6 @@ export default function Home() {
   const [hoverZoom, setHoverZoom] = useState(false);
   const [phase, setPhase] = useState<Phase>("idle");
   const [revealed, setRevealed] = useState(false);
-
-  // Resolve the visitor's location the moment the page mounts, so the Earth
-  // sequence never waits on it — by warp time it's long since answered, and
-  // the request doesn't compete with the scene's chunk + texture downloads.
-  useEffect(() => {
-    requestPlace();
-  }, []);
 
   // Warp phase: preload the Earth module + textures, then swap in the space
   // scene while the screen is fully black so the cut is invisible.
@@ -85,7 +77,7 @@ export default function Home() {
       setRevealed(false);
       return;
     }
-    const id = setTimeout(() => setRevealed(true), 8000);
+    const id = setTimeout(() => setRevealed(true), 5000);
     return () => clearTimeout(id);
   }, [phase]);
 

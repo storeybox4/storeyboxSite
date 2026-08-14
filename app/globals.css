@@ -2075,10 +2075,10 @@
       inset: 0;
       z-index: 2;
       pointer-events: none;
-      animation: plotWarpIn 2s linear forwards;
+      animation: plotWarpIn 1.45s linear forwards;
     }
 
-    /* Fully opaque by 1.86s; the scene swap fires at 1.9s, so the mount (and
+    /* Fully opaque by 1.35s; the scene swap fires at 1.4s, so the mount (and
        its jank) stays hidden behind the opaque hold. `forwards` keeps it
        black indefinitely until the reveal class lands. */
     @keyframes plotWarpIn {
@@ -2091,7 +2091,7 @@
     /* The dissolve: brief hold so the swap never shows, then the same
        tapering tail as before. */
     .plot-warp-flash-out {
-      animation: plotWarpOut 1.55s linear forwards;
+      animation: plotWarpOut 1.1s linear forwards;
     }
 
     @keyframes plotWarpOut {
@@ -2133,7 +2133,7 @@
       );
       mix-blend-mode: screen;
       opacity: 0;
-      animation: plotBeam 13s ease both;
+      animation: plotBeam 9s ease both;
     }
 
     @keyframes plotBeam {
@@ -2169,7 +2169,7 @@
       color: #EDEDE6;
       text-shadow: 0 1px 16px rgba(0, 0, 0, 0.9);
       opacity: 0;
-      animation: plotOpening 5.8s ease 1.6s both;
+      animation: plotOpening 4.5s ease 0.5s both;
       pointer-events: none;
     }
 

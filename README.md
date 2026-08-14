@@ -29,8 +29,6 @@ npm run lint       # eslint
 
 Machine-readable routes: `/sitemap.xml`, `/robots.txt`, and `/llms.txt` — see [docs/seo-and-llm-readability.md](docs/seo-and-llm-readability.md).
 
-The Earth scene settles over the visitor's own part of the world — the center of the country Vercel derives from their IP, never a finer point than that — see [docs/visitor-location.md](docs/visitor-location.md).
-
 ## Project structure
 
 ```
@@ -41,13 +39,10 @@ app/
   sitemap.ts             # sitemap.xml
   robots.ts              # robots.txt (AI crawlers allowlisted)
   llms.txt/route.ts      # llms.txt for LLM/agent consumption
-  api/where/route.ts     # visitor's country centroid for the Earth scene
-  api/where/countryCentroids.ts  # ISO country code → approximate country center
   booth/page.tsx         # booth product page (+ Service JSON-LD)
   blog/*/page.tsx        # journal essays (+ Article JSON-LD)
   InfiniteGallery.tsx    # draggable infinite photo wall on the home page
   EarthSequence.tsx      # three.js Earth scene behind "for the plot"
-  where.ts               # memoized client fetch of /api/where, fired on landing
   HeroCut.tsx, HowIntroPhoto.tsx, StripSpread.tsx, BiolaAwardImage.tsx
                          # booth-page visual components
 public/

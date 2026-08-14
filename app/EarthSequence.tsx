@@ -5,7 +5,6 @@ import { Canvas, useFrame, useLoader, useThree } from "@react-three/fiber";
 import { Stars } from "@react-three/drei";
 import * as THREE from "three";
 import { TextureLoader } from "three";
-import { requestPlace, type Place } from "./where";
 
 // Earth textures — 8K day/night/cloud maps (solarsystemscope.com, CC BY 4.0).
 const TEXTURE_URLS = [
@@ -15,30 +14,23 @@ const TEXTURE_URLS = [
 ];
 
 // Kick off texture fetches as soon as this module is imported (the landing
-// page imports it when the warp starts, ~1.9s before the canvas mounts).
+// page imports it when the warp starts, ~1.4s before the canvas mounts).
 useLoader.preload(TextureLoader, TEXTURE_URLS);
-
-// Where the viewer is, roughly — the center of the country the IP the request
-// arrived on belongs to (see app/api/where/route.ts). The landing page fires
-// the request on mount (app/where.ts memoizes it), so by the time this module
-// loads the answer is usually already resolved; calling again here just
-// re-reads the shared promise, and covers any path that skipped the warm-up.
-requestPlace();
 
 // ---- Timeline (seconds from canvas mount) ----------------------------------
 // 0.0        mounts under the dissolving warp flash; stars + a pale dot fade in
-// 1.6–7.4    opening line: "look again at that dot..."
-// 8.0–33.0   camera dollies from deep space down to Earth (eased)
-// 8.6→~27    quote body reveals word by word
-// 23→33      framing drifts so Earth settles cropped off the right edge
-// ~34        attribution + back button
-const DOLLY_START = 8.0;
-const DOLLY_END = 33.0;
+// 0.5–5.0    opening line: "look at that dot..."
+// 5.5–30.5   camera dollies from deep space down to Earth (eased)
+// 6.1→~25    quote body reveals word by word
+// 20.5→30.5  framing drifts so Earth settles cropped off the right edge
+// ~31        attribution + back button
+const DOLLY_START = 5.5;
+const DOLLY_END = 30.5;
 const CAM_FAR = 300;
 const CAM_NEAR = 5.3;
-const FRAME_SHIFT_START = 23.0;
-const FRAME_SHIFT_END = 33.0;
-const SKIP_TO = 34.0;
+const FRAME_SHIFT_START = 20.5;
+const FRAME_SHIFT_END = 30.5;
+const SKIP_TO = 31.5;
 
 const QUOTE_BODY =
   "on it everyone you love, everyone you know, everyone you ever heard of, " +
@@ -55,7 +47,7 @@ const QUOTE_BODY =
 const WORDS = QUOTE_BODY.split(" ");
 // "on a mote of dust suspended in a sunbeam." — the closing phrase, bolded.
 const BOLD_FROM = WORDS.length - 9;
-const WORD_START = 8.6;
+const WORD_START = 6.1;
 const WORD_STEP = 0.155;
 const ATTRIB_DELAY = WORD_START + WORDS.length * WORD_STEP + 1.6;
 
@@ -67,34 +59,20 @@ function easeInOutCubic(x: number) {
 // to city lights.
 const SUN_DIR = new THREE.Vector3(6, 1.5, 3).normalize();
 
-// Fallback view targets as [latitude°, longitude°E], used when the visitor's
-// location is unknown (lookup failed, blocked, or still in flight). One is
-// chosen at random per visit so the dolly always settles over a continent,
-// never open ocean. Latitudes stay within ~±40° so the tilt never pitches a
-// pole at the camera.
-const LAND_POINTS: [number, number][] = [
-  [38, -98], // North America — central US
-  [-12, -52], // South America — Brazil
-  [9, 20], // Africa — Sahel / central Africa
-  [48, 15], // Europe — central Europe
-  [23, 78], // India
-  [35, 105], // East Asia — China
-  [-25, 134], // Australia — outback
-];
+// Where the dolly settles, as [latitude°, longitude°E] — central US.
+const TARGET: [number, number] = [38, -98];
 
 // The slow spin (0.02 rad/s in useFrame) adds this much yaw by the time the
-// dolly settles at ~30s; the base yaw subtracts it so the chosen point faces
-// the viewer at settle, not at mount.
-const SPIN_AT_SETTLE = 0.02 * 30;
+// dolly settles at ~27.5s; the base yaw subtracts it so the target faces the
+// viewer at settle, not at mount.
+const SPIN_AT_SETTLE = 0.02 * 27.5;
 
-// Past ±55° the tilt starts pitching a pole toward the camera and the framing
-// falls apart, so far-northern countries (Iceland, Norway, Greenland, Russia's
-// centroid) settle a little south of their true center.
-const MAX_TILT_DEG = 55;
-
-// A location that lands after this point would visibly snap the globe mid-dolly
-// — by then Earth is large enough to read. Late answers are simply dropped.
-const RETARGET_DEADLINE = 6.0;
+// Orientation that puts the target dead-center at settle. For this sphere
+// geometry / equirect map, longitude L faces the +Z camera when effective yaw
+// ≡ -π/2 - L; pitching the group by the latitude then raises that parallel to
+// face the camera.
+const TILT_X = THREE.MathUtils.degToRad(TARGET[0]);
+const YAW = -Math.PI / 2 - THREE.MathUtils.degToRad(TARGET[1]) - SPIN_AT_SETTLE;
 
 function EarthScene({
   skipped,
@@ -109,40 +87,6 @@ function EarthScene({
   const skipOffset = useRef<number | null>(null);
 
   const [day, night, clouds] = useLoader(TextureLoader, TEXTURE_URLS);
-
-  // Where the dolly settles: the center of the viewer's country if we know it,
-  // otherwise a random continent.
-  const [place, setPlace] = useState<Place | null>(null);
-  const elapsed = useRef(0);
-
-  useEffect(() => {
-    let alive = true;
-    requestPlace().then((p) => {
-      if (alive && p && elapsed.current < RETARGET_DEADLINE) setPlace(p);
-    });
-    return () => {
-      alive = false;
-    };
-  }, []);
-
-  const fallback = useMemo(
-    () => LAND_POINTS[Math.floor(Math.random() * LAND_POINTS.length)],
-    []
-  );
-
-  // Derive the orientation that puts the target dead-center at settle. For this
-  // sphere geometry / equirect map, longitude L faces the +Z camera when
-  // effective yaw ≡ -π/2 - L; pitching the group by the latitude then raises
-  // that parallel to face the camera.
-  const { tiltX, yaw } = useMemo(() => {
-    const [lat, lon] = place ? [place.lat, place.lon] : fallback;
-    return {
-      tiltX: THREE.MathUtils.degToRad(
-        THREE.MathUtils.clamp(lat, -MAX_TILT_DEG, MAX_TILT_DEG)
-      ),
-      yaw: -Math.PI / 2 - THREE.MathUtils.degToRad(lon) - SPIN_AT_SETTLE,
-    };
-  }, [place, fallback]);
 
   // This effect only runs once useLoader has resolved (Suspense held us until
   // then). Wait two frames so Earth is actually painted, then tell the page
@@ -224,7 +168,6 @@ function EarthScene({
       if (skipOffset.current === null) skipOffset.current = SKIP_TO - t;
       t += skipOffset.current;
     }
-    elapsed.current = t;
 
     // Portrait screens get their own ending: Earth settles in the top half
     // (cropped off the top) with the quote anchored below it, instead of the
@@ -263,8 +206,8 @@ function EarthScene({
     camera.lookAt(lookX, lookY, 0);
 
     // Spin is driven off absolute time rather than accumulated deltas so a
-    // late retarget (or a skip) lands the aim point exactly, with no drift.
-    if (earthRef.current) earthRef.current.rotation.y = yaw + t * 0.02;
+    // skip lands the aim point exactly, with no drift.
+    if (earthRef.current) earthRef.current.rotation.y = YAW + t * 0.02;
     if (cloudsRef.current) cloudsRef.current.rotation.y = t * 0.026;
 
     // Sun direction in view space, for the night-lights mask + atmosphere.
@@ -277,9 +220,9 @@ function EarthScene({
       <directionalLight position={[60, 15, 30]} intensity={3.4} />
 
       {/* Tilt + yaw (the latter applied per-frame with the spin) aim the target
-          point at the viewer for the moment the dolly settles at ~30s; the -0.2
-          roll keeps the slight off-axis framing. */}
-      <group rotation={[tiltX, 0, -0.2]}>
+          point at the viewer for the moment the dolly settles; the -0.2 roll
+          keeps the slight off-axis framing. */}
+      <group rotation={[TILT_X, 0, -0.2]}>
         <mesh ref={earthRef}>
           <sphereGeometry args={[2, 128, 128]} />
           <meshStandardMaterial
