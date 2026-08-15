@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import InfiniteGallery from "./InfiniteGallery";
@@ -53,12 +53,28 @@ const GALLERY_IMAGES = Object.entries(GALLERY_CATEGORIES).flatMap(
 // painted its first frame, then snaps off in one fast fade.
 const WARP_MS = 2400;
 
+// Background music for the warp + earth sequence. Starts from the top on
+// every "for the plot" click; fades out when the visitor exits back to idle.
+const WARP_AUDIO_SRC = "/audio/cathedral-drift.mp3";
+
 type Phase = "idle" | "warp" | "earth";
 
 export default function Home() {
   const [hoverZoom, setHoverZoom] = useState(false);
   const [phase, setPhase] = useState<Phase>("idle");
   const [revealed, setRevealed] = useState(false);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+
+  // Lazily create the audio element; called on hover so the file is already
+  // buffering by the time the visitor clicks.
+  const ensureAudio = () => {
+    if (!audioRef.current) {
+      const audio = new Audio(WARP_AUDIO_SRC);
+      audio.preload = "auto";
+      audioRef.current = audio;
+    }
+    return audioRef.current;
+  };
 
   // Warp phase: preload the Earth module + textures, then swap in the space
   // scene while the screen is fully black so the cut is invisible.
@@ -67,6 +83,22 @@ export default function Home() {
     import("./EarthSequence");
     const id = setTimeout(() => setPhase("earth"), WARP_MS);
     return () => clearTimeout(id);
+  }, [phase]);
+
+  // Fade the music out over ~1.2s when the visitor exits back to the landing
+  // page; the click handler restarts it from the top on the next jump.
+  useEffect(() => {
+    if (phase !== "idle") return;
+    const audio = audioRef.current;
+    if (!audio || audio.paused) return;
+    const id = window.setInterval(() => {
+      audio.volume = Math.max(0, audio.volume - 0.05);
+      if (audio.volume <= 0) {
+        audio.pause();
+        window.clearInterval(id);
+      }
+    }, 60);
+    return () => window.clearInterval(id);
   }, [phase]);
 
   // The flash holds full black until the earth scene reports its first
@@ -136,9 +168,19 @@ export default function Home() {
         </p>
         <p
           className="stealth-plot"
-          onMouseEnter={() => setHoverZoom(true)}
+          onMouseEnter={() => {
+            setHoverZoom(true);
+            ensureAudio();
+          }}
           onMouseLeave={() => setHoverZoom(false)}
-          onClick={() => phase === "idle" && setPhase("warp")}
+          onClick={() => {
+            if (phase !== "idle") return;
+            const audio = ensureAudio();
+            audio.currentTime = 0;
+            audio.volume = 1;
+            void audio.play().catch(() => {});
+            setPhase("warp");
+          }}
         >
           for the plot
         </p>

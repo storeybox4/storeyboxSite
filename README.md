@@ -48,6 +48,7 @@ app/
 public/
   gallery/               # home-page gallery photos (photo-NN.jpg)
   earth/                 # textures for the Earth sequence
+  audio/                 # background music for the warp + Earth sequence
   assets/                # logos, blog images, misc art
 ```
 
