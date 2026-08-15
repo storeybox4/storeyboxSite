@@ -51,7 +51,7 @@ const GALLERY_IMAGES = Object.entries(GALLERY_CATEGORIES).flatMap(
 // How long the gallery warp-jump runs before we cut to space. The cut lands
 // at the blackout peak; the overlay holds black until the earth scene has
 // painted its first frame, then dissolves over the finished scene.
-const WARP_MS = 1400;
+const WARP_MS = 1610;
 
 type Phase = "idle" | "warp" | "earth";
 
@@ -97,10 +97,19 @@ export default function Home() {
       {/* Stays mounted through the earth phase so the blackout can
           dissolve over the space scene instead of cutting away. */}
       {phase !== "idle" && (
-        <div
-          className={`plot-warp-flash${revealed ? " plot-warp-flash-out" : ""}`}
-          aria-hidden="true"
-        />
+        <>
+          <div
+            className={`plot-warp-flash${revealed ? " plot-warp-flash-out" : ""}`}
+            aria-hidden="true"
+          />
+          {/* Exit-warp streak: the tearing photos collapse into a glowing
+              line that hangs over the brief black, then flares off as the
+              space scene is revealed. */}
+          <div
+            className={`plot-warp-line${revealed ? " plot-warp-line-out" : ""}`}
+            aria-hidden="true"
+          />
+        </>
       )}
 
       {phase === "earth" && (
