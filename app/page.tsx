@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import InfiniteGallery from "./InfiniteGallery";
@@ -56,6 +56,7 @@ const WARP_MS = 2400;
 // Background music for the warp + earth sequence. Starts from the top on
 // every "for the plot" click; fades out when the visitor exits back to idle.
 const WARP_AUDIO_SRC = "/audio/cathedral-drift.mp3";
+const AUDIO_FADE_MS = 1200;
 
 type Phase = "idle" | "warp" | "earth";
 
@@ -64,6 +65,7 @@ export default function Home() {
   const [phase, setPhase] = useState<Phase>("idle");
   const [revealed, setRevealed] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const fadeTimerRef = useRef<number | null>(null);
 
   // Lazily create the audio element; called on hover so the file is already
   // buffering by the time the visitor clicks.
@@ -76,6 +78,40 @@ export default function Home() {
     return audioRef.current;
   };
 
+  // Stop the music, optionally with a short fade. The fade is deadline-based
+  // rather than volume-based: iOS Safari silently ignores writes to
+  // `audio.volume`, so a loop that waits for volume to reach zero never
+  // terminates there. Here the volume ramp is best-effort and the pause at
+  // the deadline is guaranteed.
+  const stopAudio = useCallback((fade: boolean) => {
+    if (fadeTimerRef.current !== null) {
+      window.clearInterval(fadeTimerRef.current);
+      fadeTimerRef.current = null;
+    }
+    const audio = audioRef.current;
+    if (!audio || audio.paused) return;
+    if (!fade) {
+      audio.pause();
+      audio.volume = 1;
+      return;
+    }
+    const startVolume = audio.volume;
+    const startedAt = performance.now();
+    fadeTimerRef.current = window.setInterval(() => {
+      const t = (performance.now() - startedAt) / AUDIO_FADE_MS;
+      if (t >= 1 || audio.paused) {
+        audio.pause();
+        audio.volume = 1;
+        if (fadeTimerRef.current !== null) {
+          window.clearInterval(fadeTimerRef.current);
+          fadeTimerRef.current = null;
+        }
+        return;
+      }
+      audio.volume = startVolume * (1 - t);
+    }, 60);
+  }, []);
+
   // Warp phase: preload the Earth module + textures, then swap in the space
   // scene while the screen is fully black so the cut is invisible.
   useEffect(() => {
@@ -85,21 +121,24 @@ export default function Home() {
     return () => clearTimeout(id);
   }, [phase]);
 
-  // Fade the music out over ~1.2s when the visitor exits back to the landing
-  // page; the click handler restarts it from the top on the next jump.
+  // Fade the music out when the visitor exits back to the landing page; the
+  // click handler restarts it from the top on the next jump.
   useEffect(() => {
-    if (phase !== "idle") return;
-    const audio = audioRef.current;
-    if (!audio || audio.paused) return;
-    const id = window.setInterval(() => {
-      audio.volume = Math.max(0, audio.volume - 0.05);
-      if (audio.volume <= 0) {
-        audio.pause();
-        window.clearInterval(id);
-      }
-    }, 60);
-    return () => window.clearInterval(id);
-  }, [phase]);
+    if (phase === "idle") stopAudio(true);
+  }, [phase, stopAudio]);
+
+  // The Audio object isn't tied to the DOM, so it would keep playing across
+  // a client-side navigation (e.g. the "booth" link) — fade it on unmount.
+  // On pagehide (leaving the site, mobile back-swipe, bfcache freeze) timers
+  // stop running, so cut it immediately instead of fading.
+  useEffect(() => {
+    const halt = () => stopAudio(false);
+    window.addEventListener("pagehide", halt);
+    return () => {
+      window.removeEventListener("pagehide", halt);
+      stopAudio(true);
+    };
+  }, [stopAudio]);
 
   // The flash holds full black until the earth scene reports its first
   // rendered frame (textures loaded), then snaps off — so the reveal always
@@ -143,7 +182,16 @@ export default function Home() {
       )}
 
       <header className="stealth-header">
-        <span className="stealth-wordmark">storeybox</span>
+        <button
+          type="button"
+          className="stealth-wordmark"
+          onClick={() => {
+            stopAudio(true);
+            setPhase("idle");
+          }}
+        >
+          storeybox
+        </button>
         <div className="stealth-products">
           <Link href="/booth" className="stealth-product stealth-product-link">
             booth

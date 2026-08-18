@@ -72,7 +72,7 @@ export default function WhyStoreyboxExists() {
       />
 
       <nav className="site-nav" aria-label="primary">
-        <Link href="/booth" className="nav-logo">
+        <Link href="/" className="nav-logo">
           <Image
             src="/assets/g12.png"
             alt="storeybox"
