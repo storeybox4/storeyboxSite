@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { Wordmark } from "../../Wordmark";
 
 const siteUrl = "https://www.storeybox.club";
 const postPath = "/blog/why-storeybox-exists";
@@ -15,10 +16,10 @@ export const metadata: Metadata = {
     canonical: postPath,
   },
   openGraph: {
-    title: `${title} | storeybox`,
+    title: `${title} | storeybox & co.`,
     description,
     url: postPath,
-    siteName: "storeybox",
+    siteName: "storeybox & co.",
     type: "article",
     images: [
       {
@@ -31,7 +32,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${title} | storeybox`,
+    title: `${title} | storeybox & co.`,
     description,
     images: ["/share-preview.png"],
   },
@@ -48,7 +49,7 @@ const articleStructuredData = {
   },
   publisher: {
     "@type": "Organization",
-    name: "storeybox",
+    name: "storeybox & co.",
     logo: {
       "@type": "ImageObject",
       url: `${siteUrl}/assets/g12.png`,
@@ -56,7 +57,7 @@ const articleStructuredData = {
   },
   author: {
     "@type": "Organization",
-    name: "storeybox",
+    name: "storeybox & co.",
     url: siteUrl,
   },
 };
@@ -75,7 +76,7 @@ export default function WhyStoreyboxExists() {
         <Link href="/" className="nav-logo">
           <Image
             src="/assets/g12.png"
-            alt="storeybox"
+            alt="storeybox & co."
             width={1024}
             height={1024}
             className="nav-logo-img"
@@ -254,7 +255,7 @@ export default function WhyStoreyboxExists() {
       <footer>
         <div className="footer-left">
           <div className="footer-logo">
-            storeybox
+            <Wordmark className="footer-wordmark" />
             <span className="footer-pbc">a public benefit corporation</span>
           </div>
           <div className="footer-manifesto">

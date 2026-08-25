@@ -5,6 +5,7 @@ import { BiolaAwardImage } from "../BiolaAwardImage";
 import { HeroCut } from "../HeroCut";
 import { HowIntroPhoto } from "../HowIntroPhoto";
 import { StripSpread } from "../StripSpread";
+import { Wordmark } from "../Wordmark";
 
 const siteUrl = "https://www.storeybox.club";
 
@@ -68,7 +69,7 @@ export default function Booth() {
         <Link href="/" className="nav-logo">
           <Image
             src="/assets/g12.png"
-            alt="storeybox"
+            alt="storeybox & co."
             width={1024}
             height={1024}
             className="nav-logo-img"
@@ -94,7 +95,8 @@ export default function Booth() {
           <div className="hero-layout">
             <div className="hero-copy">
               <h1 className="hero-headline">
-                <span className="hero-headline-line">storeybox</span>
+                <Wordmark className="hero-wordmark" />
+                <span className="hero-headline-line">booth</span>
               </h1>
               <p className="hero-tagline">
                 a physical storytelling booth that leaves every user with a
@@ -529,7 +531,7 @@ export default function Booth() {
       <footer>
         <div className="footer-left">
           <div className="footer-logo">
-            storeybox
+            <Wordmark className="footer-wordmark" />
             <span className="footer-pbc">a public benefit corporation</span>
           </div>
           <div className="footer-manifesto">

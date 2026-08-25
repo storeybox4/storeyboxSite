@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import InfiniteGallery from "./InfiniteGallery";
+import { Wordmark } from "./Wordmark";
 
 const EarthSequence = dynamic(() => import("./EarthSequence"), { ssr: false });
 
@@ -190,7 +191,7 @@ export default function Home() {
             setPhase("idle");
           }}
         >
-          storeybox
+          <Wordmark />
         </button>
         <div className="stealth-products">
           <Link href="/booth" className="stealth-product stealth-product-link">

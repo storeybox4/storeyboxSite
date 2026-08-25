@@ -115,6 +115,35 @@
       isolation: isolate;
     }
 
+    /* ═══════════════════════════════════════
+       WORDMARK — one line, set by the placement's
+       font-size. Weight, tracking and case live
+       here so every instance matches.
+    ═══════════════════════════════════════ */
+
+    .wordmark {
+      display: inline-block;
+      font-family: var(--font-head);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.015em;
+      text-transform: lowercase;
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    /* On the booth page the lockup rides above the product name as a small
+       brand mark, so it sets its own size instead of inheriting the
+       headline's display size. */
+    .hero-wordmark {
+      font-size: clamp(16px, 1.8vw, 22px);
+      margin-bottom: 14px;
+    }
+
+    .footer-wordmark {
+      font-size: 16px;
+    }
+
     .nav-logo {
       display: inline-flex;
       align-items: center;
@@ -1953,11 +1982,9 @@
     /* Rendered as a <button>: clicking it exits the warp/earth sequence and
        returns to the landing page, so strip the native button chrome. */
     .stealth-wordmark {
-      font-family: var(--font-head);
+      display: inline-flex;
       font-size: 22px;
-      letter-spacing: -0.01em;
       color: #FFFFFF;
-      font-weight: 700;
       background: none;
       border: 0;
       padding: 0;
