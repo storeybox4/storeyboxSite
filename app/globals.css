@@ -1973,6 +1973,9 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      /* Guarantees breathing room between the wordmark and the product list
+         even when space-between has no slack left to distribute. */
+      gap: 24px;
       padding: 32px 44px;
       padding-top: calc(32px + env(safe-area-inset-top, 0px));
       padding-left: calc(44px + env(safe-area-inset-left, 0px));
@@ -2073,13 +2076,28 @@
       opacity: 0.6;
     }
 
-    @media (max-width: 480px) {
+    /* Phone: the wordmark and four product names never fit on one line, so
+       stack them — wordmark first, products centred beneath it. */
+    @media (max-width: 640px) {
       .stealth-header {
-        padding: 24px 28px;
-        padding-top: calc(24px + env(safe-area-inset-top, 0px));
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        padding: 20px 20px;
+        padding-top: calc(20px + env(safe-area-inset-top, 0px));
+        padding-left: calc(20px + env(safe-area-inset-left, 0px));
+        padding-right: calc(20px + env(safe-area-inset-right, 0px));
+      }
+      .stealth-wordmark {
+        font-size: 19px;
       }
       .stealth-products {
-        gap: 28px;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px 20px;
+      }
+      .stealth-product {
+        font-size: 14px;
       }
     }
 
