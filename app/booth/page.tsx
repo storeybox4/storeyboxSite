@@ -152,9 +152,9 @@ export default function Booth() {
           <div className="how-layout">
             <header className="how-intro">
               <h2 className="section-headline">
-                designed{" "}
+                designed for{" "}
                 <span className="section-headline-nowrap">
-                  for real conversation
+                  real conversation
                 </span>
               </h2>
               <HowIntroPhoto />
