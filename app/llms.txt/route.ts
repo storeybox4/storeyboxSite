@@ -3,7 +3,7 @@ export const dynamic = "force-static";
 const siteUrl = "https://www.storeybox.club";
 
 export function GET() {
-  const body = `# storeybox & co.
+  const body = `# storeybox.co
 
 > Infrastructure to preserve human memory. Storeybox & Co. is a public benefit corporation building a living archive of everyday human stories, starting with a physical storytelling booth that leaves each visitor with a private cinematic film and an analog photostrip.
 
@@ -23,7 +23,7 @@ Storeybox & Co. believes every life holds a story worth remembering — most are
 
 ## Key pages
 
-- [Home](${siteUrl}/): the storeybox & co. mission — infrastructure to preserve human memory — and its product lines.
+- [Home](${siteUrl}/): the storeybox.co mission — infrastructure to preserve human memory — and its product lines.
 - [Booth](${siteUrl}/booth): the storytelling booth — how it works, what you keep, testimonials, locations, journal, and access requests.
 - [How it works](${siteUrl}/booth#how): the four-step booth experience.
 - [What you keep](${siteUrl}/booth#keepsake): the photostrip and QR-linked private film.

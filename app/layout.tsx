@@ -17,7 +17,7 @@ const structuredData = {
     {
       "@type": "Organization",
       "@id": `${siteUrl}/#organization`,
-      name: "storeybox & co.",
+      name: "storeybox.co",
       alternateName: "storeybox",
       url: siteUrl,
       logo: `${siteUrl}/assets/g12.png`,
@@ -44,7 +44,7 @@ const structuredData = {
       "@type": "WebSite",
       "@id": `${siteUrl}/#website`,
       url: siteUrl,
-      name: "storeybox & co.",
+      name: "storeybox.co",
       inLanguage: "en-US",
       publisher: {
         "@id": `${siteUrl}/#organization`,
@@ -56,17 +56,17 @@ const structuredData = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  applicationName: "storeybox & co.",
+  applicationName: "storeybox.co",
   title: {
-    default: "storeybox & co.",
-    template: "%s | storeybox & co.",
+    default: "storeybox.co",
+    template: "%s | storeybox.co",
   },
   description: siteDescription,
   alternates: {
     canonical: "/",
   },
   keywords: [
-    "storeybox & co.",
+    "storeybox.co",
     "storeybox",
     "storytelling booth",
     "photo booth",
@@ -79,10 +79,10 @@ export const metadata: Metadata = {
     icon: "/favicon.png",
   },
   openGraph: {
-    title: "storeybox & co. — infrastructure to preserve human memory",
+    title: "storeybox.co — infrastructure to preserve human memory",
     description: siteDescription,
     url: "/",
-    siteName: "storeybox & co.",
+    siteName: "storeybox.co",
     images: [
       {
         url: "/share-preview.png?v=4",
@@ -95,7 +95,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "storeybox & co. — infrastructure to preserve human memory",
+    title: "storeybox.co — infrastructure to preserve human memory",
     description: siteDescription,
     images: ["/share-preview.png?v=4"],
   },

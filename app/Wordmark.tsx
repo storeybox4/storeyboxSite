@@ -3,7 +3,7 @@
 export function Wordmark({ className }: { className?: string }) {
   return (
     <span className={className ? `wordmark ${className}` : "wordmark"}>
-      storeybox &amp; co.
+      storeybox.co
     </span>
   );
 }

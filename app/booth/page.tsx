@@ -69,7 +69,7 @@ export default function Booth() {
         <Link href="/" className="nav-logo">
           <Image
             src="/assets/g12.png"
-            alt="storeybox & co."
+            alt="storeybox.co"
             width={1024}
             height={1024}
             className="nav-logo-img"

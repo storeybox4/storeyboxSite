@@ -1,6 +1,6 @@
 # storeybox site
 
-The public website for [storeybox & co.](https://www.storeybox.club) — a public benefit corporation building infrastructure to preserve human memory. The first product is a physical storytelling booth that leaves each visitor with a private cinematic film and an analog photostrip.
+The public website for [storeybox.co](https://www.storeybox.club) — a public benefit corporation building infrastructure to preserve human memory. The first product is a physical storytelling booth that leaves each visitor with a private cinematic film and an analog photostrip.
 
 ## Stack
 

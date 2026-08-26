@@ -17,10 +17,10 @@ export const metadata: Metadata = {
     canonical: postPath,
   },
   openGraph: {
-    title: `${title} | storeybox & co.`,
+    title: `${title} | storeybox.co`,
     description,
     url: postPath,
-    siteName: "storeybox & co.",
+    siteName: "storeybox.co",
     type: "article",
     images: [
       {
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${title} | storeybox & co.`,
+    title: `${title} | storeybox.co`,
     description,
     images: ["/share-preview.png"],
   },
@@ -51,7 +51,7 @@ const articleStructuredData = {
   },
   publisher: {
     "@type": "Organization",
-    name: "storeybox & co.",
+    name: "storeybox.co",
     logo: {
       "@type": "ImageObject",
       url: `${siteUrl}/assets/g12.png`,
@@ -59,7 +59,7 @@ const articleStructuredData = {
   },
   author: {
     "@type": "Organization",
-    name: "storeybox & co.",
+    name: "storeybox.co",
     url: siteUrl,
   },
 };
@@ -78,7 +78,7 @@ export default function EveryoneWantsToBeSeen() {
         <Link href="/" className="nav-logo">
           <Image
             src="/assets/g12.png"
-            alt="storeybox & co."
+            alt="storeybox.co"
             width={1024}
             height={1024}
             className="nav-logo-img"
