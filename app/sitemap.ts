@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const siteUrl = "https://www.storeybox.club";
+const siteUrl = "https://www.storeybox.co";
 
 // Bump a route's date when its page content meaningfully changes.
 export default function sitemap(): MetadataRoute.Sitemap {

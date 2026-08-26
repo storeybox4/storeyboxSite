@@ -7,7 +7,7 @@ import { HowIntroPhoto } from "../HowIntroPhoto";
 import { StripSpread } from "../StripSpread";
 import { Wordmark } from "../Wordmark";
 
-const siteUrl = "https://www.storeybox.club";
+const siteUrl = "https://www.storeybox.co";
 
 export const metadata: Metadata = {
   title: "booth",

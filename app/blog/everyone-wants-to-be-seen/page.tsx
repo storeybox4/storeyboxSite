@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Wordmark } from "../../Wordmark";
 
-const siteUrl = "https://www.storeybox.club";
+const siteUrl = "https://www.storeybox.co";
 const postPath = "/blog/everyone-wants-to-be-seen";
 const title =
   "everyone wants to be seen: what running storeybox pop-ups taught us about human connection";

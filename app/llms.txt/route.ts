@@ -1,6 +1,6 @@
 export const dynamic = "force-static";
 
-const siteUrl = "https://www.storeybox.club";
+const siteUrl = "https://www.storeybox.co";
 
 export function GET() {
   const body = `# storeybox.co
