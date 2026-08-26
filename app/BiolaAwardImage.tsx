@@ -35,7 +35,7 @@ export function BiolaAwardImage() {
     <Image
       ref={imageRef}
       src="/assets/biola-impact-award.png"
-      alt="Biola University Impact Award check for storeybox for contributing to positive change in the campus community"
+      alt="Biola University Impact Award check for storeybox.co for contributing to positive change in the campus community"
       width={1770}
       height={889}
       sizes="(max-width: 560px) calc(100vw - 48px), 340px"

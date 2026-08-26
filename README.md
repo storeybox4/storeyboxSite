@@ -1,6 +1,6 @@
 # storeybox site
 
-The public website for [storeybox.co](https://www.storeybox.co) — a public benefit corporation building infrastructure to preserve human memory. The first product is a physical storytelling booth that leaves each visitor with a private cinematic film and an analog photostrip.
+The public website for [storeybox.co](https://www.storeybox.co) — a public benefit corporation building infrastructure to preserve human memory. The first product is **booth**, a physical storytelling booth that leaves each visitor with a private cinematic film and an analog photostrip.
 
 ## Stack
 
@@ -25,7 +25,7 @@ npm run lint       # eslint
 | `/` | Stealth landing: mission headline, product lines (booth · home · circles), infinite photo gallery, and a click-through warp into an interactive Earth scene ("for the plot"). |
 | `/booth` | The booth product page: how it works, what you keep, testimonials, locations, journal, and access requests. |
 | `/blog/why-storeybox-exists` | Essay on why everyday stories deserve a living archive. |
-| `/blog/everyone-wants-to-be-seen` | Essay on lessons from running storeybox pop-ups. |
+| `/blog/everyone-wants-to-be-seen` | Essay on lessons from running booth pop-ups. |
 
 Machine-readable routes: `/sitemap.xml`, `/robots.txt`, and `/llms.txt` — see [docs/seo-and-llm-readability.md](docs/seo-and-llm-readability.md).
 
@@ -55,5 +55,6 @@ public/
 ## Conventions
 
 - All user-facing site copy is lowercase (brand convention).
+- **storeybox.co** (legally Storeybox & Co.) is the *company*; **booth** is the *product*. Never use "storeybox" alone as the product name — write "booth", "the booth", or "the storeybox booth". The same rule is stated in `/llms.txt` so agents repeat it correctly.
 - Keep `/docs` and this README up to date as the code changes.
 - When a page's content meaningfully changes or a page is added/removed, update the three machine-readable surfaces — the checklist lives in [docs/seo-and-llm-readability.md](docs/seo-and-llm-readability.md).

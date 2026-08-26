@@ -6,9 +6,9 @@ import { Wordmark } from "../../Wordmark";
 const siteUrl = "https://www.storeybox.co";
 const postPath = "/blog/everyone-wants-to-be-seen";
 const title =
-  "everyone wants to be seen: what running storeybox pop-ups taught us about human connection";
+  "everyone wants to be seen: what running booth pop-ups taught us about human connection";
 const description =
-  "After hundreds of Storeybox pop-up conversations, one lesson kept returning: people open up quickly when they are given the space, attention, and permission to share what matters.";
+  "After hundreds of conversations inside the storeybox booth, one lesson kept returning: people open up quickly when they are given the space, attention, and permission to share what matters.";
 
 export const metadata: Metadata = {
   title,
@@ -43,7 +43,7 @@ const articleStructuredData = {
   "@context": "https://schema.org",
   "@type": "Article",
   headline:
-    "Everyone Wants to Be Seen: What Running Storeybox Pop-Ups Taught Us About Human Connection",
+    "Everyone Wants to Be Seen: What Running Booth Pop-Ups Taught Us About Human Connection",
   description,
   mainEntityOfPage: {
     "@type": "WebPage",
@@ -107,13 +107,13 @@ export default function EveryoneWantsToBeSeen() {
           <header className="post-header">
             <h1 className="post-title">everyone wants to be seen</h1>
             <p className="post-subtitle">
-              what running storeybox pop-ups taught us about human connection
+              what running booth pop-ups taught us about human connection
             </p>
           </header>
 
           <div className="post-body">
             <p>
-              When we started running Storeybox pop-ups, we thought we were
+              When we started running booth pop-ups, we thought we were
               testing a product.
             </p>
             <p>In reality, we were learning something about people.</p>
@@ -145,7 +145,7 @@ export default function EveryoneWantsToBeSeen() {
               listening.
             </p>
             <p>
-              Storeybox is intentionally designed around that idea.
+              The booth is intentionally designed around that idea.
               Participants enter with a friend, family member, or partner and
               are guided through prompts designed to spark conversation. The
               booth creates a comfortable environment. The software facilitates
@@ -164,7 +164,7 @@ export default function EveryoneWantsToBeSeen() {
               we&apos;re living them.
             </p>
             <p>Only later do we realize how much they mattered.</p>
-            <p>That lesson sits at the heart of Storeybox.</p>
+            <p>That lesson sits at the heart of everything we build.</p>
             <p>
               We started with the goal of preserving memories. Running pop-ups
               convinced us that preserving memories is only part of the mission.
@@ -186,7 +186,7 @@ export default function EveryoneWantsToBeSeen() {
 
           <div className="post-cta">
             <Link href="/booth#waitlist" className="btn-primary">
-              want storeybox near you?
+              want a booth near you?
             </Link>
           </div>
         </div>
@@ -206,7 +206,7 @@ export default function EveryoneWantsToBeSeen() {
               but because they aren&apos;t held.
             </p>
             <p>
-              storeybox is a dedicated space.
+              the booth is a dedicated space.
               <br />
               for stories worth keeping.
             </p>

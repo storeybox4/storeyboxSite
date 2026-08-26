@@ -12,7 +12,7 @@ const siteUrl = "https://www.storeybox.co";
 export const metadata: Metadata = {
   title: "booth",
   description:
-    "Storeybox booth is a physical storytelling booth that gives people a private cinematic film and analog photostrip to keep.",
+    "booth is the storytelling product from storeybox.co — a physical booth that gives people a private cinematic film and analog photostrip to keep.",
   alternates: {
     canonical: "/booth",
   },
@@ -26,7 +26,7 @@ const structuredData = {
     {
       "@type": "Service",
       "@id": `${siteUrl}/#storytelling-booth`,
-      name: "Storeybox storytelling booth",
+      name: "booth by storeybox.co",
       serviceType: "Physical storytelling booth",
       provider: {
         "@id": `${siteUrl}/#organization`,
@@ -50,7 +50,7 @@ const structuredData = {
         },
       ],
       description:
-        "Storeybox helps people answer guided prompts in a physical booth, then leave with a photostrip and private story film.",
+        "booth, the storytelling product from storeybox.co, guides people through four prompts in a physical booth, then sends them out with a photostrip and a private story film.",
     },
   ],
 };
@@ -152,7 +152,7 @@ export default function Booth() {
           <div className="how-layout">
             <header className="how-intro">
               <h2 className="section-headline">
-                a booth designed{" "}
+                designed{" "}
                 <span className="section-headline-nowrap">
                   for real conversation
                 </span>
@@ -168,7 +168,8 @@ export default function Booth() {
                 <div className="step-body">
                   <h3>step inside</h3>
                   <p>
-                    When you spot storeybox, you&apos;re already invited in.
+                    When you spot the storeybox booth, you&apos;re already
+                    invited in.
                     Come in alone or with someone who matters.
                   </p>
                 </div>
@@ -442,7 +443,9 @@ export default function Booth() {
           <div className="journal-list">
             <Link href="/blog/why-storeybox-exists" className="journal-feature">
               <div className="journal-feature-body">
-                <h3 className="journal-feature-title">why storeybox exists</h3>
+                <h3 className="journal-feature-title">
+                  why storeybox.co exists
+                </h3>
                 <p className="journal-feature-excerpt">
                   ask someone about the most important moments of their life,
                   and they rarely mention historical events. they tell you
@@ -474,7 +477,7 @@ export default function Booth() {
                   everyone wants to be seen
                 </h3>
                 <p className="journal-feature-excerpt">
-                  after hundreds of storeybox pop-up conversations, one lesson
+                  after hundreds of conversations inside the booth, one lesson
                   kept returning: people open up quickly when they are given
                   the space, attention, and permission to share what matters.
                 </p>
@@ -486,7 +489,7 @@ export default function Booth() {
               <div className="journal-feature-media">
                 <Image
                   src="/assets/storeybox.png"
-                  alt="People using Storeybox at a pop-up"
+                  alt="People using the storeybox booth at a pop-up"
                   width={1920}
                   height={1080}
                   sizes="(max-width: 900px) calc(100vw - 56px), 420px"
@@ -506,11 +509,11 @@ export default function Booth() {
       <div id="waitlist" className="cta-section">
         <div className="cta-inner">
           <div>
-            <h2 className="cta-headline">want storeybox near you?</h2>
+            <h2 className="cta-headline">want a booth near you?</h2>
           </div>
           <div className="cta-right">
             <p className="cta-body">
-              We place storeybox in high-traffic spaces:{" "}
+              We place booths in high-traffic spaces:{" "}
               <strong>campuses, cities, events, venues, and pop-ups</strong>
               . Tell us where to go next.
             </p>
@@ -542,7 +545,7 @@ export default function Booth() {
               but because they aren&apos;t held.
             </p>
             <p>
-              storeybox is a dedicated space.
+              the booth is a dedicated space.
               <br />
               for stories worth keeping.
             </p>

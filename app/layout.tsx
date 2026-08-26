@@ -22,7 +22,7 @@ const structuredData = {
       url: siteUrl,
       logo: `${siteUrl}/assets/g12.png`,
       description:
-        "Storeybox & Co. is a public benefit corporation building infrastructure to preserve human memory — a living archive of everyday human stories, starting with a physical storytelling booth.",
+        "Storeybox & Co. (storeybox.co) is a public benefit corporation building infrastructure to preserve human memory — a living archive of everyday human stories. Its first product is booth, a physical storytelling booth.",
       sameAs: [
         "https://www.instagram.com/storeyboxhq/",
         "https://www.linkedin.com/company/storeybox",
@@ -67,7 +67,8 @@ export const metadata: Metadata = {
   },
   keywords: [
     "storeybox.co",
-    "storeybox",
+    "storeybox & co.",
+    "storeybox booth",
     "storytelling booth",
     "photo booth",
     "video booth",

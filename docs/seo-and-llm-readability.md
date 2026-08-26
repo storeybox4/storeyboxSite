@@ -6,7 +6,7 @@ How the site stays understandable to search engines, AI crawlers, and LLM agents
 
 ### 1. `app/llms.txt/route.ts` → `/llms.txt`
 
-A plain-text, markdown-formatted summary of what storeybox is, written for LLMs and agents following the [llms.txt convention](https://llmstxt.org). It covers the mission, product lines (booth live; home and circles unannounced), booth traction stats, key page links, journal essays, founders, and social profiles.
+A plain-text, markdown-formatted summary of what storeybox.co is, written for LLMs and agents following the [llms.txt convention](https://llmstxt.org). It covers the mission, a Naming section (storeybox.co is the company, booth is the product), product lines (booth live; home and circles unannounced), booth traction stats, key page links, journal essays, founders, and social profiles.
 
 This matters more than usual here because the home page is a client-rendered visual experience with almost no crawlable text — llms.txt and the JSON-LD carry the meaning that the HTML doesn't.
 
@@ -22,8 +22,8 @@ Allows everything for all agents, and explicitly allowlists AI crawlers (GPTBot,
 
 ### 4. Structured data (JSON-LD)
 
-- `app/layout.tsx` — `Organization` + `WebSite`, rendered on every page. The single source of truth for who storeybox is, its founders, and social profiles.
-- `app/booth/page.tsx` — `Service` node describing the storytelling booth, linked to the org via `@id` (`#organization`).
+- `app/layout.tsx` — `Organization` + `WebSite`, rendered on every page. The single source of truth for who storeybox.co is, its founders, and social profiles.
+- `app/booth/page.tsx` — `Service` node named "booth by storeybox.co", linked to the org via `@id` (`#organization`). The org is the `provider`; the booth is the service — keep that split so crawlers don't merge company and product.
 - `app/blog/*/page.tsx` — `Article` schema per essay.
 
 Nodes reference each other by `@id`, so don't duplicate the Organization/WebSite nodes on individual pages.

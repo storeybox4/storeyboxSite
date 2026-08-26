@@ -5,7 +5,7 @@ import { Wordmark } from "../../Wordmark";
 
 const siteUrl = "https://www.storeybox.co";
 const postPath = "/blog/why-storeybox-exists";
-const title = "why storeybox exists";
+const title = "why storeybox.co exists";
 const description =
   "Human beings understand the world through stories — yet most lives are forgotten. Why we're building a living archive of human memory, one story at a time.";
 
@@ -41,7 +41,8 @@ export const metadata: Metadata = {
 const articleStructuredData = {
   "@context": "https://schema.org",
   "@type": "Article",
-  headline: "Why Storeybox Exists: Preserving the Poetry of Everyday Life",
+  headline:
+    "Why Storeybox & Co. Exists: Preserving the Poetry of Everyday Life",
   description,
   mainEntityOfPage: {
     "@type": "WebPage",
@@ -103,7 +104,7 @@ export default function WhyStoreyboxExists() {
           </Link>
 
           <header className="post-header">
-            <h1 className="post-title">why storeybox exists</h1>
+            <h1 className="post-title">why storeybox.co exists</h1>
             <p className="post-subtitle">
               preserving the poetry of everyday life
             </p>
@@ -196,10 +197,10 @@ export default function WhyStoreyboxExists() {
               matters for families, communities, and humanity as a whole.
             </p>
 
-            <h2>What Storeybox Is Building</h2>
+            <h2>What Storeybox &amp; Co. Is Building</h2>
             <p>
-              Storeybox began with a simple belief: every life contains
-              history worth preserving.
+              Storeybox &amp; Co. began with a simple belief: every life
+              contains history worth preserving.
             </p>
             <p>That belief led to a simple question:</p>
             <p>
@@ -230,8 +231,9 @@ export default function WhyStoreyboxExists() {
               generations, cultures, and experiences.
             </p>
             <p>
-              Storeybox exists to preserve those stories before they
-              disappear.
+              Storeybox &amp; Co. exists to preserve those stories before they
+              disappear. The first place we do it is booth, our physical
+              storytelling booth.
             </p>
             <p>
               Because the most meaningful stories rarely make headlines.
@@ -246,7 +248,7 @@ export default function WhyStoreyboxExists() {
 
           <div className="post-cta">
             <Link href="/booth#waitlist" className="btn-primary">
-              want storeybox near you?
+              want a booth near you?
             </Link>
           </div>
         </div>
@@ -266,7 +268,7 @@ export default function WhyStoreyboxExists() {
               but because they aren&apos;t held.
             </p>
             <p>
-              storeybox is a dedicated space.
+              the booth is a dedicated space.
               <br />
               for stories worth keeping.
             </p>

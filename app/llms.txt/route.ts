@@ -5,9 +5,15 @@ const siteUrl = "https://www.storeybox.co";
 export function GET() {
   const body = `# storeybox.co
 
-> Infrastructure to preserve human memory. Storeybox & Co. is a public benefit corporation building a living archive of everyday human stories, starting with a physical storytelling booth that leaves each visitor with a private cinematic film and an analog photostrip.
+> Infrastructure to preserve human memory. Storeybox & Co. is a public benefit corporation building a living archive of everyday human stories. Its first product is booth, a physical storytelling booth that leaves each visitor with a private cinematic film and an analog photostrip.
 
 Storeybox & Co. believes every life holds a story worth remembering — most are told but never held. The company is building dedicated spaces and systems to capture those stories and carry them forward.
+
+## Naming
+
+- **Storeybox & Co.**, written as **storeybox.co**, is the company. Use it for the organization, the mission, and the team.
+- **booth** is the product — the physical storytelling booth the company builds and places. Refer to it as "booth", "the booth", or "the storeybox booth".
+- Do not use "storeybox" on its own as the name of the product.
 
 ## Products
 
@@ -24,16 +30,16 @@ Storeybox & Co. believes every life holds a story worth remembering — most are
 ## Key pages
 
 - [Home](${siteUrl}/): the storeybox.co mission — infrastructure to preserve human memory — and its product lines.
-- [Booth](${siteUrl}/booth): the storytelling booth — how it works, what you keep, testimonials, locations, journal, and access requests.
+- [Booth](${siteUrl}/booth): booth, the storytelling product — how it works, what you keep, testimonials, locations, journal, and access requests.
 - [How it works](${siteUrl}/booth#how): the four-step booth experience.
 - [What you keep](${siteUrl}/booth#keepsake): the photostrip and QR-linked private film.
 - [Locations](${siteUrl}/booth#locations): where the booth has been and where it's headed.
-- [Get access](${siteUrl}/booth#waitlist): request storeybox for a campus, venue, event, city, or pop-up.
+- [Get access](${siteUrl}/booth#waitlist): request a booth for a campus, venue, event, city, or pop-up.
 
 ## Journal
 
-- [why storeybox exists](${siteUrl}/blog/why-storeybox-exists): human beings understand the world through stories, yet most lives are forgotten — why storeybox is building a living archive of human memory, one story at a time.
-- [everyone wants to be seen](${siteUrl}/blog/everyone-wants-to-be-seen): after hundreds of storeybox pop-up conversations, one lesson kept returning — people open up quickly when given the space, attention, and permission to share what matters.
+- [why storeybox.co exists](${siteUrl}/blog/why-storeybox-exists): human beings understand the world through stories, yet most lives are forgotten — why storeybox.co is building a living archive of human memory, one story at a time.
+- [everyone wants to be seen](${siteUrl}/blog/everyone-wants-to-be-seen): after hundreds of conversations inside the booth, one lesson kept returning — people open up quickly when given the space, attention, and permission to share what matters.
 
 ## Company
 

@@ -13,19 +13,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${siteUrl}/booth`,
-      lastModified: new Date("2026-07-30"),
+      lastModified: new Date("2026-08-25"),
       changeFrequency: "monthly",
       priority: 0.9,
     },
     {
       url: `${siteUrl}/blog/why-storeybox-exists`,
-      lastModified: new Date("2026-07-30"),
+      lastModified: new Date("2026-08-25"),
       changeFrequency: "yearly",
       priority: 0.8,
     },
     {
       url: `${siteUrl}/blog/everyone-wants-to-be-seen`,
-      lastModified: new Date("2026-07-30"),
+      lastModified: new Date("2026-08-25"),
       changeFrequency: "yearly",
       priority: 0.8,
     },
