@@ -444,7 +444,7 @@ export default function Booth() {
             <Link href="/blog/why-storeybox-exists" className="journal-feature">
               <div className="journal-feature-body">
                 <h3 className="journal-feature-title">
-                  why storeybox.co exists
+                  why storeybox exists
                 </h3>
                 <p className="journal-feature-excerpt">
                   ask someone about the most important moments of their life,

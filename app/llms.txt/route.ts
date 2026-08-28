@@ -14,6 +14,7 @@ Storeybox & Co. believes every life holds a story worth remembering — most are
 - **Storeybox & Co.**, written as **storeybox.co**, is the company. Use it for the organization, the mission, and the team.
 - **booth** is the product — the physical storytelling booth the company builds and places. Refer to it as "booth", "the booth", or "the storeybox booth".
 - Do not use "storeybox" on its own as the name of the product.
+- In blog posts and the journal, refer to the brand simply as **storeybox** (not "storeybox.co").
 
 ## Products
 
@@ -38,7 +39,7 @@ Storeybox & Co. believes every life holds a story worth remembering — most are
 
 ## Journal
 
-- [why storeybox.co exists](${siteUrl}/blog/why-storeybox-exists): human beings understand the world through stories, yet most lives are forgotten — why storeybox.co is building a living archive of human memory, one story at a time.
+- [why storeybox exists](${siteUrl}/blog/why-storeybox-exists): human beings understand the world through stories, yet most lives are forgotten — why storeybox is building a living archive of human memory, one story at a time.
 - [everyone wants to be seen](${siteUrl}/blog/everyone-wants-to-be-seen): after hundreds of conversations inside the booth, one lesson kept returning — people open up quickly when given the space, attention, and permission to share what matters.
 
 ## Company

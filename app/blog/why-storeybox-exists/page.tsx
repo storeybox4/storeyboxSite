@@ -5,7 +5,7 @@ import { Wordmark } from "../../Wordmark";
 
 const siteUrl = "https://www.storeybox.co";
 const postPath = "/blog/why-storeybox-exists";
-const title = "why storeybox.co exists";
+const title = "why storeybox exists";
 const description =
   "Human beings understand the world through stories — yet most lives are forgotten. Why we're building a living archive of human memory, one story at a time.";
 
@@ -16,10 +16,10 @@ export const metadata: Metadata = {
     canonical: postPath,
   },
   openGraph: {
-    title: `${title} | storeybox.co`,
+    title: `${title} | storeybox`,
     description,
     url: postPath,
-    siteName: "storeybox.co",
+    siteName: "storeybox",
     type: "article",
     images: [
       {
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${title} | storeybox.co`,
+    title: `${title} | storeybox`,
     description,
     images: ["/share-preview.png"],
   },
@@ -41,8 +41,7 @@ export const metadata: Metadata = {
 const articleStructuredData = {
   "@context": "https://schema.org",
   "@type": "Article",
-  headline:
-    "Why Storeybox & Co. Exists: Preserving the Poetry of Everyday Life",
+  headline: "Why Storeybox Exists: Preserving the Poetry of Everyday Life",
   description,
   mainEntityOfPage: {
     "@type": "WebPage",
@@ -50,7 +49,7 @@ const articleStructuredData = {
   },
   publisher: {
     "@type": "Organization",
-    name: "storeybox.co",
+    name: "storeybox",
     logo: {
       "@type": "ImageObject",
       url: `${siteUrl}/assets/g12.png`,
@@ -58,7 +57,7 @@ const articleStructuredData = {
   },
   author: {
     "@type": "Organization",
-    name: "storeybox.co",
+    name: "storeybox",
     url: siteUrl,
   },
 };
@@ -77,7 +76,7 @@ export default function WhyStoreyboxExists() {
         <Link href="/" className="nav-logo">
           <Image
             src="/assets/g12.png"
-            alt="storeybox.co"
+            alt="storeybox"
             width={1024}
             height={1024}
             className="nav-logo-img"
@@ -104,7 +103,7 @@ export default function WhyStoreyboxExists() {
           </Link>
 
           <header className="post-header">
-            <h1 className="post-title">why storeybox.co exists</h1>
+            <h1 className="post-title">why storeybox exists</h1>
             <p className="post-subtitle">
               preserving the poetry of everyday life
             </p>
@@ -197,9 +196,9 @@ export default function WhyStoreyboxExists() {
               matters for families, communities, and humanity as a whole.
             </p>
 
-            <h2>What Storeybox &amp; Co. Is Building</h2>
+            <h2>What Storeybox Is Building</h2>
             <p>
-              Storeybox &amp; Co. began with a simple belief: every life
+              Storeybox began with a simple belief: every life
               contains history worth preserving.
             </p>
             <p>That belief led to a simple question:</p>
@@ -231,7 +230,7 @@ export default function WhyStoreyboxExists() {
               generations, cultures, and experiences.
             </p>
             <p>
-              Storeybox &amp; Co. exists to preserve those stories before they
+              Storeybox exists to preserve those stories before they
               disappear. The first place we do it is booth, our physical
               storytelling booth.
             </p>

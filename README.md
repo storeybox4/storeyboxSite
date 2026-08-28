@@ -56,5 +56,6 @@ public/
 
 - All user-facing site copy is lowercase (brand convention).
 - **storeybox.co** (legally Storeybox & Co.) is the *company*; **booth** is the *product*. Never use "storeybox" alone as the product name — write "booth", "the booth", or "the storeybox booth". The same rule is stated in `/llms.txt` so agents repeat it correctly.
+- In blog posts and the journal, refer to the brand simply as **storeybox** — not "storeybox.co" or "Storeybox & Co.".
 - Keep `/docs` and this README up to date as the code changes.
 - When a page's content meaningfully changes or a page is added/removed, update the three machine-readable surfaces — the checklist lives in [docs/seo-and-llm-readability.md](docs/seo-and-llm-readability.md).
