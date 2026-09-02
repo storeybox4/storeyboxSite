@@ -24,7 +24,7 @@ const structuredData = {
       description:
         "Storeybox & Co. (storeybox.co) is a public benefit corporation building infrastructure to preserve human memory — a living archive of everyday human stories. Its first product is booth, a physical storytelling booth.",
       sameAs: [
-        "https://www.instagram.com/storeyboxhq/",
+        "https://www.instagram.com/storeybox.co/",
         "https://www.linkedin.com/company/storeybox",
       ],
       founder: [

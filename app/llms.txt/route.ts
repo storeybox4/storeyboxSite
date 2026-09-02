@@ -49,7 +49,7 @@ Storeybox & Co. believes every life holds a story worth remembering — most are
 
 ## Social profiles
 
-- [Instagram](https://www.instagram.com/storeyboxhq/)
+- [Instagram](https://www.instagram.com/storeybox.co/)
 - [LinkedIn](https://www.linkedin.com/company/storeybox)
 `;
 

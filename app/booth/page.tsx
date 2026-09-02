@@ -573,7 +573,7 @@ export default function Booth() {
         <div className="footer-right-col">
           <div className="footer-right">
             <a
-              href="https://www.instagram.com/storeyboxhq/"
+              href="https://www.instagram.com/storeybox.co/"
               target="_blank"
               rel="noopener noreferrer"
             >
