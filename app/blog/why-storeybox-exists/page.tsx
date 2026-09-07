@@ -123,8 +123,8 @@ export default function WhyStoreyboxExists() {
               were.
             </p>
             <p>
-              Yet despite all our technology, human stories are disappearing
-              every day.
+              Yet despite all our technology, human stories are still
+              disappearing every day.
             </p>
 
             <h2>Most Lives Are Forgotten</h2>
@@ -132,115 +132,95 @@ export default function WhyStoreyboxExists() {
               History remembers a tiny fraction of humanity: kings,
               presidents, inventors, celebrities.
             </p>
+            <p>But most life happens elsewhere.</p>
             <p>
-              But what about the mother who crossed an ocean to build a better
-              life for her children? The grandfather whose stories made every
-              family gathering memorable? The countless ordinary moments that
-              shaped a life?
+              In kitchens. On long drives. At family gatherings. Between
+              friends. In the ordinary moments that quietly shape who we
+              become.
             </p>
             <p>
-              For most of human history, those stories vanished when the
-              people who carried them passed away. The overwhelming majority
-              of human experience has been lost forever, not because it lacked
-              value, but because nobody preserved it.
+              For most of human history, those stories disappeared with the
+              people who carried them. Not because they lacked value, but
+              because nobody preserved them.
             </p>
 
             <h2>We Record Everything Except What It Meant</h2>
+            <p>Memory preservation looks like a solved problem.</p>
             <p>
-              On the surface, memory preservation looks like a solved problem.
+              Almost everyone carries a camera. We take billions of photos.
+              Storage is cheap.
             </p>
             <p>
-              Almost everyone carries a camera. We take billions of photos
-              every day. Storage is cheap.
-            </p>
-            <p>
-              But we&apos;ve become very good at preserving moments and very
-              bad at preserving what those moments meant.
+              But we have become very good at preserving what happened and
+              very bad at preserving what it meant.
             </p>
             <p>
               A photograph shows where someone stood. A story tells you why
               that moment mattered.
             </p>
             <p>
-              A video of a birthday party shows who attended. A story reveals
-              what everyone was feeling.
+              Stories hold the things a photograph cannot: how someone
+              recovered from failure, what it felt like to raise a family, why
+              they made a difficult decision, which sacrifices were worth
+              making.
             </p>
-            <p>
-              Stories carry a kind of knowledge no textbook holds: how to
-              recover from failure, what it feels like to raise a family,
-              which sacrifices are worth making. They don&apos;t just tell us
-              what happened. They tell us what it meant.
-            </p>
-            <p>
-              And when that meaning disappears, something irreplaceable
-              disappears with it.
-            </p>
+            <p>They do not just tell us what happened.</p>
+            <p>They tell us what it felt like to live.</p>
 
             <h2>Why It Matters</h2>
             <p>
-              The stories we inherit, where our family came from, how our
-              parents met, what sacrifices made our opportunities possible,
-              help us answer some of life&apos;s most fundamental questions.
+              The stories we inherit help us answer some of life&apos;s most
+              fundamental questions.
             </p>
             <p>Who am I?</p>
             <p>Where did I come from?</p>
             <p>What kind of life do I want to live?</p>
             <p>
-              But stories do more than connect us to our families. They
-              connect us to our friends, our communities, and the people whose
-              lives intersect with our own. They help us understand one
-              another across generations, cultures, and experiences.
+              They connect us to the people who came before us and help us
+              understand the people around us.
             </p>
             <p>
-              When stories are preserved, generations stay connected. That
-              matters for families, communities, and humanity as a whole.
+              When those stories disappear, we lose more than memories. We
+              lose pieces of how people understood their lives.
             </p>
 
             <h2>What Storeybox Is Building</h2>
-            <p>
-              Storeybox began with a simple belief: every life
-              contains history worth preserving.
-            </p>
-            <p>That belief led to a simple question:</p>
+            <p>Storeybox began with a simple belief:</p>
+            <p>Every life contains history worth preserving.</p>
+            <p>So we asked:</p>
             <p>
               What if human stories could be captured, preserved, and
               connected across generations?
             </p>
             <p>We are building a living archive of human memory.</p>
             <p>
-              An archive where people can share the moments that shaped them,
-              the lessons they learned, the people they loved, and the
-              experiences that defined their lives.
+              A place for the moments that shaped people, the lessons they
+              learned, the people they loved, and the experiences that defined
+              their lives.
             </p>
             <p>
-              The goal is not simply to store recordings. It is to preserve
-              human experience in a way that remains searchable, discoverable,
-              and meaningful long into the future.
+              Not just recordings stored somewhere, but stories that remain
+              searchable, discoverable, and meaningful long into the future.
             </p>
             <p>
               A grandchild should be able to hear how their grandparents
-              experienced the world. Future generations should be able to
-              understand not only what happened in our time, but what it felt
+              experienced the world. A community should be able to preserve
+              the experiences that shaped it. Future generations should
+              inherit not only a record of what happened, but what it felt
               like to live through it.
             </p>
+            <p>Storeybox exists to make that possible.</p>
             <p>
-              The stories shared between friends, families, coworkers,
-              classmates, neighbors, and communities carry the history of what
-              it means to be human. They help us understand one another across
-              generations, cultures, and experiences.
-            </p>
-            <p>
-              Storeybox exists to preserve those stories before they
-              disappear. The first place we do it is booth, our physical
-              storytelling booth.
+              The first place we do it is booth, our physical storytelling
+              booth.
             </p>
             <p>
               Because the most meaningful stories rarely make headlines.
             </p>
             <p>
-              They&apos;re told around dinner tables, during
-              late-night conversations, and in quiet moments between people
-              who care about one another.
+              They&apos;re told around dinner tables, during late-night
+              conversations, and in quiet moments between people who care
+              about one another.
             </p>
             <p className="post-closing">Those stories deserve a future.</p>
           </div>
