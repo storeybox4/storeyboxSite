@@ -3,6 +3,7 @@ import type { MetadataRoute } from "next";
 const siteUrl = "https://www.storeybox.co";
 
 // Bump a route's date when its page content meaningfully changes.
+// booth has its own sitemap at https://booth.storeybox.co/sitemap.xml.
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
@@ -10,12 +11,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date("2026-08-02"),
       changeFrequency: "monthly",
       priority: 1,
-    },
-    {
-      url: `${siteUrl}/booth`,
-      lastModified: new Date("2026-08-25"),
-      changeFrequency: "monthly",
-      priority: 0.9,
     },
     {
       url: `${siteUrl}/blog/why-storeybox-exists`,

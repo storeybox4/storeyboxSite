@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import Link from "next/link";
 import dynamic from "next/dynamic";
 import InfiniteGallery from "./InfiniteGallery";
 import { Wordmark } from "./Wordmark";
@@ -194,9 +193,12 @@ export default function Home() {
           <Wordmark />
         </button>
         <div className="stealth-products">
-          <Link href="/booth" className="stealth-product stealth-product-link">
+          <a
+            href="https://booth.storeybox.co"
+            className="stealth-product stealth-product-link"
+          >
             booth
-          </Link>
+          </a>
           <span className="stealth-product">home</span>
           <span className="stealth-product">locket</span>
           <span className="stealth-product">circles</span>

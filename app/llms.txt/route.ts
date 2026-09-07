@@ -1,6 +1,7 @@
 export const dynamic = "force-static";
 
 const siteUrl = "https://www.storeybox.co";
+const boothUrl = "https://booth.storeybox.co";
 
 export function GET() {
   const body = `# storeybox.co
@@ -18,7 +19,7 @@ Storeybox & Co. believes every life holds a story worth remembering — most are
 
 ## Products
 
-- **booth** (live): a physical storytelling booth placed where life actually happens — campuses, cities, events, venues, and pop-ups. Visitors step inside alone or with someone who matters, answer four guided prompts written for real conversation, and leave with an analog photostrip in hand plus a private cinematic film reachable by scanning the strip's QR code. Nothing is shared by default; each story stays under its owner's control.
+- **booth** (live, ${boothUrl}): a physical storytelling booth placed where life actually happens — campuses, cities, events, venues, and pop-ups. Visitors step inside alone or with someone who matters, answer four guided prompts written for real conversation, and leave with an analog photostrip in hand plus a private cinematic film reachable by scanning the strip's QR code. Nothing is shared by default; each story stays under its owner's control.
 - **home** (in development): not yet announced.
 - **circles** (in development): not yet announced.
 
@@ -31,11 +32,11 @@ Storeybox & Co. believes every life holds a story worth remembering — most are
 ## Key pages
 
 - [Home](${siteUrl}/): the storeybox.co mission — infrastructure to preserve human memory — and its product lines.
-- [Booth](${siteUrl}/booth): booth, the storytelling product — how it works, what you keep, testimonials, locations, journal, and access requests.
-- [How it works](${siteUrl}/booth#how): the four-step booth experience.
-- [What you keep](${siteUrl}/booth#keepsake): the photostrip and QR-linked private film.
-- [Locations](${siteUrl}/booth#locations): where the booth has been and where it's headed.
-- [Get access](${siteUrl}/booth#waitlist): request a booth for a campus, venue, event, city, or pop-up.
+- [Booth](${boothUrl}/): booth, the storytelling product, on its own site — how it works, what you keep, testimonials, locations, journal, and access requests. See ${boothUrl}/llms.txt.
+- [How it works](${boothUrl}/#how): the four-step booth experience.
+- [What you keep](${boothUrl}/#keepsake): the photostrip and QR-linked private film.
+- [Locations](${boothUrl}/#locations): where the booth has been and where it's headed.
+- [Get access](${boothUrl}/#waitlist): request a booth for a campus, venue, event, city, or pop-up.
 
 ## Journal
 

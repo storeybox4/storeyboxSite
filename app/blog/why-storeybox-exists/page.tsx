@@ -85,22 +85,22 @@ export default function WhyStoreyboxExists() {
           />
         </Link>
         <div className="nav-links">
-          <Link href="/booth#how">how it works</Link>
-          <Link href="/booth#keepsake">what you keep</Link>
-          <Link href="/booth#locations">locations</Link>
-          <Link href="/booth#journal">journal</Link>
-          <Link href="/booth#waitlist">get access</Link>
+          <a href="https://booth.storeybox.co/#how">how it works</a>
+          <a href="https://booth.storeybox.co/#keepsake">what you keep</a>
+          <a href="https://booth.storeybox.co/#locations">locations</a>
+          <a href="https://booth.storeybox.co/#journal">journal</a>
+          <a href="https://booth.storeybox.co/#waitlist">get access</a>
         </div>
-        <Link href="/booth#locations" className="nav-cta">
+        <a href="https://booth.storeybox.co/#locations" className="nav-cta">
           find a booth
-        </Link>
+        </a>
       </nav>
 
       <article className="post">
         <div className="post-inner">
-          <Link href="/booth#journal" className="post-back">
+          <a href="https://booth.storeybox.co/#journal" className="post-back">
             ← journal
-          </Link>
+          </a>
 
           <header className="post-header">
             <h1 className="post-title">why storeybox exists</h1>
@@ -246,9 +246,9 @@ export default function WhyStoreyboxExists() {
           </div>
 
           <div className="post-cta">
-            <Link href="/booth#waitlist" className="btn-primary">
+            <a href="https://booth.storeybox.co/#waitlist" className="btn-primary">
               want a booth near you?
-            </Link>
+            </a>
           </div>
         </div>
       </article>
