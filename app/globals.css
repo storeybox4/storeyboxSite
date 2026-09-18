@@ -2160,6 +2160,17 @@
       overflow: hidden;
     }
 
+    /* Loading textures and painting the first WebGL frame must not consume
+       the opening. Resume every overlay together with the camera timeline. */
+    .plot-seq:not(.plot-seq-ready) .plot-seq-beam,
+    .plot-seq:not(.plot-seq-ready) .plot-seq-opening,
+    .plot-seq:not(.plot-seq-ready) .plot-seq-word,
+    .plot-seq:not(.plot-seq-ready) .plot-seq-attrib,
+    .plot-seq:not(.plot-seq-ready) .plot-seq-back,
+    .plot-seq:not(.plot-seq-ready) .plot-seq-quote::before {
+      animation-play-state: paused;
+    }
+
     /* No fade of its own — the canvas sits fully opaque under the held white
        flash, and the flash's dissolve is what reveals it. */
     .plot-seq-canvas {

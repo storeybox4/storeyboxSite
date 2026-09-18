@@ -17,8 +17,8 @@ const TEXTURE_URLS = [
 // page imports it when the warp starts, ~1.4s before the canvas mounts).
 useLoader.preload(TextureLoader, TEXTURE_URLS);
 
-// ---- Timeline (seconds from canvas mount) ----------------------------------
-// 0.0        mounts under the dissolving warp flash; stars + a pale dot fade in
+// ---- Timeline (seconds from the first painted Earth frame) -----------------
+// 0.0        dissolving warp flash reveals stars + a pale dot
 // 0.5–5.0    opening line: "look at that dot..."
 // 5.5–30.5   camera dollies from deep space down to Earth (eased)
 // 6.1→~25    quote body reveals word by word
@@ -76,10 +76,12 @@ const YAW = -Math.PI / 2 - THREE.MathUtils.degToRad(TARGET[1]) - SPIN_AT_SETTLE;
 
 function EarthScene({
   skipped,
+  startedAt,
   onReady,
 }: {
   skipped: boolean;
-  onReady?: () => void;
+  startedAt: number | null;
+  onReady: (startedAt: number) => void;
 }) {
   const { camera, size } = useThree();
   const earthRef = useRef<THREE.Mesh>(null);
@@ -92,10 +94,9 @@ function EarthScene({
   // then). Wait two frames so Earth is actually painted, then tell the page
   // it can dissolve the warp flash over the finished scene.
   useEffect(() => {
-    if (!onReady) return;
     let raf2 = 0;
     const raf1 = requestAnimationFrame(() => {
-      raf2 = requestAnimationFrame(() => onReady());
+      raf2 = requestAnimationFrame(() => onReady(performance.now()));
     });
     return () => {
       cancelAnimationFrame(raf1);
@@ -162,8 +163,10 @@ function EarthScene({
     [sunDirView]
   );
 
-  useFrame(({ clock }) => {
-    let t = clock.getElapsedTime();
+  useFrame(() => {
+    // The canvas clock runs during Suspense and GPU setup. Keep the dot at
+    // its opening position until it has painted, then start from zero.
+    let t = startedAt === null ? 0 : (performance.now() - startedAt) / 1000;
     if (skipped) {
       if (skipOffset.current === null) skipOffset.current = SKIP_TO - t;
       t += skipOffset.current;
@@ -265,11 +268,18 @@ export default function EarthSequence({
   onReady?: () => void;
 }) {
   const [skipped, setSkipped] = useState(false);
+  const [startedAt, setStartedAt] = useState<number | null>(null);
+
+  useEffect(() => {
+    if (startedAt !== null) onReady?.();
+  }, [startedAt, onReady]);
 
   return (
     <div
-      className={`plot-seq${skipped ? " plot-seq-skipped" : ""}`}
-      onClick={() => setSkipped(true)}
+      className={`plot-seq${startedAt !== null ? " plot-seq-ready" : ""}${skipped ? " plot-seq-skipped" : ""}`}
+      onClick={() => {
+        if (startedAt !== null) setSkipped(true);
+      }}
     >
       <div className="plot-seq-canvas">
         <Canvas
@@ -287,7 +297,11 @@ export default function EarthSequence({
             speed={0.4}
           />
           <Suspense fallback={null}>
-            <EarthScene skipped={skipped} onReady={onReady} />
+            <EarthScene
+              skipped={skipped}
+              startedAt={startedAt}
+              onReady={setStartedAt}
+            />
           </Suspense>
         </Canvas>
       </div>
