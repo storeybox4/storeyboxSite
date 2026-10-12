@@ -6,7 +6,7 @@ const boothUrl = "https://booth.storeybox.co";
 export function GET() {
   const body = `# storeybox.co
 
-> Infrastructure to preserve human memory. Storeybox & Co. is a public benefit corporation building a living archive of everyday human stories. Its first product is booth, a physical storytelling booth that leaves each visitor with a private cinematic film and an analog photostrip.
+> Infrastructure to preserve human memory. storeybox.co is building a living archive of everyday human stories. Its first product is booth, a physical storytelling booth that leaves each visitor with a private cinematic film and an analog photostrip.
 
 Storeybox & Co. believes every life holds a story worth remembering — most are told but never held. The company is building dedicated spaces and systems to capture those stories and carry them forward.
 
@@ -45,7 +45,6 @@ Storeybox & Co. believes every life holds a story worth remembering — most are
 
 ## Company
 
-- Structure: public benefit corporation.
 - Founders: [Guru Lingamallu](https://www.linkedin.com/in/gurul/) and [Andreas Gabriel Johnson](https://www.linkedin.com/in/andreasgabrieljohnson/).
 
 ## Social profiles

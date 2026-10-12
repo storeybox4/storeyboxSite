@@ -196,7 +196,6 @@ export default function EveryoneWantsToBeSeen() {
         <div className="footer-left">
           <div className="footer-logo">
             <Wordmark className="footer-wordmark" />
-            <span className="footer-pbc">a public benefit corporation</span>
           </div>
           <div className="footer-manifesto">
             <p className="footer-manifesto-lead">stories are disappearing.</p>

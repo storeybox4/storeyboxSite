@@ -1,6 +1,6 @@
 # storeybox site
 
-The public website for [storeybox.co](https://www.storeybox.co) — a public benefit corporation building infrastructure to preserve human memory. The first product is **booth**, a physical storytelling booth that leaves each visitor with a private cinematic film and an analog photostrip.
+The public website for [storeybox.co](https://www.storeybox.co), which is building infrastructure to preserve human memory. The first product is **booth**, a physical storytelling booth that leaves each visitor with a private cinematic film and an analog photostrip.
 
 > **booth lives in its own repo.** The booth product page moved to
 > [booth.storeybox.co](https://booth.storeybox.co), built from
