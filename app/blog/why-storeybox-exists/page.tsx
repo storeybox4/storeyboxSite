@@ -37,6 +37,10 @@ export default function WhyStoreyboxExists() {
         people who carried them. Not because they lacked value, but
         because nobody preserved them.
       </p>
+      <p>
+        Virginia Woolf saw it nearly a century ago: &ldquo;All these
+        infinitely obscure lives remain to be recorded.&rdquo;
+      </p>
 
       <h2>We Record Everything Except What It Meant</h2>
       <p>Memory preservation looks like a solved problem.</p>
@@ -51,6 +55,10 @@ export default function WhyStoreyboxExists() {
       <p>
         A photograph shows where someone stood. A story tells you why
         that moment mattered.
+      </p>
+      <p>
+        As Susan Sontag wrote, &ldquo;Only that which narrates can make us
+        understand.&rdquo;
       </p>
       <p>
         Stories hold the things a photograph cannot: how someone

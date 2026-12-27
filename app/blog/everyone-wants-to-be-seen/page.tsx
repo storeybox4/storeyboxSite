@@ -39,6 +39,10 @@ export default function EveryoneWantsToBeSeen() {
         spaces where someone is genuinely listening.
       </p>
       <p>
+        The writer Brenda Ueland put it this way: &ldquo;When we are
+        listened to, it creates us, makes us unfold and expand.&rdquo;
+      </p>
+      <p>
         The booth is intentionally designed around that idea.
         Participants enter with a friend, family member, or partner and
         are guided through prompts designed to spark conversation. The
@@ -52,6 +56,11 @@ export default function EveryoneWantsToBeSeen() {
         milestones. More often, they were about family traditions, old
         friendships, meaningful conversations, or small moments that
         became important only in retrospect.
+      </p>
+      <p>
+        In Thornton Wilder&apos;s <em>Our Town</em>, Emily asks, &ldquo;Do
+        any human beings ever realize life while they live it?&mdash;every,
+        every minute?&rdquo;
       </p>
       <p>
         We started with{" "}
