@@ -24,7 +24,7 @@ Allows everything for all agents, and explicitly allowlists AI crawlers (GPTBot,
 
 - `app/layout.tsx` — `Organization` + `WebSite`, rendered on every page. The single source of truth for who storeybox.co is, its founders, and social profiles.
 - `app/booth/page.tsx` — `Service` node named "booth by storeybox.co", linked to the org via `@id` (`#organization`). The org is the `provider`; the booth is the service — keep that split so crawlers don't merge company and product.
-- `app/blog/*/page.tsx` — `Article` schema per essay.
+- `app/blog/seo.ts` — `Article` schema per essay, built from its entry in `app/blog/posts.ts`.
 
 Nodes reference each other by `@id`, so don't duplicate the Organization/WebSite nodes on individual pages.
 
@@ -32,9 +32,12 @@ Per-page `<meta>`/OpenGraph metadata lives in each page's `metadata` export; sit
 
 ## Checklist: when pages change
 
-**Adding a page**
+**Adding or changing a journal essay**
+1. Edit its entry in `app/blog/posts.ts` (bump `lastModified` for text changes). The sitemap, `/llms.txt`, page metadata, and JSON-LD all read from it.
+
+**Adding any other page**
 1. Add an entry to `app/sitemap.ts` with today's date as `lastModified`.
-2. Add it to the "Key pages" (or Journal) list in `app/llms.txt/route.ts`.
+2. Add it to the "Key pages" list in `app/llms.txt/route.ts`.
 3. Give the page a `metadata` export (title, description, canonical) and JSON-LD if it's a new content type.
 
 **Meaningfully changing a page** (copy, sections, stats — not styling)

@@ -1,6 +1,5 @@
 import type { MetadataRoute } from "next";
-
-const siteUrl = "https://www.storeybox.co";
+import { siteUrl } from "./site";
 
 export default function robots(): MetadataRoute.Robots {
   return {
