@@ -1,8 +1,9 @@
 import type { MetadataRoute } from "next";
+import { postPath, posts } from "./blog/posts";
+import { siteUrl } from "./site";
 
-const siteUrl = "https://www.storeybox.co";
-
-// Bump a route's date when its page content meaningfully changes.
+// Bump a route's date when its page content meaningfully changes. Journal
+// essays carry their own dates in blog/posts.ts.
 // booth has its own sitemap at https://booth.storeybox.co/sitemap.xml.
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
@@ -12,17 +13,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 1,
     },
-    {
-      url: `${siteUrl}/blog/why-storeybox-exists`,
-      lastModified: new Date("2026-08-25"),
-      changeFrequency: "yearly",
+    ...posts.map((post) => ({
+      url: `${siteUrl}${postPath(post)}`,
+      lastModified: new Date(post.lastModified),
+      changeFrequency: "yearly" as const,
       priority: 0.8,
-    },
-    {
-      url: `${siteUrl}/blog/everyone-wants-to-be-seen`,
-      lastModified: new Date("2026-08-25"),
-      changeFrequency: "yearly",
-      priority: 0.8,
-    },
+    })),
   ];
 }

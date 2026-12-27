@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import { siteUrl } from "./site";
 
-const siteUrl = "https://www.storeybox.co";
 const siteDescription = "Infrastructure to preserve human memory.";
 
 export const viewport: Viewport = {

@@ -42,10 +42,17 @@ app/
   page.tsx               # home: stealth landing + gallery + Earth warp
   layout.tsx             # global metadata, Organization/WebSite JSON-LD
   globals.css            # all styles
+  site.ts                # company and booth site URLs
   sitemap.ts             # sitemap.xml
   robots.ts              # robots.txt (AI crawlers allowlisted)
   llms.txt/route.ts      # llms.txt for LLM/agent consumption
-  blog/*/page.tsx        # journal essays (+ Article JSON-LD)
+  blog/
+    posts.ts             # essay titles, descriptions, dates (one entry each)
+    seo.ts               # page metadata + Article JSON-LD from an entry
+    PostLayout.tsx       # everything around an essay's text
+    PostNav.tsx          # nav used by PostLayout
+    PostFooter.tsx       # footer used by PostLayout
+    <slug>/page.tsx      # essay text only
   InfiniteGallery.tsx    # draggable infinite photo wall on the home page
   EarthSequence.tsx      # three.js Earth scene behind "for the plot"
   Wordmark.tsx           # company wordmark, used by the home page and posts
@@ -55,6 +62,12 @@ public/
   audio/                 # background music for the warp + Earth sequence
   assets/                # logos, blog images, misc art
 ```
+
+### Adding a journal essay
+
+1. Add an entry to `app/blog/posts.ts` and include it in the `posts` list. The sitemap and `/llms.txt` pick it up from there.
+2. Create `app/blog/<slug>/page.tsx` with the text inside `<PostLayout>`, following an existing essay.
+3. Add its card to `app/journal.ts` in [`storeybox4/booth-site`](https://github.com/storeybox4/booth-site).
 
 ## Conventions
 

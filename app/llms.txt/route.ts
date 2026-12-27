@@ -1,7 +1,14 @@
+import { postPath, posts } from "../blog/posts";
+import { boothUrl, siteUrl } from "../site";
+
 export const dynamic = "force-static";
 
-const siteUrl = "https://www.storeybox.co";
-const boothUrl = "https://booth.storeybox.co";
+const journalLinks = posts
+  .map(
+    (post) =>
+      `- [${post.title}](${siteUrl}${postPath(post)}): ${post.llmsSummary}`
+  )
+  .join("\n");
 
 export function GET() {
   const body = `# storeybox.co
@@ -40,8 +47,7 @@ Storeybox & Co. believes every life holds a story worth remembering — most are
 
 ## Journal
 
-- [why storeybox exists](${siteUrl}/blog/why-storeybox-exists): human beings understand the world through stories, yet most lives are forgotten — why storeybox is building a living archive of human memory, one story at a time.
-- [everyone wants to be seen](${siteUrl}/blog/everyone-wants-to-be-seen): after hundreds of conversations inside the booth, one lesson kept returning — people open up quickly when given the space, attention, and permission to share what matters.
+${journalLinks}
 
 ## Company
 
