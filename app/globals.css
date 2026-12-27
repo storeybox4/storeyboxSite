@@ -1224,6 +1224,13 @@
       text-wrap: pretty;
     }
 
+    .post-body a {
+      color: inherit;
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+    }
+
     .post-body h2 {
       font-family: var(--font-head);
       font-size: clamp(22px, 3.4vw, 30px);
