@@ -1,5 +1,6 @@
+import Link from "next/link";
 import { PostLayout } from "../PostLayout";
-import { whyStoreyboxExists } from "../posts";
+import { everyoneWantsToBeSeen, postPath, whyStoreyboxExists } from "../posts";
 import { postMetadata } from "../seo";
 
 export const metadata = postMetadata(whyStoreyboxExists);
@@ -19,10 +20,6 @@ export default function WhyStoreyboxExists() {
         generation to the next: what mattered, what to avoid, who we
         were.
       </p>
-      <p>
-        Yet despite all our technology, human stories are still
-        disappearing every day.
-      </p>
 
       <h2>Most Lives Are Forgotten</h2>
       <p>
@@ -40,6 +37,10 @@ export default function WhyStoreyboxExists() {
         people who carried them. Not because they lacked value, but
         because nobody preserved them.
       </p>
+      <p>
+        Virginia Woolf saw it nearly a century ago: &ldquo;All these
+        infinitely obscure lives remain to be recorded.&rdquo;
+      </p>
 
       <h2>We Record Everything Except What It Meant</h2>
       <p>Memory preservation looks like a solved problem.</p>
@@ -56,13 +57,15 @@ export default function WhyStoreyboxExists() {
         that moment mattered.
       </p>
       <p>
+        As Susan Sontag wrote, &ldquo;Only that which narrates can make us
+        understand.&rdquo;
+      </p>
+      <p>
         Stories hold the things a photograph cannot: how someone
         recovered from failure, what it felt like to raise a family, why
         they made a difficult decision, which sacrifices were worth
         making.
       </p>
-      <p>They do not just tell us what happened.</p>
-      <p>They tell us what it felt like to live.</p>
 
       <h2>Why It Matters</h2>
       <p>
@@ -91,34 +94,24 @@ export default function WhyStoreyboxExists() {
       </p>
       <p>We are building a living archive of human memory.</p>
       <p>
-        A place for the moments that shaped people, the lessons they
-        learned, the people they loved, and the experiences that defined
-        their lives.
-      </p>
-      <p>
         Not just recordings stored somewhere, but stories that remain
         searchable, discoverable, and meaningful long into the future.
       </p>
       <p>
         A grandchild should be able to hear how their grandparents
         experienced the world. A community should be able to preserve
-        the experiences that shaped it. Future generations should
-        inherit not only a record of what happened, but what it felt
-        like to live through it.
+        the experiences that shaped it.
       </p>
       <p>Storeybox exists to make that possible.</p>
       <p>
-        The first place we do it is booth, our physical storytelling
-        booth.
+        The first place we do it is booth, our physical storytelling booth.
+        Running pop-ups taught us that{" "}
+        <Link href={postPath(everyoneWantsToBeSeen)}>
+          everyone wants to be seen
+        </Link>
+        .
       </p>
-      <p>
-        Because the most meaningful stories rarely make headlines.
-      </p>
-      <p>
-        They&apos;re told around dinner tables, during late-night
-        conversations, and in quiet moments between people who care
-        about one another.
-      </p>
+      <p>The most meaningful stories rarely make headlines.</p>
       <p className="post-closing">Those stories deserve a future.</p>
     </PostLayout>
   );

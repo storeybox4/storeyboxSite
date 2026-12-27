@@ -25,7 +25,7 @@ export const whyStoreyboxExists: Post = {
     "Human beings understand the world through stories — yet most lives are forgotten. Why we're building a living archive of human memory, one story at a time.",
   llmsSummary:
     "human beings understand the world through stories, yet most lives are forgotten — why storeybox is building a living archive of human memory, one story at a time.",
-  lastModified: "2026-08-25",
+  lastModified: "2026-12-27",
 };
 
 export const everyoneWantsToBeSeen: Post = {
@@ -40,7 +40,7 @@ export const everyoneWantsToBeSeen: Post = {
     "After hundreds of conversations inside the storeybox booth, one lesson kept returning: people open up quickly when they are given the space, attention, and permission to share what matters.",
   llmsSummary:
     "after hundreds of conversations inside the booth, one lesson kept returning — people open up quickly when given the space, attention, and permission to share what matters.",
-  lastModified: "2026-08-25",
+  lastModified: "2026-12-27",
 };
 
 /** Every essay, in the order the sitemap and llms.txt list them. */

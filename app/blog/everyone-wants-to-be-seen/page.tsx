@@ -1,5 +1,6 @@
+import Link from "next/link";
 import { PostLayout } from "../PostLayout";
-import { everyoneWantsToBeSeen } from "../posts";
+import { everyoneWantsToBeSeen, postPath, whyStoreyboxExists } from "../posts";
 import { postMetadata } from "../seo";
 
 export const metadata = postMetadata(everyoneWantsToBeSeen);
@@ -34,10 +35,12 @@ export default function EveryoneWantsToBeSeen() {
         mattered.
       </p>
       <p>
-        After listening to story after story, we started to understand
-        connection differently. People don&apos;t struggle to tell
-        stories. They struggle to find spaces where someone is genuinely
-        listening.
+        People don&apos;t struggle to tell stories. They struggle to find
+        spaces where someone is genuinely listening.
+      </p>
+      <p>
+        The writer Brenda Ueland put it this way: &ldquo;When we are
+        listened to, it creates us, makes us unfold and expand.&rdquo;
       </p>
       <p>
         The booth is intentionally designed around that idea.
@@ -55,20 +58,18 @@ export default function EveryoneWantsToBeSeen() {
         became important only in retrospect.
       </p>
       <p>
-        The moments that shape our lives are often ordinary while
-        we&apos;re living them.
-      </p>
-      <p>Only later do we realize how much they mattered.</p>
-      <p>That lesson sits at the heart of everything we build.</p>
-      <p>
-        We started with the goal of preserving memories. Running pop-ups
-        convinced us that preserving memories is only part of the mission.
-        Creating spaces where those memories can be shared may be just as
-        important.
+        In Thornton Wilder&apos;s <em>Our Town</em>, Emily asks, &ldquo;Do
+        any human beings ever realize life while they live it?&mdash;every,
+        every minute?&rdquo;
       </p>
       <p>
-        After hundreds of conversations, our biggest takeaway is
-        surprisingly simple:
+        We started with{" "}
+        <Link href={postPath(whyStoreyboxExists)}>
+          the goal of preserving memories
+        </Link>
+        . Running pop-ups convinced us that preserving memories is only
+        part of the mission. Creating spaces where those memories can be
+        shared may be just as important.
       </p>
       <p>
         People aren&apos;t looking for attention. They&apos;re looking for
